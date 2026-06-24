@@ -1,0 +1,195 @@
+version: '3.9'
+
+networks:
+  phtnai: {}
+
+services:
+  accessibility-a11y-reporter-agent:
+    build: ./sub-agents/accessibility/a11y_reporter_agent
+    image: phtnai/accessibility-a11y-reporter-agent:latest
+    env_file: [./sub-agents/accessibility/a11y_reporter_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  accessibility-site-auditor-agent:
+    build: ./sub-agents/accessibility/site_auditor_agent
+    image: phtnai/accessibility-site-auditor-agent:latest
+    env_file: [./sub-agents/accessibility/site_auditor_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  accessibility-site-crawler-agent:
+    build: ./sub-agents/accessibility/site_crawler_agent
+    image: phtnai/accessibility-site-crawler-agent:latest
+    env_file: [./sub-agents/accessibility/site_crawler_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  prregression-code-graph-builder-agent:
+    build: ./sub-agents/prregression/code_graph_builder_agent
+    image: phtnai/prregression-code-graph-builder-agent:latest
+    env_file: [./sub-agents/prregression/code_graph_builder_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  prregression-feature-graph-builder-agent:
+    build: ./sub-agents/prregression/feature_graph_builder_agent
+    image: phtnai/prregression-feature-graph-builder-agent:latest
+    env_file: [./sub-agents/prregression/feature_graph_builder_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  prregression-pr-diff-analyzer-agent:
+    build: ./sub-agents/prregression/pr_diff_analyzer_agent
+    image: phtnai/prregression-pr-diff-analyzer-agent:latest
+    env_file: [./sub-agents/prregression/pr_diff_analyzer_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  prregression-regression-selector-agent:
+    build: ./sub-agents/prregression/regression_selector_agent
+    image: phtnai/prregression-regression-selector-agent:latest
+    env_file: [./sub-agents/prregression/regression_selector_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  prregression-test-bank-builder-agent:
+    build: ./sub-agents/prregression/test_bank_builder_agent
+    image: phtnai/prregression-test-bank-builder-agent:latest
+    env_file: [./sub-agents/prregression/test_bank_builder_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  reqdsgn-automation-generator-agent:
+    build: ./sub-agents/reqdsgn/automation_generator_agent
+    image: phtnai/reqdsgn-automation-generator-agent:latest
+    env_file: [./sub-agents/reqdsgn/automation_generator_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  reqdsgn-code-scanner-agent:
+    build: ./sub-agents/reqdsgn/code_scanner_agent
+    image: phtnai/reqdsgn-code-scanner-agent:latest
+    env_file: [./sub-agents/reqdsgn/code_scanner_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  reqdsgn-design-generator-agent:
+    build: ./sub-agents/reqdsgn/design_generator_agent
+    image: phtnai/reqdsgn-design-generator-agent:latest
+    env_file: [./sub-agents/reqdsgn/design_generator_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  reqdsgn-gap-analyzer-agent:
+    build: ./sub-agents/reqdsgn/gap_analyzer_agent
+    image: phtnai/reqdsgn-gap-analyzer-agent:latest
+    env_file: [./sub-agents/reqdsgn/gap_analyzer_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  reqdsgn-requirements-generator-agent:
+    build: ./sub-agents/reqdsgn/requirements_generator_agent
+    image: phtnai/reqdsgn-requirements-generator-agent:latest
+    env_file: [./sub-agents/reqdsgn/requirements_generator_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  reqdsgn-testcase-generator-agent:
+    build: ./sub-agents/reqdsgn/testcase_generator_agent
+    image: phtnai/reqdsgn-testcase-generator-agent:latest
+    env_file: [./sub-agents/reqdsgn/testcase_generator_agent/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  accessibility-super-agent:
+    build: ./super-agents/accessibility
+    image: phtnai/accessibility-super-agent:latest
+    env_file: [./super-agents/accessibility/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  prregression-super-agent:
+    build: ./super-agents/prregression
+    image: phtnai/prregression-super-agent:latest
+    env_file: [./super-agents/prregression/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  reqdsgn-super-agent:
+    build: ./super-agents/reqdsgn
+    image: phtnai/reqdsgn-super-agent:latest
+    env_file: [./super-agents/reqdsgn/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  backend:
+    build: ./backend
+    image: phtnai/backend:latest
+    env_file: [./backend/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SESSION_SECRET: ${SESSION_SECRET}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-}
+
+  frontend:
+    build: ./frontend
+    image: phtnai/frontend:latest
+    env_file: [./frontend/.env.example]
+    restart: unless-stopped
+    networks: [phtnai]
+    ports: ['8080:8080']

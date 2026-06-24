@@ -1,0 +1,19 @@
+{
+  "name": "phtnai-sub-agent-playwright",
+  "version": "1.0.0",
+  "description": "Playwright verification tests for PHTN.AI Sub-Agents",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test smoke.spec.ts",
+    "test:execution": "npx playwright test execution.spec.ts",
+    "test:error": "npx playwright test error-handling.spec.ts",
+    "test:performance": "npx playwright test performance.spec.ts",
+    "test:fetcher": "npx playwright test --project=data-fetcher",
+    "test:validator": "npx playwright test --project=data-validator",
+    "test:processor": "npx playwright test --project=data-processor",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

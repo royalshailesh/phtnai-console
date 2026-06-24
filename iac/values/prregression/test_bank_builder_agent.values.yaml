@@ -1,0 +1,19 @@
+# Auto-generated from agents/prregression/sub-agents/test_bank_builder_agent/phtnai/PHTN-AGENT.json — do not edit by hand.
+agent:
+  id: 'prregression-test_bank_builder-001'
+  product: 'prregression'
+  port: 7305
+
+env:
+  PHTNAI_PRODUCT: 'prregression'
+  AGENT_ID: 'prregression-test_bank_builder-001'
+  BFF_URL: "http://phtnai-bff.phtnai.svc.cluster.local"
+
+service:
+  port: 80
+  targetPort: 7305
+
+probes:
+  liveness:  { path: /healthz }
+  readiness: { path: /healthz }
+  startup:   { path: /healthz }

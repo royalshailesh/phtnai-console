@@ -1,0 +1,6 @@
+apiVersion: v2
+name: phtnai-sub-agent
+description: Helm chart for a PHTN.AI sub-agent (one release per agent_id)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

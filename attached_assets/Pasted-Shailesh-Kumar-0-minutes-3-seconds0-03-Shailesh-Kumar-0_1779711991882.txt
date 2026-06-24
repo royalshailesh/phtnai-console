@@ -1,0 +1,192 @@
+Shailesh Kumar
+0 minutes 3 seconds0:03
+Shailesh Kumar 0 minutes 3 seconds
+We got the result, okay, 10 pages. If I open this, okay, so now tell me what I need to make the change.
+SS
+
+Senthilkumar Shanmugam
+0 minutes 13 seconds0:13
+Senthilkumar Shanmugam 0 minutes 13 seconds
+So, basically, you will have tabs: A, AA, AA as a tab. OK, and then you will show in the tab you show like how much violations and first show like AA, so that you know, like those are all AA agents. OK, so AA.
+
+Shailesh Kumar
+0 minutes 16 seconds0:16
+Shailesh Kumar 0 minutes 16 seconds
+Okay.
+Shailesh Kumar 0 minutes 19 seconds
+Okay.
+Shailesh Kumar 0 minutes 30 seconds
+Open.
+SS
+
+Senthilkumar Shanmugam
+0 minutes 32 seconds0:32
+Senthilkumar Shanmugam 0 minutes 32 seconds
+issues, findings. And by clicking on that, it should be a collapsible. By clicking on the issue finding, can you click on the medium one, number one?
+
+Shailesh Kumar
+0 minutes 33 seconds0:33
+Shailesh Kumar 0 minutes 33 seconds
+Okay.
+Shailesh Kumar 0 minutes 40 seconds
+Okay.
+Shailesh Kumar 0 minutes 43 seconds
+No, it's not.
+SS
+
+Senthilkumar Shanmugam
+0 minutes 43 seconds0:43
+Senthilkumar Shanmugam 0 minutes 43 seconds
+Yeah, keeping on that, it should be a no, I know it should be a kind of an expansion, like collapsible exponential where which line of the code it it provides all OK.
+Senthilkumar Shanmugam 3 minutes 25 seconds
+So once you have done, let me know and change the UI pattern similar to KYS or the Smalltalk with Java.
+
+Shailesh Kumar
+3 minutes 25 seconds3:25
+Shailesh Kumar 3 minutes 25 seconds
+Oh.
+Shailesh Kumar 3 minutes 31 seconds
+So, how do you want such suppose this is the three product, OK? How do you want it to?
+SS
+Senthilkumar Shanmugam
+3 minutes 36 seconds3:36
+Senthilkumar Shanmugam 3 minutes 36 seconds
+No, but can you click on the small top or else for right? I show I pinged you in the group and in the chat. Click on that.
+
+Shailesh Kumar
+3 minutes 41 seconds3:41
+Shailesh Kumar 3 minutes 41 seconds
+Yes.
+Shailesh Kumar 3 minutes 43 seconds
+Okay, I'll be up right now.
+SS
+Senthilkumar Shanmugam
+3 minutes 48 seconds3:48
+Senthilkumar Shanmugam 3 minutes 48 seconds
+I, I gave you already.
+
+Shailesh Kumar
+3 minutes 51 seconds3:51
+Shailesh Kumar 3 minutes 51 seconds
+Right.
+SS
+Senthilkumar Shanmugam
+3 minutes 53 seconds3:53
+Senthilkumar Shanmugam 3 minutes 53 seconds
+Is that?
+
+Shailesh Kumar
+4 minutes 1 second4:01
+Shailesh Kumar 4 minutes 1 second
+Okay.
+SS
+Senthilkumar Shanmugam
+4 minutes 5 seconds4:05
+Senthilkumar Shanmugam 4 minutes 5 seconds
+See the looking neat right the UI and then if you open the KYS that also looks neat for left side navigation and so make sure that this is a real locally you already do it in directly right multiple times you did it.
+
+Shailesh Kumar
+4 minutes 8 seconds4:08
+Shailesh Kumar 4 minutes 8 seconds
+Yes.
+Shailesh Kumar 4 minutes 13 seconds
+One.
+Shailesh Kumar 4 minutes 21 seconds
+Yes, yes, I'll do that. I'll applicate that, so 100%.
+SS
+Senthilkumar Shanmugam
+4 minutes 24 seconds4:24
+Senthilkumar Shanmugam 4 minutes 24 seconds
+Yeah, so they have a new session button where they can make a new session and then create again.
+
+Shailesh Kumar
+4 minutes 30 seconds4:30
+Shailesh Kumar 4 minutes 30 seconds
+Yeah, yeah.
+SS
+Senthilkumar Shanmugam
+4 minutes 32 seconds4:32
+Senthilkumar Shanmugam 4 minutes 32 seconds
+So, that keep western plus, and then we need to double you're using the latest framework, right?
+
+Shailesh Kumar
+4 minutes 33 seconds4:33
+Shailesh Kumar 4 minutes 33 seconds
+Sure.
+Shailesh Kumar 4 minutes 38 seconds
+Yes, yes, latest.
+SS
+Senthilkumar Shanmugam
+4 minutes 39 seconds4:39
+Senthilkumar Shanmugam 4 minutes 39 seconds
+And then we need to make this available as part of the system. What is that?
+Senthilkumar Shanmugam 4 minutes 49 seconds
+System agents, OK.
+
+Shailesh Kumar
+4 minutes 51 seconds4:51
+Shailesh Kumar 4 minutes 51 seconds
+Okay.
+SS
+Senthilkumar Shanmugam
+4 minutes 52 seconds4:52
+Senthilkumar Shanmugam 4 minutes 52 seconds
+Will publish that. You know what I'm talking about, right? So when you log in through our platform, you all the tenant group can see this QA and they can actually start using from there. OK.
+
+Shailesh Kumar
+4 minutes 55 seconds4:55
+Shailesh Kumar 4 minutes 55 seconds
+Yes.
+Shailesh Kumar 5 minutes 5 seconds
+Got it.
+SS
+Senthilkumar Shanmugam
+5 minutes 8 seconds5:08
+Senthilkumar Shanmugam 5 minutes 8 seconds
+Good, cool. Let me know once you're done.
+
+Shailesh Kumar
+5 minutes 10 seconds5:10
+Shailesh Kumar 5 minutes 10 seconds
+Sure, I'll make this done, and uh, any other work, sir?
+SS
+Senthilkumar Shanmugam
+5 minutes 11 seconds5:11
+Senthilkumar Shanmugam 5 minutes 11 seconds
+So.
+Senthilkumar Shanmugam 5 minutes 15 seconds
+No, those days like now make sure that they also aligned. They are almost done with the Cody. Okay, so I want to make sure that OCR and everything does well and then we need to, what is that? We need to optimize the speed.
+
+Shailesh Kumar
+5 minutes 23 seconds5:23
+Shailesh Kumar 5 minutes 23 seconds
+Ohh.
+SS
+Senthilkumar Shanmugam
+5 minutes 34 seconds5:34
+Senthilkumar Shanmugam 5 minutes 34 seconds
+Okay, that's the more important because customer will come and say for this you are taking too much time and then so we have to use like.
+
+Shailesh Kumar
+5 minutes 34 seconds5:34
+Shailesh Kumar 5 minutes 34 seconds
+Ohh, 7.
+Shailesh Kumar 5 minutes 41 seconds
+Once, once they will get one happy, I'll optimize it.
+SS
+Senthilkumar Shanmugam
+5 minutes 46 seconds5:46
+Senthilkumar Shanmugam 5 minutes 46 seconds
+Yeah, okay, just follow up with him.
+
+Shailesh Kumar
+5 minutes 48 seconds5:48
+Shailesh Kumar 5 minutes 48 seconds
+Okay. Thank you, Sir. Thank you.
+SS
+Senthilkumar Shanmugam
+5 minutes 49 seconds5:49
+Senthilkumar Shanmugam 5 minutes 49 seconds
+Not very much.
+
+Shailesh Kumar stopped transcription

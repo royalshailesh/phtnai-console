@@ -1,0 +1,19 @@
+# Auto-generated from agents/reqdsgn/sub-agents/gap_analyzer_agent/phtnai/PHTN-AGENT.json — do not edit by hand.
+agent:
+  id: 'reqdsgn-gap_analyzer-001'
+  product: 'reqdsgn'
+  port: 7204
+
+env:
+  PHTNAI_PRODUCT: 'reqdsgn'
+  AGENT_ID: 'reqdsgn-gap_analyzer-001'
+  BFF_URL: "http://phtnai-bff.phtnai.svc.cluster.local"
+
+service:
+  port: 80
+  targetPort: 7204
+
+probes:
+  liveness:  { path: /healthz }
+  readiness: { path: /healthz }
+  startup:   { path: /healthz }

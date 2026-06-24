@@ -1,0 +1,364 @@
+@startuml KYS_LangGraph_State_Machine_v5
+
+skinparam backgroundColor #FEFEFE
+skinparam roundcorner 10
+
+skinparam state {
+  BackgroundColor #E3F2FD
+}
+
+title **KYS LangGraph State Machine v5**\n**Chat-Driven | Human-on-Exception | Confidence Scoring**\n**PHTN.ai Platform | Agentic AI Architecture**
+
+[*] --> ChatRequest : User sends chat message
+
+state "Chat Request Received" as ChatRequest #C8E6C9 {
+  state "Parse Natural Language\nRequest" as Parse
+  state "Extract: Supplier, BU,\nSpend, Category" as Extract
+  state "Initialize KYS State\n(Case ID, timestamps)" as Init
+  Parse --> Extract
+  Extract --> Init
+}
+
+ChatRequest --> Agent1
+
+state "Agent 1: Work Allocation\n[Agentic AI] 13 min" as Agent1 #E8F5E9 {
+  state "Create Case in\nSourcing Hub" as A1_1
+  state "Triage Risk Level" as A1_2
+  state "Set Case Type +\nDD Level + SLA" as A1_3
+  state "Assign Analyst" as A1_4
+  A1_1 --> A1_2
+  A1_2 --> A1_3
+  A1_3 --> A1_4
+}
+
+note right of Agent1
+  **Chat Response:**
+  "Created Case KYS-2026-0214
+  Case Type: Medium-High
+  DD Level: EDD
+  SLA: 6 days"
+end note
+
+Agent1 --> Agent2
+
+state "Agent 2: Preliminary Checks\n[Agentic AI + ML] 27 min" as Agent2 #E3F2FD {
+  state "Company ID Check\n[Agentic AI + ML]" as A2_1
+  state "Mandatory Checks\n[Deterministic + ML]" as A2_2
+  state "Company Active?" as A2_D1 #FFF9C4
+  state "Previous KYS Check\n[Agentic AI]" as A2_3
+  state "Duplicate?" as A2_D2 #FFF9C4
+  state "SDD/EDD Decision\n[Agentic AI]" as A2_4
+  state "Data Consistent?" as A2_D3 #FFF9C4
+
+  A2_1 --> A2_2
+  A2_2 --> A2_D1
+  A2_D1 --> A2_3 : Active
+  A2_D1 --> StopKYS : Inactive
+  A2_3 --> A2_D2
+  A2_D2 --> A2_4 : No Duplicate
+  A2_D2 --> StopKYS : Duplicate
+  A2_4 --> A2_D3
+  A2_D3 --> Agent2Complete : Consistent
+  A2_D3 --> OutreachTrigger : Mismatch
+}
+
+state "Agent 2 Complete" as Agent2Complete #C8E6C9
+Agent2Complete --> Agent3
+
+state "Outreach Trigger" as OutreachTrigger #FFF9C4 {
+  state "Identify Missing Data\nor Inconsistency" as OT1
+  state "Determine Source Agent" as OT2
+  OT1 --> OT2
+}
+
+note left of OutreachTrigger
+  **Triggered from
+  Agents 2, 3, 4,
+  5, 6, or 7**
+end note
+
+OutreachTrigger --> Agent4
+
+state "Agent 3: Data Collection\n[Agentic AI + Deterministic] 27 min" as Agent3 #FFF3E0 {
+  state "FR / Non-FR?" as A3_D1 #FFF9C4
+
+  state "French Path" as FrenchPath {
+    state "Infogreffe\n[Deterministic]" as FR_1
+    state "Ellipro / Provigis" as FR_2
+    FR_1 --> FR_2
+  }
+
+  state "Non-French Path" as NonFrenchPath {
+    state "AI Route Selection\n[Agentic AI]" as NF_1
+    state "Country-specific\nCollection" as NF_2
+    NF_1 --> NF_2
+  }
+
+  state "Regulation Proof\n[Agentic AI]" as A3_2
+  state "Financial Data\n(Power BI)" as A3_3
+  state "EDD?" as A3_D2 #FFF9C4
+  state "UBO Collection\n(INPI / D&B)" as A3_4
+  state "Data Complete?" as A3_D3 #FFF9C4
+
+  A3_D1 --> FrenchPath : French
+  A3_D1 --> NonFrenchPath : Non-French
+  FrenchPath --> A3_2
+  NonFrenchPath --> A3_2
+  A3_2 --> A3_3
+  A3_3 --> A3_D2
+  A3_D2 --> A3_4 : EDD
+  A3_D2 --> A3_D3 : SDD
+  A3_4 --> A3_D3
+  A3_D3 --> Agent3Complete : Complete
+  A3_D3 --> OutreachTrigger : Incomplete
+}
+
+state "Agent 3 Complete" as Agent3Complete #C8E6C9
+Agent3Complete --> Agent5
+
+state "Agent 4: Outreach\n[Agentic AI + RPA] 25 min" as Agent4 #FCE4EC {
+  state "Generate Outreach\n[Agentic AI]" as A4_1
+  state "Send via CREW/Email\n[RPA]" as A4_2
+  state "Schedule Follow-ups\n[RPA]" as A4_3
+  state "Monitor Response" as A4_4
+  state "Response?" as A4_D1 #FFF9C4
+  state "Interpret Response\n[Agentic AI]" as A4_5
+  state "Follow-up Sequence\n(7 days interval)" as A4_6
+  state "Max Follow-ups?" as A4_D2 #FFF9C4
+  state "Contract Active?" as A4_D3 #FFF9C4
+
+  A4_1 --> A4_2
+  A4_2 --> A4_3
+  A4_3 --> A4_4
+  A4_4 --> A4_D1
+  A4_D1 --> A4_5 : Complete
+  A4_D1 --> A4_1 : Incomplete
+  A4_D1 --> A4_6 : No Response
+  A4_6 --> A4_D2
+  A4_D2 --> A4_D3 : Yes (4 sent)
+  A4_D2 --> A4_6 : No (Wait 7 days)
+  A4_D3 --> A4_6 : Active
+  A4_D3 --> CancelKYS : No Contract
+}
+
+A4_5 --> ResumeFromSource
+
+state "Resume to Source Agent" as ResumeFromSource #C8E6C9
+
+ResumeFromSource --> Agent3 : From Agent 2/3
+ResumeFromSource --> Agent5 : From Agent 5
+ResumeFromSource --> Agent6 : From Agent 6
+
+state "Agent 5: Document Analysis\n[Agentic AI + ML] 80 min" as Agent5 #F3E5F5 {
+  state "Company Data Analysis\n[Agentic AI]" as A5_1
+  state "Legal Rep ID\n[Agentic AI + ML] (recursive)" as A5_2
+  state "LR is Entity?" as A5_D1 #FFF9C4
+  state "Turnover & Dependency\n[Agentic AI]" as A5_3
+  state "EDD Required?" as A5_D2 #FFF9C4
+  state "UBO Identification\n[Agentic AI + ML]" as A5_4
+  state "Ownership Complete?" as A5_D3 #FFF9C4
+
+  A5_1 --> A5_2
+  A5_2 --> A5_D1
+  A5_D1 --> A5_2 : Yes (Recurse)
+  A5_D1 --> A5_3 : No (Individuals)
+  A5_3 --> A5_D2
+  A5_D2 --> A5_4 : EDD
+  A5_D2 --> AnalysisComplete : SDD
+  A5_4 --> A5_D3
+  A5_D3 --> AnalysisComplete : Complete
+  A5_D3 --> HumanReview : Unresolved
+}
+
+note right of Agent5
+  **Confidence Scores:**
+  - Registry Match: 92%
+  - LR Identification: 86%
+  - Shareholder Data: 72%
+  - OCR Extraction: 78%
+  - Turnover: 88%
+end note
+
+state "Analysis Complete" as AnalysisComplete #C8E6C9
+AnalysisComplete --> Agent6
+
+state "Agent 6: Screening\n[Agentic AI + ML] 83 min" as Agent6 #FFEBEE {
+  state "CSR Exclusion Check" as A6_1
+  state "CSR Excluded?" as A6_D1 #FFF9C4
+  state "Ask Requester" as A6_2
+  state "Continue?" as A6_D2 #FFF9C4
+  state "Sanctions Screening\n[Agentic AI + ML]" as A6_3
+  state "Sanctions Hit?" as A6_D3 #FFF9C4
+  state "PEP Screening\n(EDD only)" as A6_4
+  state "NN Required?" as A6_D4 #FFF9C4
+  state "NN & E&S Screening\n[Agentic AI]" as A6_5
+  state "Materiality Decision" as A6_6
+
+  A6_1 --> A6_D1
+  A6_D1 --> A6_2 : Excluded
+  A6_D1 --> A6_3 : Not Excluded
+  A6_2 --> A6_D2
+  A6_D2 --> A6_3 : Continue
+  A6_D2 --> StopKYS : Stop
+  A6_3 --> A6_D3
+  A6_D3 --> ComplianceEscalation : Hit Found
+  A6_D3 --> A6_4 : No Hit
+  A6_4 --> A6_D4
+  A6_D4 --> A6_5 : Yes
+  A6_D4 --> ScreeningComplete : No
+  A6_5 --> A6_6
+  A6_6 --> ScreeningComplete
+}
+
+state "Screening Complete" as ScreeningComplete #C8E6C9
+ScreeningComplete --> Agent7
+
+state "Human Review\n(KYS Reviewer)" as HumanReview #E1BEE7 {
+  state "Assign to Reviewer\n(e.g., Luca)" as HR1
+  state "Reviewer Reviews\n& Resolves" as HR2
+  state "Update Case State" as HR3
+  HR1 --> HR2
+  HR2 --> HR3
+}
+
+note right of HumanReview
+  **Triggers:**
+  - Unresolved ownership
+  - Data inconsistency
+  - Complex entity matching
+  - Reviewer: Luca
+end note
+
+HumanReview --> ResumeFromHuman
+
+state "Resume from\nHuman Review" as ResumeFromHuman #C8E6C9
+
+ResumeFromHuman --> Agent5 : Ownership resolved
+ResumeFromHuman --> Agent6 : Re-run screening
+
+state "Compliance Escalation\n(Compliance Reviewer)" as ComplianceEscalation #E1BEE7 {
+  state "Escalate to Compliance\n(e.g., Sofia)" as CE1
+  state "Review Screening\nResults" as CE2
+  state "Approve / Reject" as CE3
+  CE1 --> CE2
+  CE2 --> CE3
+}
+
+note left of ComplianceEscalation
+  **Triggers:**
+  - Sanctions hit
+  - Materiality decision
+  - Risk report sign-off
+  - Reviewer: Sofia
+end note
+
+ComplianceEscalation --> ComplianceDecision
+
+state "Compliance Decision" as ComplianceDecision #FFF9C4
+
+ComplianceDecision --> Agent6 : Resume screening
+ComplianceDecision --> Agent7 : Approved
+ComplianceDecision --> StopKYS : Rejected
+
+state "Agent 7: Risk Calculation\n[Agentic AI + RPA] 27 min" as Agent7 #E8EAF6 {
+  state "Fill SRSM\n[Agentic AI]" as A7_1
+  state "Calculate Risk Score\n+ Anomaly Detection" as A7_2
+  state "Risk Rating" as A7_3
+  state "Compliance Sign-off\nRequired?" as A7_D1 #FFF9C4
+  state "Update Sourcing Hub\n[RPA]" as A7_4
+  state "Upload Proofs & SRSM" as A7_5
+  state "CREW Source?" as A7_D2 #FFF9C4
+  state "Update CREW\n[RPA]" as A7_6
+  state "Send Notification\n[RPA]" as A7_7
+  state "Mark Valid 2 Years" as A7_8
+
+  A7_1 --> A7_2
+  A7_2 --> A7_3
+  A7_3 --> A7_D1
+  A7_D1 --> ComplianceEscalation : Yes
+  A7_D1 --> A7_4 : No (Auto-approved)
+  A7_4 --> A7_5
+  A7_5 --> A7_D2
+  A7_D2 --> A7_6 : Yes
+  A7_D2 --> A7_7 : No
+  A7_6 --> A7_7
+  A7_7 --> A7_8
+}
+
+note right of Agent7
+  **Risk Ratings:**
+  Green (acceptable)
+  Amber (elevated)
+  Red (high risk)
+  Critical (block)
+
+  **Key Factors shown:**
+  - Resolved UBOs
+  - Media risk
+  - Dependency ratio
+end note
+
+Agent7 --> KYSComplete
+
+state "KYS Complete" as KYSComplete #A5D6A7 {
+  state "Export Audit Bundle" as AC1
+  state "Generate Lessons\nLearned Note" as AC2
+  state "Close Case" as AC3
+  AC1 --> AC2
+  AC2 --> AC3
+}
+
+state "STOP KYS" as StopKYS #FFCDD2 {
+  state "Log Reason" as SK1
+  state "Notify Requester" as SK2
+  SK1 --> SK2
+}
+
+state "Cancel KYS" as CancelKYS #FFCDD2 {
+  state "No Response +\nNo Contract" as CK1
+  state "Notify & Archive" as CK2
+  CK1 --> CK2
+}
+
+KYSComplete --> [*]
+StopKYS --> [*]
+CancelKYS --> [*]
+
+note right of Agent2
+  **LangGraph Checkpoints:**
+  - After each decision node
+  - Before external API calls
+  - On human escalation
+  - State persisted to PostgreSQL
+end note
+
+note right of Agent4
+  **Outreach Config:**
+  - Interval: 7 days
+  - Max follow-ups: 4
+  - Timeout: 28 days
+  - Triggered: Agents 2-7
+end note
+
+legend right
+  |= State Type |= Color |= Description |
+  | Agent | Blue | Agentic AI Processing |
+  | Decision | Yellow | Routing Decision |
+  | Complete | Green | Agent Completed |
+  | Stop | Red | Process Termination |
+  | Human Review | Purple | Reviewer Review |
+  | Compliance | Purple | Compliance Sign-off |
+
+  |= AI Enabler |= Used In |
+  | Agentic AI | All Agents (1-7) |
+  | ML | Agents 2, 5, 6 (entity resolution, classification) |
+  | RPA | Agents 2, 4, 7 (deterministic automation) |
+  | Deterministic | Agents 2, 3 (rule-based retrieval) |
+
+  **Platform: PHTN.ai + LangGraph**
+  **State: PostgreSQL + Redis**
+  **Observability: LangSmith**
+  **Current: 255 min | Target: <100 min**
+endlegend
+
+@enduml

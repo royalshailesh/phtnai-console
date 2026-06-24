@@ -1,0 +1,140 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "GT Walsheim",
+      "role": "body"
+    }
+  ],
+  "colors": {
+    "primary": "#EAB571",
+    "secondary": "#E7AA46",
+    "accent": "#EAB571",
+    "background": "#FFFFFF",
+    "textPrimary": "#000000",
+    "link": "#337AB7"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "GT Walsheim",
+      "heading": "GT Walsheim"
+    },
+    "fontStacks": {
+      "heading": [
+        "GTWalsheim-Regular"
+      ],
+      "body": [
+        "GTWalsheim-Regular"
+      ],
+      "paragraph": [
+        "GTWalsheim-Regular"
+      ]
+    },
+    "fontSizes": {
+      "h1": "36px",
+      "h2": "30px",
+      "body": "14px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "2px"
+  },
+  "components": {
+    "input": {
+      "background": "#D4D4D4",
+      "textColor": "#FFFFFF",
+      "borderColor": null,
+      "borderRadius": "0px",
+      "borderRadiusCorners": {
+        "topLeft": "0px",
+        "topRight": "0px",
+        "bottomRight": "0px",
+        "bottomLeft": "0px"
+      },
+      "shadow": "rgba(0, 0, 0, 0.075) 0px 1px 1px 0px inset"
+    },
+    "buttonPrimary": {
+      "background": "#EAB571",
+      "textColor": "#000000",
+      "borderColor": "#EAB571",
+      "borderRadius": "0px",
+      "borderRadiusCorners": {
+        "topLeft": "0px",
+        "topRight": "0px",
+        "bottomRight": "0px",
+        "bottomLeft": "0px"
+      },
+      "shadow": "none"
+    },
+    "buttonSecondary": {
+      "background": "#000000",
+      "textColor": "#EAB571",
+      "borderColor": "#000000",
+      "borderRadius": "2px",
+      "borderRadiusCorners": {
+        "topLeft": "2px",
+        "topRight": "2px",
+        "bottomRight": "2px",
+        "bottomLeft": "2px"
+      },
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "logo": "https://www.photon.com/themes/custom/photon/images/logo_photon.svg",
+    "favicon": "https://www.photon.com/sites/default/files/favicons/apple-touch-icon.png",
+    "ogImage": "http://www.photon.in/themes/custom/photon/images/logo.svg",
+    "logoHref": "File saved at: attached_assets/logoHref.html",
+    "logoAlt": "Photon Logo"
+  },
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Selected #0 because it is visible, located in the header, links to the homepage, and matches the brand name 'Photon'.",
+    "confidence": 0.95,
+    "source": "llm"
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 0,
+      "text": "Get Started\n\t\t\tContact Us",
+      "reasoning": "Button #0 with text 'Get Started Contact Us' uses a vibrant brand color (#EAB571) and has action-oriented text, making it the primary CTA."
+    },
+    "secondary": {
+      "index": 2,
+      "text": "Who We Are\n\t\t\t\tWork With Us",
+      "reasoning": "Button #2 with text 'Who We Are Work With Us' has a different background color (#000000) and serves as a secondary action, complementing the primary CTA."
+    },
+    "confidence": 0.95
+  },
+  "personality": {
+    "tone": "professional",
+    "energy": "medium",
+    "targetAudience": "business professionals"
+  },
+  "designSystem": {
+    "framework": "bootstrap",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.95,
+    "colors": 0.9,
+    "overall": 0.925
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": 0,
+        "selectedLogoReasoning": "Selected #0 because it is visible, located in the header, links to the homepage, and matches the brand name 'Photon'.",
+        "confidence": 0.95
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}

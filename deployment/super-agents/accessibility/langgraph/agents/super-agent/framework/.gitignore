@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+
+# Runtime artifacts
+.pids/
+logs/
+test-reports/
+
+# IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Test / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dashboard build artifacts
+dashboard/build/
+dashboard/node_modules/
+dashboard/.npm-cache/
+
+# Load test results
+tests/load/results/
+tests/load/*.csv

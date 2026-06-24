@@ -1,0 +1,81 @@
+{
+  "agent_id": "site_auditor_agent",
+  "name": "Site Auditor",
+  "description": "Audits every page from the crawler against WCAG 2.2 checks (A/AA/AAA) and produces a per-page score + an overall pass-rate dashboard.",
+  "version": "1.0.0",
+  "owner": "phtnai-accessibility-team",
+  "tenant": "phtnai",
+  "status": "production",
+  "category": "ACCESSIBILITY_AUDIT",
+  "tags": [
+    "accessibility",
+    "wcag",
+    "multi-page"
+  ],
+  "metadata": {
+    "product": "accessibility",
+    "pipeline_stage": 2,
+    "uses_llm": false
+  },
+  "network": {
+    "endpoint": "http://0.0.0.0:7102",
+    "port": 7102,
+    "host": "0.0.0.0"
+  },
+  "domain": "domain_accessibility",
+  "capabilities": [
+    "site.audit"
+  ],
+  "skills": [
+    {
+      "skill_id": "site.audit",
+      "name": "Per-page WCAG audit",
+      "description": "Fetches each URL and emits per-page findings + per-WCAG-level pass rates.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "base_url": {
+            "type": "string"
+          },
+          "audit_timeout_ms": {
+            "type": "integer",
+            "default": 20000
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "base_url": {
+            "type": "string"
+          },
+          "audit_pages": {
+            "type": "array"
+          },
+          "overall": {
+            "type": "object"
+          }
+        }
+      },
+      "owner_agent_id": "site_auditor_agent"
+    }
+  ],
+  "mcp": {
+    "server": {
+      "port": 7102
+    }
+  }
+}

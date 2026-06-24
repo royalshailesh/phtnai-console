@@ -1,0 +1,242 @@
+19:29:35  + date -u +%Y-%m-%dT%H:%M:%SZ
+19:29:35  + git rev-parse HEAD
+19:29:35  + docker build --build-arg BUILD_DATE=2026-06-02T13:59:34Z --build-arg VCS_REF=635113bc8 --build-arg COMMIT_SHA=635113bc8 --build-arg BRANCH_NAME=oreilly-frontend --label branch=oreilly-frontend --label commit=635113bc8 --label commit.full=635113bc82a373b25c419b1893541e64e3c25772 -t phtnaiaks.azurecr.io/oreilly-frontend:635113bc8 -f ./Dockerfile .
+19:29:36  #0 building with "default" instance using docker driver
+19:29:36  
+19:29:36  #1 [internal] load build definition from Dockerfile
+19:29:36  #1 transferring dockerfile: 1.60kB done
+19:29:36  #1 DONE 0.0s
+19:29:36  
+19:29:36  #2 [internal] load metadata for docker.io/library/node:24-alpine
+19:29:37  #2 DONE 0.7s
+19:29:37  
+19:29:37  #3 [internal] load metadata for docker.io/library/nginx:alpine
+19:29:37  #3 DONE 0.7s
+19:29:37  
+19:29:37  #4 [internal] load .dockerignore
+19:29:37  #4 transferring context: 106B done
+19:29:37  #4 DONE 0.0s
+19:29:37  
+19:29:37  #5 [stage-1 1/6] FROM docker.io/library/nginx:alpine@sha256:8b1e78743a03dbb2c95171cc58639fef29abc8816598e27fb910ed2e621e589a
+19:29:37  #5 resolve docker.io/library/nginx:alpine@sha256:8b1e78743a03dbb2c95171cc58639fef29abc8816598e27fb910ed2e621e589a 0.0s done
+19:29:37  #5 ...
+19:29:37  
+19:29:37  #6 [internal] load build context
+19:29:37  #6 transferring context: 1.87MB 0.0s done
+19:29:37  #6 DONE 0.1s
+19:29:37  
+19:29:37  #5 [stage-1 1/6] FROM docker.io/library/nginx:alpine@sha256:8b1e78743a03dbb2c95171cc58639fef29abc8816598e27fb910ed2e621e589a
+19:29:37  #5 sha256:fbaed3f7fcbe6a0d591ac8601934f1f05252cee42741fde9e950dce55580af18 1.05MB / 20.28MB 0.2s
+19:29:37  #5 sha256:a5008f4a4b257356728e2feaf2b5b9e2054c0c577d324e76abbf14470b5f1cfd 1.40kB / 1.40kB 0.1s done
+19:29:37  #5 sha256:fbaed3f7fcbe6a0d591ac8601934f1f05252cee42741fde9e950dce55580af18 14.68MB / 20.28MB 0.3s
+19:29:37  #5 sha256:e654dbbbb9e15a1fa035d24728aeeb60bc655f4ebd4d6215a496b77a7d104697 1.21kB / 1.21kB 0.1s done
+19:29:37  #5 sha256:94d083cf706ab544ec7e9bcaba5c164db87b3d3a56176bf2fca440d535c16b0d 405B / 405B 0.1s done
+19:29:37  #5 sha256:fbaed3f7fcbe6a0d591ac8601934f1f05252cee42741fde9e950dce55580af18 20.28MB / 20.28MB 0.4s done
+19:29:37  #5 sha256:de1b677d8c003ce9e558f3a0cd4dec3c035f424ecddd68063043a593ad572257 957B / 957B 0.1s done
+19:29:37  #5 sha256:43f834d60d8af3f133c7e76a202d28cd62cc026a561edca72ee752ef01bfaacd 628B / 628B 0.1s done
+19:29:37  #5 sha256:abaae85d1626e429b3f1209aea369c0af9562cc06b5e075c006e0f699bba35f2 1.05MB / 1.88MB 0.2s
+19:29:37  #5 sha256:abaae85d1626e429b3f1209aea369c0af9562cc06b5e075c006e0f699bba35f2 1.88MB / 1.88MB 0.2s done
+19:29:37  #5 extracting sha256:abaae85d1626e429b3f1209aea369c0af9562cc06b5e075c006e0f699bba35f2
+19:29:38  #5 extracting sha256:abaae85d1626e429b3f1209aea369c0af9562cc06b5e075c006e0f699bba35f2 0.2s done
+19:29:38  #5 extracting sha256:43f834d60d8af3f133c7e76a202d28cd62cc026a561edca72ee752ef01bfaacd done
+19:29:38  #5 extracting sha256:de1b677d8c003ce9e558f3a0cd4dec3c035f424ecddd68063043a593ad572257 0.0s done
+19:29:38  #5 extracting sha256:94d083cf706ab544ec7e9bcaba5c164db87b3d3a56176bf2fca440d535c16b0d 0.0s done
+19:29:38  #5 extracting sha256:e654dbbbb9e15a1fa035d24728aeeb60bc655f4ebd4d6215a496b77a7d104697 0.0s done
+19:29:38  #5 extracting sha256:a5008f4a4b257356728e2feaf2b5b9e2054c0c577d324e76abbf14470b5f1cfd 0.0s done
+19:29:38  #5 DONE 1.0s
+19:29:38  
+19:29:38  #7 [build 1/9] FROM docker.io/library/node:24-alpine@sha256:2bdb65ed1dab192432bc31c95f94155ca5ad7fc1392fb7eb7526ab682fa5bf14
+19:29:38  #7 resolve docker.io/library/node:24-alpine@sha256:2bdb65ed1dab192432bc31c95f94155ca5ad7fc1392fb7eb7526ab682fa5bf14 0.0s done
+19:29:38  #7 sha256:c7fd89fde4162535dc23357092d0e79d83508e8176f3aee3aef4a3a20ec1f450 445B / 445B 0.1s done
+19:29:38  #7 sha256:414f813165cf3485659f259590b5a84ca11c7caa28c508fff740ddb7f59f00ef 1.26MB / 1.26MB 0.2s done
+19:29:38  #7 sha256:eea2c8c31119c028a455d4bf33b2d3db30709fc3cbe5731a86fd418a2f2a047b 52.28MB / 52.28MB 0.8s done
+19:29:38  #7 sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 3.86MB / 3.86MB 0.3s done
+19:29:38  #7 extracting sha256:6a0ac1617861a677b045b7ff88545213ec31c0ff08763195a70a4a5adda577bb 0.3s done
+19:29:38  #7 extracting sha256:eea2c8c31119c028a455d4bf33b2d3db30709fc3cbe5731a86fd418a2f2a047b
+19:29:39  #7 ...
+19:29:39  
+19:29:39  #5 [stage-1 1/6] FROM docker.io/library/nginx:alpine@sha256:8b1e78743a03dbb2c95171cc58639fef29abc8816598e27fb910ed2e621e589a
+19:29:39  #5 extracting sha256:fbaed3f7fcbe6a0d591ac8601934f1f05252cee42741fde9e950dce55580af18 0.9s done
+19:29:39  #5 DONE 1.8s
+19:29:39  
+19:29:39  #8 [stage-1 2/6] RUN apk upgrade --no-cache
+19:29:40  #8 ...
+19:29:40  
+19:29:40  #7 [build 1/9] FROM docker.io/library/node:24-alpine@sha256:2bdb65ed1dab192432bc31c95f94155ca5ad7fc1392fb7eb7526ab682fa5bf14
+19:29:40  #7 extracting sha256:eea2c8c31119c028a455d4bf33b2d3db30709fc3cbe5731a86fd418a2f2a047b 2.1s done
+19:29:40  #7 extracting sha256:414f813165cf3485659f259590b5a84ca11c7caa28c508fff740ddb7f59f00ef 0.1s done
+19:29:40  #7 extracting sha256:c7fd89fde4162535dc23357092d0e79d83508e8176f3aee3aef4a3a20ec1f450 done
+19:29:40  #7 DONE 3.1s
+19:29:40  
+19:29:40  #8 [stage-1 2/6] RUN apk upgrade --no-cache
+19:29:40  #8 1.296 (1/2) Upgrading aom-libs (3.13.1-r1 -> 3.14.1-r0)
+19:29:40  #8 1.446 (2/2) Upgrading libxml2 (2.13.9-r0 -> 2.13.9-r1)
+19:29:40  #8 1.474 OK: 59.0 MiB in 71 packages
+19:29:41  #8 ...
+19:29:41  
+19:29:41  #9 [build 2/9] RUN apk upgrade --no-cache
+19:29:41  #9 1.168 OK: 10.9 MiB in 18 packages
+19:29:41  #9 DONE 1.6s
+19:29:42  
+19:29:42  #8 [stage-1 2/6] RUN apk upgrade --no-cache
+19:29:42  #8 DONE 2.8s
+19:29:42  
+19:29:42  #10 [build 3/9] WORKDIR /app
+19:29:42  #10 DONE 0.1s
+19:29:42  
+19:29:42  #11 [build 4/9] RUN corepack enable && corepack prepare pnpm@9 --activate
+19:29:42  #11 0.756 Preparing pnpm@9 for immediate activation...
+19:29:43  #11 DONE 1.7s
+19:29:43  
+19:29:43  #12 [build 5/9] COPY package.json ./
+19:29:43  #12 DONE 0.0s
+19:29:43  
+19:29:43  #13 [build 6/9] COPY vendor ./vendor
+19:29:43  #13 DONE 0.0s
+19:29:43  
+19:29:43  #14 [build 7/9] RUN pnpm install --ignore-workspace
+19:29:44  #14 0.861 (node:1) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+19:29:44  #14 0.861 (Use `node --trace-deprecation ...` to show where the warning was created)
+19:29:44  #14 1.216 Progress: resolved 1, reused 0, downloaded 0, added 0
+19:29:44  #14 1.379 
+19:29:44  #14 1.379    ╭──────────────────────────────────────────────────────────────────╮
+19:29:44  #14 1.379    │                                                                  │
+19:29:44  #14 1.379    │                Update available! 9.15.9 → 11.5.1.                │
+19:29:44  #14 1.379    │   Changelog: https://github.com/pnpm/pnpm/releases/tag/v11.5.1   │
+19:29:44  #14 1.379    │            Run "corepack use pnpm@11.5.1" to update.             │
+19:29:44  #14 1.379    │                                                                  │
+19:29:44  #14 1.379    ╰──────────────────────────────────────────────────────────────────╯
+19:29:44  #14 1.379 
+19:29:45  #14 2.250 Progress: resolved 51, reused 1, downloaded 42, added 0
+19:29:46  #14 2.396  WARN  deprecated recharts@2.15.4: 1.x and 2.x branches are no longer active. Bump to Recharts v3 to receive latest features and bugfixes. See https://github.com/recharts/recharts/wiki/3.0-migration-guide
+19:29:47  #14 3.329 Progress: resolved 65, reused 1, downloaded 45, added 0
+19:29:48  #14 4.329 Progress: resolved 131, reused 1, downloaded 53, added 0
+19:29:48  #14 5.346 Progress: resolved 179, reused 1, downloaded 55, added 0
+19:29:49  #14 6.349 Progress: resolved 266, reused 1, downloaded 56, added 0
+19:29:51  #14 7.350 Progress: resolved 275, reused 1, downloaded 110, added 0
+19:29:52  #14 8.352 Progress: resolved 275, reused 1, downloaded 185, added 0
+19:29:53  #14 9.352 Progress: resolved 350, reused 1, downloaded 246, added 0
+19:29:53  #14 10.15 Packages: +333
+19:29:53  #14 10.15 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+19:29:54  #14 10.36 Progress: resolved 401, reused 1, downloaded 323, added 0
+19:29:54  #14 11.36 Progress: resolved 401, reused 1, downloaded 332, added 321
+19:29:55  #14 11.37 Progress: resolved 401, reused 1, downloaded 332, added 333, done
+19:29:55  #14 11.48 .../esbuild@0.27.7/node_modules/esbuild postinstall$ node install.js
+19:29:55  #14 11.57 .../esbuild@0.27.7/node_modules/esbuild postinstall: Done
+19:29:56  #14 12.23 
+19:29:56  #14 12.23 dependencies:
+19:29:56  #14 12.23 + react-markdown 10.1.0
+19:29:56  #14 12.23 + remark-gfm 4.0.1
+19:29:56  #14 12.23 
+19:29:56  #14 12.23 devDependencies:
+19:29:56  #14 12.23 + @hookform/resolvers 3.10.0 (5.4.0 is available)
+19:29:56  #14 12.23 + @radix-ui/react-accordion 1.2.12
+19:29:56  #14 12.23 + @radix-ui/react-alert-dialog 1.1.15
+19:29:56  #14 12.23 + @radix-ui/react-aspect-ratio 1.1.8
+19:29:56  #14 12.23 + @radix-ui/react-avatar 1.1.11
+19:29:56  #14 12.23 + @radix-ui/react-checkbox 1.3.3
+19:29:56  #14 12.23 + @radix-ui/react-collapsible 1.1.12
+19:29:56  #14 12.23 + @radix-ui/react-context-menu 2.2.16
+19:29:56  #14 12.23 + @radix-ui/react-dialog 1.1.15
+19:29:56  #14 12.23 + @radix-ui/react-dropdown-menu 2.1.16
+19:29:56  #14 12.23 + @radix-ui/react-hover-card 1.1.15
+19:29:56  #14 12.23 + @radix-ui/react-label 2.1.8
+19:29:56  #14 12.23 + @radix-ui/react-menubar 1.1.16
+19:29:56  #14 12.23 + @radix-ui/react-navigation-menu 1.2.14
+19:29:56  #14 12.23 + @radix-ui/react-popover 1.1.15
+19:29:56  #14 12.23 + @radix-ui/react-progress 1.1.8
+19:29:56  #14 12.23 + @radix-ui/react-radio-group 1.3.8
+19:29:56  #14 12.23 + @radix-ui/react-scroll-area 1.2.10
+19:29:56  #14 12.23 + @radix-ui/react-select 2.2.6
+19:29:56  #14 12.23 + @radix-ui/react-separator 1.1.8
+19:29:56  #14 12.23 + @radix-ui/react-slider 1.3.6
+19:29:56  #14 12.23 + @radix-ui/react-slot 1.2.4
+19:29:56  #14 12.23 + @radix-ui/react-switch 1.2.6
+19:29:56  #14 12.23 + @radix-ui/react-tabs 1.1.13
+19:29:56  #14 12.23 + @radix-ui/react-toast 1.2.15
+19:29:56  #14 12.23 + @radix-ui/react-toggle 1.1.10
+19:29:56  #14 12.23 + @radix-ui/react-toggle-group 1.1.11
+19:29:56  #14 12.23 + @radix-ui/react-tooltip 1.2.8
+19:29:56  #14 12.23 + @replit/vite-plugin-cartographer 0.5.5
+19:29:56  #14 12.23 + @replit/vite-plugin-dev-banner 0.1.2
+19:29:56  #14 12.23 + @replit/vite-plugin-runtime-error-modal 0.0.6
+19:29:56  #14 12.23 + @tailwindcss/typography 0.5.19
+19:29:56  #14 12.23 + @tailwindcss/vite 4.3.0
+19:29:56  #14 12.23 + @tanstack/react-query 5.100.14
+19:29:56  #14 12.23 + @types/node 25.9.1
+19:29:56  #14 12.23 + @types/react 19.2.16
+19:29:56  #14 12.23 + @types/react-dom 19.2.3
+19:29:56  #14 12.23 + @vitejs/plugin-react 5.2.0 (6.0.2 is available)
+19:29:56  #14 12.23 + @workspace/api-client-react 0.0.0
+19:29:56  #14 12.23 + class-variance-authority 0.7.1
+19:29:56  #14 12.23 + clsx 2.1.1
+19:29:56  #14 12.23 + cmdk 1.1.1
+19:29:56  #14 12.23 + date-fns 3.6.0 (4.4.0 is available)
+19:29:56  #14 12.23 + embla-carousel-react 8.6.0
+19:29:56  #14 12.23 + framer-motion 12.40.0
+19:29:56  #14 12.23 + input-otp 1.4.2
+19:29:56  #14 12.23 + lucide-react 0.545.0 (1.17.0 is available)
+19:29:56  #14 12.23 + next-themes 0.4.6
+19:29:56  #14 12.23 + react 19.1.0 (19.2.7 is available)
+19:29:56  #14 12.23 + react-day-picker 9.14.0 (10.0.1 is available)
+19:29:56  #14 12.23 + react-dom 19.1.0 (19.2.7 is available)
+19:29:56  #14 12.23 + react-hook-form 7.77.0
+19:29:56  #14 12.23 + react-icons 5.6.0
+19:29:56  #14 12.23 + react-resizable-panels 2.1.9 (4.11.2 is available)
+19:29:56  #14 12.23 + recharts 2.15.4 (3.8.1 is available) deprecated
+19:29:56  #14 12.23 + sonner 2.0.7
+19:29:56  #14 12.23 + tailwind-merge 3.6.0
+19:29:56  #14 12.23 + tailwindcss 4.3.0
+19:29:56  #14 12.23 + tw-animate-css 1.4.0
+19:29:56  #14 12.23 + vaul 1.1.2
+19:29:56  #14 12.23 + vite 7.3.5 (8.0.16 is available)
+19:29:56  #14 12.23 + wouter 3.10.0
+19:29:56  #14 12.23 + zod 3.25.76 (4.4.3 is available)
+19:29:56  #14 12.23 
+19:29:56  #14 12.24 Done in 11.9s using pnpm v9.15.9
+19:29:57  #14 DONE 13.6s
+19:29:57  
+19:29:57  #15 [build 8/9] COPY . .
+19:29:57  #15 DONE 0.3s
+19:29:57  
+19:29:57  #16 [build 9/9] RUN PORT=8080 BASE_PATH=/oreilly-frontend pnpm run build
+19:29:58  #16 0.695 
+19:29:58  #16 0.695 > @workspace/web@0.0.0 build /app
+19:29:58  #16 0.695 > vite build --config vite.config.ts
+19:29:58  #16 0.695 
+19:29:58  #16 1.182 vite v7.3.5 building client environment for production...
+19:29:58  #16 1.308 transforming...
+19:29:59  #16 2.042 ✓ 14 modules transformed.
+19:29:59  #16 2.053 ✗ Build failed in 825ms
+19:29:59  #16 2.054 error during build:
+19:29:59  #16 2.054 [vite:load-fallback] Could not load /app/src/pages/hub (imported by src/App.tsx): ENOENT: no such file or directory, open '/app/src/pages/hub'
+19:29:59  #16 2.054     at async open (node:internal/fs/promises:640:25)
+19:29:59  #16 2.054     at async Object.readFile (node:internal/fs/promises:1287:14)
+19:29:59  #16 2.054     at async Object.handler (file:///app/node_modules/.pnpm/vite@7.3.5_@types+node@25.9.1_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:33249:21)
+19:29:59  #16 2.054     at async PluginDriver.hookFirstAndGetPlugin (file:///app/node_modules/.pnpm/rollup@4.61.0/node_modules/rollup/dist/es/shared/node-entry.js:22859:28)
+19:29:59  #16 2.054     at async file:///app/node_modules/.pnpm/rollup@4.61.0/node_modules/rollup/dist/es/shared/node-entry.js:21846:33
+19:29:59  #16 2.054     at async Queue.work (file:///app/node_modules/.pnpm/rollup@4.61.0/node_modules/rollup/dist/es/shared/node-entry.js:23087:32)
+19:29:59  #16 2.082  ELIFECYCLE  Command failed with exit code 1.
+19:29:59  #16 ERROR: process "/bin/sh -c PORT=8080 BASE_PATH=/oreilly-frontend pnpm run build" did not complete successfully: exit code: 1
+19:29:59  ------
+19:29:59   > [build 9/9] RUN PORT=8080 BASE_PATH=/oreilly-frontend pnpm run build:
+19:29:59  2.053 ✗ Build failed in 825ms
+19:29:59  2.054 error during build:
+19:29:59  2.054 [vite:load-fallback] Could not load /app/src/pages/hub (imported by src/App.tsx): ENOENT: no such file or directory, open '/app/src/pages/hub'
+19:29:59  2.054     at async open (node:internal/fs/promises:640:25)
+19:29:59  2.054     at async Object.readFile (node:internal/fs/promises:1287:14)
+19:29:59  2.054     at async Object.handler (file:///app/node_modules/.pnpm/vite@7.3.5_@types+node@25.9.1_jiti@2.7.0_lightningcss@1.32.0/node_modules/vite/dist/node/chunks/config.js:33249:21)
+19:29:59  2.054     at async PluginDriver.hookFirstAndGetPlugin (file:///app/node_modules/.pnpm/rollup@4.61.0/node_modules/rollup/dist/es/shared/node-entry.js:22859:28)
+19:29:59  2.054     at async file:///app/node_modules/.pnpm/rollup@4.61.0/node_modules/rollup/dist/es/shared/node-entry.js:21846:33
+19:29:59  2.054     at async Queue.work (file:///app/node_modules/.pnpm/rollup@4.61.0/node_modules/rollup/dist/es/shared/node-entry.js:23087:32)
+19:29:59  2.082  ELIFECYCLE  Command failed with exit code 1.
+19:29:59  ------
+19:29:59  Dockerfile:12
+19:29:59  --------------------
+19:29:59    10 |     RUN pnpm install --ignore-workspace
+19:29:59    11 |     COPY . .
+19:29:59    12 | >>> RUN PORT=8080 BASE_PATH=/oreilly-frontend pnpm run build
+19:29:59    13 |     
+19:29:59    14 |     # --- runtime stage ---
+19:29:59  --------------------
+19:29:59  ERROR: failed to build: failed to solve: process "/bin/sh -c PORT=8080 BASE_PATH=/oreilly-frontend pnpm run build" did not complete successfully: exit code: 1

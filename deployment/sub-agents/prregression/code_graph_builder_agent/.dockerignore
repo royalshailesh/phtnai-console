@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.env
+.env.*
+tests/
+.git/
+docs/
+*.md

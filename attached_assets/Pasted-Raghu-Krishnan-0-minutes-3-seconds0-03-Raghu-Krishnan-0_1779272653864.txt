@@ -1,0 +1,183 @@
+Raghu Krishnan
+0 minutes 3 seconds0:03
+Raghu Krishnan 0 minutes 3 seconds
+And at Gap, it went nowhere, but at least we came up with C.K. came up with some seven agents that could create from code, create a code graph, create a feature graph, eventually end up creating a test bed, a test bank.
+Raghu Krishnan 0 minutes 22 seconds
+And with every single new PR that comes in, compare the code change in the PR against the code graph or the feature graph, find out what has changed, use that and the test bank in order to identify what is the impact to regression test cases, make corresponding changes and send it for approval. So that was one thing.
+Raghu Krishnan 0 minutes 41 seconds
+Last is what Mukund Somasundaram has built, which is AI based accessibility and what Balaji has discovered with respect to playwright associated with trying to identify issues on a particular page.
+Raghu Krishnan 1 minute 1 second
+Accessibility-related issues, yeah.
+
+Balaji Ramamurthy
+1 minute 1 second1:01
+Balaji Ramamurthy 1 minute 1 second
+It's an area snapshot, so for a given page, the whole browser does an area snapshot, and that becomes the data point for accessibility input as well. So the area snapshot can be given to A to figure out, like, does it align to WCAG 2.2 standards, and it actually gives back.
+Balaji Ramamurthy 1 minute 21 seconds
+the gaps that it finds and that gap we want to give it to the agent area which Mukund Sen built and thereby we will be able to get if that whole gap that is mentioned in the area snapshot is actually a problem or like is there.
+Balaji Ramamurthy 1 minute 40 seconds
+an issue, all of those will be actually fed in. So that is the input that is the demo that we want to show. The last part, tying up the area snapshot and agent area is not yet done, but these two exist as two different pieces right now, both of them using AI.
+SS
+
+Senthilkumar Shanmugam
+1 minute 56 seconds1:56
+Senthilkumar Shanmugam 1 minute 56 seconds
+Okay.
+
+Raghu Krishnan
+2 minutes2:00
+Raghu Krishnan 2 minutes
+So, I mean, without, I know we didn't have much context with you, so these were all the different demos that we wanted to show.
+Raghu Krishnan 2 minutes 10 seconds
+Said that you, you, you have a an agent that actually creates.
+
+Alaa Wayel Inmair
+48 minutes 27 seconds48:27
+Alaa Wayel Inmair 48 minutes 27 seconds
+Okay.
+C
+Chennai-Photon-Innovation-Lounge
+48 minutes 29 seconds48:29
+Chennai-Photon-Innovation-Lounge 48 minutes 29 seconds
+and generate like user stories and test cases.
+Chennai-Photon-Innovation-Lounge 48 minutes 34 seconds
+Right now, CK is kind of like put together some very rudimentary.
+Chennai-Photon-Innovation-Lounge 48 minutes 42 seconds
+Commission approach, I don't think he's implemented anything yet, but in the next meeting, let's talk about that and let's see whether we can actually create an agent that.
+Chennai-Photon-Innovation-Lounge 48 minutes 57 seconds
+I mean, if you can create an agent that reads code and converts it into some other code for some of the technology stack, why can't we actually create like user stories and test cases, right? And their problem statement, what GAP is trying to solve is, hey, I have code.
+
+Alaa Wayel Inmair
+49 minutes 9 seconds49:09
+Alaa Wayel Inmair 49 minutes 9 seconds
+No.
+Alaa Wayel Inmair 49 minutes 13 seconds
+Bharat, Bharat, Bharat.
+SS
+Senthilkumar Shanmugam
+49 minutes 16 seconds49:16
+Senthilkumar Shanmugam 49 minutes 16 seconds
+Yeah.
+C
+Chennai-Photon-Innovation-Lounge
+49 minutes 16 seconds49:16
+Chennai-Photon-Innovation-Lounge 49 minutes 16 seconds
+I have 2000 regression test cases, but I don't think...
+SS
+Senthilkumar Shanmugam
+49 minutes 19 seconds49:19
+Senthilkumar Shanmugam 49 minutes 19 seconds
+What?
+C
+Chennai-Photon-Innovation-Lounge
+49 minutes 22 seconds49:22
+Chennai-Photon-Innovation-Lounge 49 minutes 22 seconds
+All of my code is covered because every time I release, there is some problem or the other, even though my revision test cases all pass, something fails, which means they have gaps in their revision test cases, right? So they're trying to figure out what those gaps are.
+Chennai-Photon-Innovation-Lounge 49 minutes 42 seconds
+So the approach is, can you scan the code and generate, say, hey, here are 2,600 test cases, you have 2,500, here are 100 things that you don't have, kind of thing.
+Chennai-Photon-Innovation-Lounge 49 minutes 55 seconds
+Now, if you're able to do that.
+
+Alaa Wayel Inmair
+49 minutes 55 seconds49:55
+Alaa Wayel Inmair 49 minutes 55 seconds
+Or a similar experience, like what Nilesh was showing, right? Like we heals the gaps, like it becomes more of a questions and validation to the product manager or whatever, like, hey, is it this way, is it that way? We see a discrepancy in the test cases, we see gaps. It becomes more of a back and forth to set what the expectations are, right, from a product perspective, and then it will change.
+Alaa Wayel Inmair 50 minutes 18 seconds
+will give because in some cases you have to give feedback to the AI on which direction is correct, right? So yeah, okay.
+C
+Chennai-Photon-Innovation-Lounge
+50 minutes 23 seconds50:23
+Chennai-Photon-Innovation-Lounge 50 minutes 23 seconds
+Yes, yes, yes, yes.
+Chennai-Photon-Innovation-Lounge 50 minutes 27 seconds
+Yeah, because your existing suite of test cases could be incorrect, could be missing, could be redundant.
+
+Alaa Wayel Inmair
+50 minutes 35 seconds50:35
+Alaa Wayel Inmair 50 minutes 35 seconds
+Yeah, yes, redundant. There is some things that are contradicting with each other, right? It's either this or that, yeah.
+C
+Chennai-Photon-Innovation-Lounge
+50 minutes 37 seconds50:37
+Chennai-Photon-Innovation-Lounge 50 minutes 37 seconds
+Right.
+
+Alaa Wayel Inmair
+50 minutes 45 seconds50:45
+Alaa Wayel Inmair 50 minutes 45 seconds
+Yes.
+Alaa Wayel Inmair 50 minutes 48 seconds
+Of.
+Alaa Wayel Inmair 50 minutes 55 seconds
+Should be up, yeah, exactly, yes.
+C
+Chennai-Photon-Innovation-Lounge
+50 minutes 59 seconds50:59
+Chennai-Photon-Innovation-Lounge 50 minutes 59 seconds
+So yes, there has to be an interface, but primarily at heart, the engine, the agent has to be able to read the code and translate it into requirements and test cases. Now, that is something we have proposed. So can you guys take that on as something that
+
+Alaa Wayel Inmair
+51 minutes 9 seconds51:09
+Alaa Wayel Inmair 51 minutes 9 seconds
+Yes.
+Alaa Wayel Inmair 51 minutes 11 seconds
+Yes.
+C
+Chennai-Photon-Innovation-Lounge
+51 minutes 19 seconds51:19
+Chennai-Photon-Innovation-Lounge 51 minutes 19 seconds
+and take a look at what it takes to actually create that.
+
+Alaa Wayel Inmair
+51 minutes 21 seconds51:21
+Alaa Wayel Inmair 51 minutes 21 seconds
+This.
+Alaa Wayel Inmair 51 minutes 23 seconds
+Yep, yes, Harry, so both.
+SS
+Senthilkumar Shanmugam
+51 minutes 25 seconds51:25
+Senthilkumar Shanmugam 51 minutes 25 seconds
+Yeah.
+C
+Chennai-Photon-Innovation-Lounge
+51 minutes 25 seconds51:25
+Chennai-Photon-Innovation-Lounge 51 minutes 25 seconds
+But we'll set up one more discussion before you do more work with CK. He had some ideas. Let's talk through that and then see whether this is feasible, realistic.
+
+Alaa Wayel Inmair
+51 minutes 31 seconds51:31
+Alaa Wayel Inmair 51 minutes 31 seconds
+Sure.
+Alaa Wayel Inmair 51 minutes 34 seconds
+Sure.
+SS
+Senthilkumar Shanmugam
+51 minutes 35 seconds51:35
+Senthilkumar Shanmugam 51 minutes 35 seconds
+Sure.
+C
+Chennai-Photon-Innovation-Lounge
+51 minutes 36 seconds51:36
+Chennai-Photon-Innovation-Lounge 51 minutes 36 seconds
+Okay. All right. Thank you, Visa.
+
+Alaa Wayel Inmair
+51 minutes 37 seconds51:37
+Alaa Wayel Inmair 51 minutes 37 seconds
+Okay.
+SS
+Senthilkumar Shanmugam
+51 minutes 39 seconds51:39
+Senthilkumar Shanmugam 51 minutes 39 seconds
+Thank you.
+
+Alaa Wayel Inmair
+51 minutes 39 seconds51:39
+Alaa Wayel Inmair 51 minutes 39 seconds
+Thank you.
+
+Raghu Krishnan
+51 minutes 39 seconds51:39
+Raghu Krishnan 51 minutes 39 seconds
+Thank you. Thanks.

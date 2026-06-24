@@ -1,0 +1,89 @@
+1. Accessibility — "Is my website usable by everyone?"
+The pain: Every product team is supposed to meet WCAG (the legal accessibility standard — screen readers, color contrast, keyboard nav, etc.), but actually auditing a site is tedious and most lighthouse-style tools miss the semantic stuff.
+What it does: You paste a URL → the platform spins up a headless browser, captures the full ARIA tree (the semantic layer assistive tech uses), runs heuristics against WCAG 2.2 AA, and hands you back a markdown report of violations with severity.
+Who it's for: QA leads, accessibility officers, agencies signing off a client site before launch.
+Real moment of use: "We're shipping the new marketing site Friday — run this against staging, give me the list of blockers."
+ 
+2. Req → Design → Test (reqdsgn) — "Turn a one-line idea into a shippable spec."
+The pain: A PM writes "add SSO login." Now an engineer needs a requirements doc, a tech design, test cases, and ideally automation scripts. That's 2-3 days of writing across 4 documents that nobody enjoys producing.
+What it does: You give it a feature brief (and optionally a repo URL). It runs a 4-stage LLM pipeline:
+1. Requirements — user stories, acceptance criteria, edge cases
+2. Design — technical approach, data model, API shape
+3. Test cases — manual test scenarios derived from the requirements
+4. Automation — JMeter .jmx files for the test cases
+Each stage feeds the next, so the test cases actually match the requirements, and the automation actually matches the test cases. The DSP / QAdutchspec templates are the "house style" prompts that keep output consistent across features.
+Who it's for: PMs, tech leads, QA engineers — anyone who has to author specs.
+Real moment of use: Sprint planning. "Here are 5 new features. Generate the spec packs by tomorrow."
+ 
+3. PR Regression — "Will this PR break something somewhere else?"
+The pain: A developer touches userService.ts. That file is imported by 14 things. Three of those are critical paths. Code review catches obvious bugs but misses blast radius — the "did you know this also affects the checkout flow?" question.
+What it does: Builds two graphs — a code graph (what calls what) and a feature graph (which user-facing features depend on which code) — then scores each PR for regression risk. Highlights which features need a deeper smoke test before merging.
+Who it's for: Tech leads, release managers, the on-call engineer who has to approve merges.
+Real moment of use: "PR #847 changes auth middleware — what features should QA hit before we deploy?"
+ 
+4. Frontend Testing Agent — “Automate UI testing from Jira to report”
+The pain:
+QA teams spend too much time reading Jira stories, checking readiness, writing Playwright test cases, running tests, recording evidence, creating bugs, retesting fixes, and updating Jira manually.
+What it does:
+The agent fetches Jira stories, checks whether the story is ready for QA, generates Playwright test cases, applies QA governance checks, executes the tests, captures videos/screenshots/logs as proof, creates bugs for failures, syncs defects back to Jira, retests after fixes, and publishes the final QA report in Jira.
+Flow:
+Fetch Jira story
+→ Check story readiness
+→ Generate Playwright test cases
+→ QA governance review
+→ Run UI test cases
+→ Capture recorded videos as proof
+→ Show live execution logs
+→ Create bugs for failed cases
+→ Sync bugs to Jira
+→ Retest after fixes
+→ Publish final report to Jira
+Who it is for:
+QA engineers, QA leads, product teams, release managers.
+Real moment of use:
+“We have 10 frontend stories ready for sprint testing. Generate Playwright tests, run them, create bugs, and publish the QA sign-off report in Jira.”
+ 
+5. Backend Testing Agent — “Automate API and service testing from Jira to report”
+The pain:
+Backend testing requires understanding Jira stories, identifying APIs, preparing test scenarios, writing BDD tests, validating responses, checking logs, creating bugs, retesting fixes, and updating Jira — all of which is repetitive and time-consuming.
+What it does:
+The agent fetches Jira stories, checks story readiness, generates Behave BDD test cases, applies QA governance, runs backend/API tests, shows live logs, creates bugs for failures, syncs them to Jira, retests after fixes, and publishes the final backend QA report in Jira.
+Flow:
+Fetch Jira story
+→ Check story readiness
+→ Generate Behave test cases
+→ QA governance review
+→ Run backend/API test cases
+→ Show live execution logs
+→ Create bugs for failed cases
+→ Sync bugs to Jira
+→ Retest after fixes
+→ Publish final report to Jira
+Who it is for:
+Backend QA engineers, automation testers, API teams, platform teams, release owners.
+Real moment of use:
+“API stories are ready for QA. Generate Behave scenarios, run API tests, raise defects automatically, retest once fixed, and update Jira with the evidence.”
+ 
+6. BA Agent — “Turn raw business input into Jira-ready delivery backlog”
+The pain:
+Business teams share raw ideas in emails, calls, notes, PDFs, or short briefs. BAs then spend days converting that information into PRDs, clarifying gaps, breaking it into epics/features/user stories, writing acceptance criteria, checking story quality, and publishing everything into Jira.
+What it does:
+The BA Agent takes raw business input, structures it into a PRD, rates the PRD quality, identifies ambiguities, asks the user clarification questions, updates the PRD based on answers, breaks the requirement into epics, features, user stories, and acceptance criteria, performs user story governance, publishes approved backlog items to Jira, and also generates frontend UI prompts for design/prototype creation.
+Flow:
+Get raw business input
+→ Structure PRD
+→ Rate PRD quality
+→ Ask ambiguity/clarification questions
+→ Capture user answers
+→ Refine PRD
+→ Generate epics
+→ Generate features
+→ Generate user stories
+→ Generate acceptance criteria
+→ Perform user story governance
+→ Publish approved stories to Jira
+→ Generate frontend UI prompts
+Who it is for:
+Business analysts, product owners, product managers, scrum masters, delivery teams, engineering leads.
+Real moment of use:
+“We have a rough idea from business for a new feature. Convert it into a PRD, identify gaps, ask clarifying questions, create epics and user stories, validate story quality, and push everything to Jira.”

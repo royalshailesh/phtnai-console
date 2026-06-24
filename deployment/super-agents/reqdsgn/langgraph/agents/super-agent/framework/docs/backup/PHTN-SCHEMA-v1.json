@@ -1,0 +1,1258 @@
+{
+	"schemaVersion": "7.0.0",
+	"workflowId": "kys-workflow-001-socgen",
+	"orchestrationMetadata": {
+		"id": "super-agent-kys-001",
+		"name": "KYS (Know Your Supplier) Automation Orchestration",
+		"description": "Complete KYS workflow with multi-agent hierarchical orchestration: Work Allocation → Preliminary Checks → Data Collection → Document Analysis → Screening → Risk Calculation. Includes HITL for Human Review (Luca) and Compliance Approval (Sofia), outreach loop for missing data, parallel/sequential/mixed execution patterns, and LangGraph-based state management.",
+		"version": "2.0.0",
+		"tags": [
+			"kys",
+			"know-your-supplier",
+			"compliance",
+			"due-diligence",
+			"human-in-the-loop",
+			"multi-agent",
+			"langgraph",
+			"parallel-execution",
+			"hitl-review",
+			"hitl-approval"
+		],
+		"createdBy": "phtnai-team",
+		"createdAt": "2026-02-12T00:00:00Z",
+		"updatedBy": "phtnai-team",
+		"updatedAt": "2026-02-12T12:00:00Z",
+		"tenantId": "socgen",
+		"domainId": "domain_kys",
+		"teamId": "team_compliance"
+	},
+	"ioTypeRegistry": {
+		"primitives": {
+			"TEXT": ["text/plain"],
+			"NUMBER": ["application/json"],
+			"BOOLEAN": ["application/json"],
+			"NULL": ["application/json"]
+		},
+		"structured": {
+			"JSON_OBJECT": ["application/json"],
+			"JSON_ARRAY": ["application/json"],
+			"TABLE": ["application/json", "text/csv"],
+			"SCHEMA_INSTANCE": ["application/json"]
+		},
+		"richContent": {
+			"MARKDOWN": ["text/markdown"],
+			"HTML": ["text/html"],
+			"PDF": ["application/pdf"],
+			"EXCEL": ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]
+		},
+		"binary": {
+			"BINARY_BLOB": ["application/octet-stream"],
+			"FILE_REFERENCE": ["application/x-uri"],
+			"ARTIFACT": ["application/octet-stream"]
+		},
+		"reference": {
+			"ENTITY_REFERENCE": ["application/json"],
+			"AGENT_REFERENCE": ["application/json"],
+			"URI": ["application/x-uri"]
+		},
+		"special": {
+			"TOOL_CALL": ["application/json"],
+			"TOOL_RESULT": ["application/json"],
+			"ERROR": ["application/json"],
+			"HUMAN_INPUT_REQUEST": ["application/json"],
+			"HUMAN_APPROVAL_REQUEST": ["application/json"]
+		}
+	},
+	"superAgent": {
+		"id": "super-agent-kys-001",
+		"instanceId": "inst-super-kys-prod-001",
+		"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|kys_super_agent",
+		"name": "kys_orchestrator",
+		"description": "KYS Super-Agent orchestrating 7 sub-agents with LangGraph, HITL breakpoints, outreach loop, and state checkpointing",
+		"type": "ORCHESTRATOR",
+		"orchestrationPattern": "MIXED",
+		"runtime": {
+			"framework": "LANGGRAPH",
+			"language": "PYTHON",
+			"version": "3.11",
+			"entrypoint": "app.py",
+			"dependencies": {
+				"langgraph": ">=0.0.40",
+				"langchain": ">=0.1.0",
+				"fastapi": ">=0.104.0",
+				"uvicorn": ">=0.24.0",
+				"pydantic": ">=2.5.0",
+				"httpx": ">=0.25.0",
+				"opentelemetry-api": ">=1.21.0",
+				"opentelemetry-sdk": ">=1.21.0",
+				"redis": ">=5.0.0",
+				"psycopg2-binary": ">=2.9.0"
+			}
+		},
+		"authentication": {
+			"type": "API_KEY",
+			"credentialSource": "ENV_VAR",
+			"credentialPath": "KYS_SUPER_AGENT_API_KEY",
+			"refreshStrategy": "NONE"
+		},
+		"costTracking": {
+			"enabled": true,
+			"budgetLimits": {
+				"maxCostPerRequest": 10.00,
+				"maxCostPerDay": 500.00,
+				"maxTokensPerRequest": 100000,
+				"warningThreshold": 0.8
+			},
+			"trackByContentType": true,
+			"trackByAgent": true
+		},
+		"artifactConfig": {
+			"enabled": true,
+			"types": ["PDF", "EXCEL", "JSON_OBJECT", "TABLE"],
+			"maxCount": 50,
+			"maxTotalSize": "200MB",
+			"storageBackend": "${ARTIFACT_STORAGE_BACKEND:-LOCAL}",
+			"lifecycle": {
+				"enabled": true,
+				"defaultTtlSeconds": 604800,
+				"expiryWarningThreshold": 0.1,
+				"cleanupIntervalSeconds": 3600,
+				"maxArtifactsPerExecution": 100,
+				"useRedisRegistry": "${REDIS_ENABLED:-false}"
+			}
+		},
+		"configuration": {
+			"maxConcurrentSubAgents": 4,
+			"timeout": 1800,
+			"maxStepsPerRequest": 50,
+			"retryPolicy": {
+				"enabled": true,
+				"maxRetries": 3,
+				"backoffStrategy": "EXPONENTIAL",
+				"initialDelayMs": 1000,
+				"maxDelayMs": 30000,
+				"retryableErrors": ["ConnectionError", "TimeoutError", "ServiceUnavailable"]
+			},
+			"circuitBreaker": {
+				"enabled": true,
+				"failureThreshold": 5,
+				"successThreshold": 2,
+				"timeoutSeconds": 120,
+				"halfOpenMaxCalls": 2
+			},
+			"humanInTheLoop": {
+				"enabled": true,
+				"reviewTimeoutSeconds": 86400,
+				"approvalTimeoutSeconds": 172800,
+				"defaultAction": "PENDING",
+				"notificationChannels": ["email", "teams"],
+				"escalationPolicy": {
+					"enabled": true,
+					"escalateAfterSeconds": 43200,
+					"escalateTo": ["compliance_manager", "admin"]
+				}
+			},
+			"logging": {
+				"level": "INFO",
+				"structured": true,
+				"destination": "STDOUT",
+				"includePII": false
+			},
+			"monitoring": {
+				"enabled": true,
+				"metricsEndpoint": "/metrics",
+				"tracing": {
+					"enabled": true,
+					"provider": "OPENTELEMETRY",
+					"samplingRate": 1.0
+				}
+			}
+		},
+		"resources": {
+			"cpu": "2000m",
+			"memory": "4Gi",
+			"cpuLimit": "4000m",
+			"memoryLimit": "8Gi"
+		},
+		"environment": {
+			"ENVIRONMENT": "development",
+			"LOG_LEVEL": "INFO",
+			"OTEL_SERVICE_NAME": "kys-orchestrator",
+			"OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4317"
+		}
+	},
+	"subAgents": [
+		{
+			"id": "agent-work-allocation-001",
+			"instanceId": "inst-work-alloc-prod-001",
+			"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|work_allocation",
+			"name": "work_allocation_agent",
+			"description": "KYS Agent 1 - Case creation, risk triage, SLA assignment, analyst allocation",
+			"type": "TRANSFORMER",
+			"role": "Work Allocation & Request Intake",
+			"platform": "CUSTOM",
+			"capabilities": [
+				{
+					"id": "WORK_ALLOCATION",
+					"name": "Work Allocation",
+					"description": "Classify case, assign SLA, allocate analyst",
+					"skills": ["classify.case", "assign.sla", "allocate.analyst", "check.duplicate"]
+				}
+			],
+			"invokedCapability": {
+				"capabilityId": "WORK_ALLOCATION",
+				"skillId": "classify.case"
+			},
+			"endpoint": {
+				"type": "REST_API",
+				"url": "http://localhost:7001",
+				"method": "POST",
+				"path": "/rpc",
+				"headers": {"Content-Type": "application/json"},
+				"timeout": 30000
+			},
+			"authentication": {
+				"type": "API_KEY",
+				"credentialSource": "ENV_VAR",
+				"credentialPath": "KYS_AGENT_API_KEY",
+				"headerName": "X-API-Key"
+			},
+			"inputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"encoding": "utf-8",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"supplier_name": {"type": "string"},
+						"supplier_country": {"type": "string"},
+						"spend_amount": {"type": "number"},
+						"supply_category": {"type": "string"},
+						"requester_email": {"type": "string"}
+					},
+					"required": ["supplier_name", "supplier_country"]
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"outputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"case_type": {"type": "string"},
+						"sla_days": {"type": "integer"},
+						"sla_deadline": {"type": "string"},
+						"assigned_analyst": {"type": "string"},
+						"is_duplicate": {"type": "boolean"}
+					}
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"configuration": {
+				"priority": "high",
+				"degradationTier": 1,
+				"sequenceOrder": 1,
+				"aiEnablers": ["Agentic AI", "Deterministic"]
+			},
+			"healthCheck": {"enabled": true, "endpoint": "/health", "intervalSeconds": 30},
+			"dependencies": [],
+			"tags": {"phase": "intake", "type": "allocation", "agent_number": "1"}
+		},
+		{
+			"id": "agent-preliminary-checks-001",
+			"instanceId": "inst-prelim-checks-prod-001",
+			"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|preliminary_checks",
+			"name": "preliminary_checks_agent",
+			"description": "KYS Agent 2 - Company verification, registry matching, previous KYS check, SDD/EDD decision",
+			"type": "VALIDATOR",
+			"role": "Preliminary Checks & Triage",
+			"platform": "CUSTOM",
+			"capabilities": [
+				{
+					"id": "PRELIMINARY_CHECKS",
+					"name": "Preliminary Checks & Triage",
+					"description": "Verify company, check previous KYS, decide DD level",
+					"skills": ["verify.company", "match.registry", "check.activity", "check.csr_prescreen", "check.previous_kys", "decide.dd_level"]
+				}
+			],
+			"invokedCapability": {
+				"capabilityId": "PRELIMINARY_CHECKS",
+				"skillId": "verify.company"
+			},
+			"endpoint": {
+				"type": "REST_API",
+				"url": "http://localhost:7002",
+				"method": "POST",
+				"path": "/rpc",
+				"headers": {"Content-Type": "application/json"},
+				"timeout": 60000
+			},
+			"authentication": {
+				"type": "API_KEY",
+				"credentialSource": "ENV_VAR",
+				"credentialPath": "KYS_AGENT_API_KEY",
+				"headerName": "X-API-Key"
+			},
+			"inputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"supplier_name": {"type": "string"},
+						"supplier_country": {"type": "string"},
+						"registration_number": {"type": "string"},
+						"spend_amount": {"type": "number"},
+						"supply_category": {"type": "string"}
+					},
+					"required": ["supplier_name", "supplier_country"]
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"outputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"verified": {"type": "boolean"},
+						"is_active": {"type": "boolean"},
+						"previous_kys_valid": {"type": "boolean"},
+						"due_diligence_level": {"type": "string", "enum": ["SDD", "EDD"]},
+						"stop_kys": {"type": "boolean"},
+						"stop_reason": {"type": "string"}
+					}
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"configuration": {
+				"priority": "high",
+				"degradationTier": 1,
+				"sequenceOrder": 2,
+				"aiEnablers": ["Agentic AI", "ML", "Deterministic"],
+				"canTriggerStop": true,
+				"stopConditions": ["company_inactive", "duplicate_found", "previous_kys_valid"]
+			},
+			"healthCheck": {"enabled": true, "endpoint": "/health"},
+			"dependencies": ["agent-work-allocation-001"],
+			"tags": {"phase": "preliminary", "type": "verification", "agent_number": "2"}
+		},
+		{
+			"id": "agent-data-collection-001",
+			"instanceId": "inst-data-collect-prod-001",
+			"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|data_collection",
+			"name": "data_collection_agent",
+			"description": "KYS Agent 3 - Ownership, UBO, legal reps, financial data, regulation proof collection",
+			"type": "RETRIEVER",
+			"role": "Data & Document Collection",
+			"platform": "CUSTOM",
+			"capabilities": [
+				{
+					"id": "DATA_COLLECTION",
+					"name": "Data & Document Collection",
+					"description": "Collect ownership, UBO, legal reps, financial data, regulation proof",
+					"skills": ["collect.ownership", "collect.ubo", "collect.legal_reps", "collect.financial", "collect.documents", "collect.regulation_proof"]
+				}
+			],
+			"invokedCapability": {
+				"capabilityId": "DATA_COLLECTION",
+				"skillId": "collect.ownership"
+			},
+			"endpoint": {
+				"type": "REST_API",
+				"url": "http://localhost:7003",
+				"method": "POST",
+				"path": "/rpc",
+				"headers": {"Content-Type": "application/json"},
+				"timeout": 120000
+			},
+			"authentication": {
+				"type": "API_KEY",
+				"credentialSource": "ENV_VAR",
+				"credentialPath": "KYS_AGENT_API_KEY",
+				"headerName": "X-API-Key"
+			},
+			"inputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"registration_number": {"type": "string"},
+						"supplier_country": {"type": "string"},
+						"supplier_name": {"type": "string"},
+						"sg_spend_amount": {"type": "number"}
+					},
+					"required": ["registration_number"]
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"outputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"shareholders": {"type": "array"},
+						"ubos": {"type": "array"},
+						"legal_representatives": {"type": "array"},
+						"financial_data": {"type": "object"},
+						"documents": {"type": "array"},
+						"regulation_proof": {"type": "object"},
+						"requires_outreach": {"type": "boolean"},
+						"missing_items": {"type": "array"}
+					}
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"configuration": {
+				"priority": "high",
+				"degradationTier": 1,
+				"sequenceOrder": 3,
+				"parallelGroup": "data_phase",
+				"aiEnablers": ["Agentic AI", "GenAI", "ML", "RPA", "Deterministic"],
+				"canTriggerOutreach": true
+			},
+			"healthCheck": {"enabled": true, "endpoint": "/health"},
+			"dependencies": ["agent-preliminary-checks-001"],
+			"tags": {"phase": "collection", "type": "data-gathering", "agent_number": "3"}
+		},
+		{
+			"id": "agent-outreach-001",
+			"instanceId": "inst-outreach-prod-001",
+			"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|outreach",
+			"name": "outreach_agent",
+			"description": "KYS Agent 4 - Supplier outreach and follow-up management (triggered from Agents 2-7)",
+			"type": "TRANSFORMER",
+			"role": "Outreach & Evidence Gathering",
+			"platform": "CUSTOM",
+			"llmConfig": {
+				"model": "gpt-4o-mini",
+				"temperature": 0.7,
+				"maxTokens": 1000
+			},
+			"capabilities": [
+				{
+					"id": "OUTREACH",
+					"name": "Outreach & Evidence Gathering",
+					"description": "Send outreach, follow-ups, parse responses",
+					"skills": ["outreach.send", "outreach.followup", "outreach.parse_response", "outreach.check_status"]
+				}
+			],
+			"invokedCapability": {
+				"capabilityId": "OUTREACH",
+				"skillId": "outreach.send"
+			},
+			"endpoint": {
+				"type": "REST_API",
+				"url": "http://localhost:7004",
+				"method": "POST",
+				"path": "/rpc",
+				"headers": {"Content-Type": "application/json"},
+				"timeout": 60000
+			},
+			"authentication": {
+				"type": "API_KEY",
+				"credentialSource": "ENV_VAR",
+				"credentialPath": "KYS_AGENT_API_KEY",
+				"headerName": "X-API-Key"
+			},
+			"inputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"supplier_name": {"type": "string"},
+						"supplier_email": {"type": "string"},
+						"missing_items": {"type": "array"},
+						"follow_up_number": {"type": "integer"}
+					},
+					"required": ["case_id", "supplier_email", "missing_items"]
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"outputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"outreach_id": {"type": "string"},
+						"sent": {"type": "boolean"},
+						"sla_paused": {"type": "boolean"},
+						"response_received": {"type": "boolean"},
+						"cancel_kys": {"type": "boolean"}
+					}
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"configuration": {
+				"priority": "medium",
+				"degradationTier": 2,
+				"sequenceOrder": 4,
+				"aiEnablers": ["Agentic AI", "GenAI", "RPA"],
+				"slaPause": true,
+				"maxFollowups": 4,
+				"followupIntervalDays": 7
+			},
+			"healthCheck": {"enabled": true, "endpoint": "/health"},
+			"dependencies": [],
+			"tags": {"phase": "outreach", "type": "communication", "agent_number": "4", "llm": "openai"}
+		},
+		{
+			"id": "agent-document-analysis-001",
+			"instanceId": "inst-doc-analysis-prod-001",
+			"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|document_analysis",
+			"name": "document_analysis_agent",
+			"description": "KYS Agent 5 - Document analysis, legal rep ID, turnover analysis, UBO identification with HITL Human Review (Luca)",
+			"type": "TRANSFORMER",
+			"role": "Data & Document Analysis",
+			"platform": "OPENAI",
+			"llmConfig": {
+				"model": "gpt-4o",
+				"temperature": 0.3,
+				"maxTokens": 4000
+			},
+			"capabilities": [
+				{
+					"id": "DOCUMENT_ANALYSIS",
+					"name": "Data & Document Analysis",
+					"description": "Analyze documents, legal reps, turnover, ownership with human review",
+					"skills": ["analyze.documents", "analyze.legal_reps", "analyze.turnover_dependency", "resolve.ownership", "verify.data", "request.review", "submit.review"]
+				}
+			],
+			"invokedCapability": {
+				"capabilityId": "DOCUMENT_ANALYSIS",
+				"skillId": "analyze.documents"
+			},
+			"endpoint": {
+				"type": "REST_API",
+				"url": "http://localhost:7005",
+				"method": "POST",
+				"path": "/rpc",
+				"headers": {"Content-Type": "application/json"},
+				"timeout": 180000
+			},
+			"authentication": {
+				"type": "API_KEY",
+				"credentialSource": "ENV_VAR",
+				"credentialPath": "KYS_AGENT_API_KEY",
+				"headerName": "X-API-Key"
+			},
+			"inputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"documents": {"type": "array"},
+						"shareholders": {"type": "array"},
+						"legal_representatives": {"type": "array"},
+						"sg_spend_amount": {"type": "number"}
+					},
+					"required": ["case_id"]
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"outputSchema": {
+				"contentType": "HUMAN_INPUT_REQUEST",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"extracted_data": {"type": "object"},
+						"resolved_ownership": {"type": "array"},
+						"turnover_analysis": {"type": "object"},
+						"requires_review": {"type": "boolean"},
+						"review_id": {"type": "string"},
+						"review_status": {"type": "string", "enum": ["PENDING", "RESOLVED"]}
+					}
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"configuration": {
+				"priority": "high",
+				"degradationTier": 1,
+				"sequenceOrder": 5,
+				"isHumanInTheLoop": true,
+				"hitlConfig": {
+					"hitlType": "human_review",
+					"hitlReviewer": "Luca",
+					"approvalMode": "SINGLE",
+					"requiredApprovers": 1,
+					"timeoutSeconds": 86400,
+					"timeoutAction": "PENDING",
+					"demoMode": false,
+					"triggers": ["low_confidence_extraction", "ownership_resolution", "entity_disambiguation", "unresolved_legal_rep"]
+				},
+				"aiEnablers": ["Agentic AI", "GenAI", "ML"]
+			},
+			"healthCheck": {"enabled": true, "endpoint": "/health"},
+			"dependencies": ["agent-data-collection-001"],
+			"tags": {"phase": "analysis", "type": "document-analysis", "agent_number": "5", "hitl": "review", "llm": "openai"}
+		},
+		{
+			"id": "agent-screening-001",
+			"instanceId": "inst-screening-prod-001",
+			"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|screening",
+			"name": "screening_agent",
+			"description": "KYS Agent 6 - CSR, Sanctions, PEP, NN, E&S screening with HITL Compliance Approval (Sofia)",
+			"type": "VALIDATOR",
+			"role": "Screening, Mitigation & Exception Handling",
+			"platform": "CUSTOM",
+			"capabilities": [
+				{
+					"id": "SCREENING",
+					"name": "Screening, Mitigation & Exception Handling",
+					"description": "Run CSR, sanctions, PEP, negative news, E&S screening with compliance approval",
+					"skills": ["screen.csr", "screen.sanctions", "screen.pep", "screen.negative_news", "screen.es", "approval.request", "approval.decide"]
+				}
+			],
+			"invokedCapability": {
+				"capabilityId": "SCREENING",
+				"skillId": "screen.sanctions"
+			},
+			"endpoint": {
+				"type": "REST_API",
+				"url": "http://localhost:7006",
+				"method": "POST",
+				"path": "/rpc",
+				"headers": {"Content-Type": "application/json"},
+				"timeout": 300000
+			},
+			"authentication": {
+				"type": "API_KEY",
+				"credentialSource": "ENV_VAR",
+				"credentialPath": "KYS_AGENT_API_KEY",
+				"headerName": "X-API-Key"
+			},
+			"inputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"entities": {"type": "array"},
+						"supplier_name": {"type": "string"},
+						"industry_sector": {"type": "string"}
+					},
+					"required": ["case_id", "entities"]
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"outputSchema": {
+				"contentType": "HUMAN_APPROVAL_REQUEST",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"screening_complete": {"type": "boolean"},
+						"csr_result": {"type": "object"},
+						"sanctions_clear": {"type": "boolean"},
+						"pep_found": {"type": "boolean"},
+						"negative_news_material": {"type": "boolean"},
+						"requires_approval": {"type": "boolean"},
+						"approval_id": {"type": "string"},
+						"decision": {"type": "string", "enum": ["APPROVED", "REJECTED", "PENDING"]}
+					}
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"configuration": {
+				"priority": "critical",
+				"degradationTier": 1,
+				"sequenceOrder": 6,
+				"isHumanInTheLoop": true,
+				"hitlConfig": {
+					"hitlType": "compliance_approval",
+					"hitlApprover": "Sofia",
+					"approvalMode": "SINGLE",
+					"requiredApprovers": 1,
+					"timeoutSeconds": 172800,
+					"timeoutAction": "PENDING",
+					"demoMode": false,
+					"webhookEnabled": true,
+					"triggers": ["csr_exclusion", "sanctions_hit", "pep_identified", "material_negative_news", "es_material"]
+				},
+				"aiEnablers": ["Agentic AI", "ML", "GenAI"],
+				"canTriggerStop": true,
+				"stopConditions": ["csr_critical_exclusion", "approval_rejected"]
+			},
+			"healthCheck": {"enabled": true, "endpoint": "/health"},
+			"dependencies": ["agent-document-analysis-001"],
+			"tags": {"phase": "screening", "type": "compliance", "agent_number": "6", "hitl": "approval"}
+		},
+		{
+			"id": "agent-risk-calculation-001",
+			"instanceId": "inst-risk-calc-prod-001",
+			"phtnAgentId": "socgen|phtnai|domain_kys|team_compliance|proj_kys_automation|risk_calculation",
+			"name": "risk_calculation_agent",
+			"description": "KYS Agent 7 - Risk calculation, SRSM generation with HITL Compliance Approval (Sofia)",
+			"type": "TRANSFORMER",
+			"role": "Risk Calculation, Reporting & Closure",
+			"platform": "CUSTOM",
+			"capabilities": [
+				{
+					"id": "RISK_CALCULATION",
+					"name": "Risk Calculation, Reporting & Closure",
+					"description": "Calculate risk score, generate SRSM, finalize case",
+					"skills": ["calculate.risk", "generate.srsm", "finalize.case", "approval.request", "approval.decide"]
+				}
+			],
+			"invokedCapability": {
+				"capabilityId": "RISK_CALCULATION",
+				"skillId": "calculate.risk"
+			},
+			"endpoint": {
+				"type": "REST_API",
+				"url": "http://localhost:7007",
+				"method": "POST",
+				"path": "/rpc",
+				"headers": {"Content-Type": "application/json"},
+				"timeout": 120000
+			},
+			"authentication": {
+				"type": "API_KEY",
+				"credentialSource": "ENV_VAR",
+				"credentialPath": "KYS_AGENT_API_KEY",
+				"headerName": "X-API-Key"
+			},
+			"inputSchema": {
+				"contentType": "JSON_OBJECT",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"case_id": {"type": "string"},
+						"screening_results": {"type": "object"},
+						"company_data": {"type": "object"},
+						"financial_data": {"type": "object"}
+					},
+					"required": ["case_id", "screening_results"]
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"outputSchema": {
+				"contentType": "HUMAN_APPROVAL_REQUEST",
+				"mimeType": "application/json",
+				"schema": {
+					"type": "object",
+					"properties": {
+						"risk_score": {"type": "number"},
+						"risk_rating": {"type": "string", "enum": ["Green", "Amber", "Red", "Critical"]},
+						"risk_factors": {"type": "array"},
+						"srsm_file_url": {"type": "string"},
+						"requires_approval": {"type": "boolean"},
+						"approval_id": {"type": "string"},
+						"decision": {"type": "string", "enum": ["APPROVED", "REJECTED", "PENDING"]},
+						"case_finalized": {"type": "boolean"}
+					}
+				},
+				"artifacts": {
+					"enabled": true,
+					"types": ["EXCEL", "PDF"],
+					"maxCount": 2,
+					"maxTotalSize": "10MB",
+					"lifecycle": {
+						"enabled": true,
+						"defaultTtlSeconds": 2592000
+					}
+				},
+				"validation": {"enabled": true, "warnOnMismatch": true}
+			},
+			"configuration": {
+				"priority": "critical",
+				"degradationTier": 1,
+				"sequenceOrder": 7,
+				"isHumanInTheLoop": true,
+				"hitlConfig": {
+					"hitlType": "compliance_approval",
+					"hitlApprover": "Sofia",
+					"approvalMode": "SINGLE",
+					"requiredApprovers": 1,
+					"timeoutSeconds": 172800,
+					"timeoutAction": "PENDING",
+					"demoMode": false,
+					"webhookEnabled": true,
+					"triggers": ["red_rating", "critical_rating"]
+				},
+				"aiEnablers": ["Agentic AI", "ML", "RPA", "Deterministic"],
+				"canTriggerStop": true,
+				"stopConditions": ["approval_rejected"]
+			},
+			"healthCheck": {"enabled": true, "endpoint": "/health"},
+			"dependencies": ["agent-screening-001"],
+			"tags": {"phase": "finalization", "type": "risk-calculation", "agent_number": "7", "hitl": "approval"}
+		}
+	],
+	"workflow": {
+		"id": "workflow-kys-001",
+		"name": "KYS Automation Workflow",
+		"description": "Complete KYS workflow: Work Allocation → Preliminary Checks → Data Collection ↔ Outreach → Document Analysis → Screening → Risk Calculation",
+		"entryPoint": "work_allocation_node",
+		"exitPoint": "complete_kys_node",
+		"globalState": {
+			"workflow_start_time": "${timestamp}",
+			"execution_id": "${uuid}",
+			"tenant_id": "socgen",
+			"workflow_type": "kys_automation"
+		},
+		"nodes": [
+			{
+				"id": "work_allocation_node",
+				"name": "Work Allocation & Request Intake",
+				"type": "AGENT",
+				"description": "Create case, classify, assign SLA, allocate analyst",
+				"agentId": "agent-work-allocation-001",
+				"invokedCapability": "WORK_ALLOCATION",
+				"invokedSkill": "classify.case",
+				"inputMapping": {
+					"supplier_name": "$.input.supplier_name",
+					"supplier_country": "$.input.supplier_country",
+					"spend_amount": "$.input.spend_amount",
+					"supply_category": "$.input.supply_category",
+					"requester_email": "$.input.requester_email"
+				},
+				"outputMapping": {
+					"case_id": "$.case_id",
+					"case_type": "$.case_type",
+					"sla_days": "$.sla_days",
+					"sla_deadline": "$.sla_deadline",
+					"assigned_analyst": "$.assigned_analyst",
+					"is_duplicate": "$.is_duplicate"
+				},
+				"timeout": 60,
+				"executionPattern": "SEQUENTIAL"
+			},
+			{
+				"id": "preliminary_checks_node",
+				"name": "Preliminary Checks & Triage",
+				"type": "AGENT",
+				"description": "Verify company, check previous KYS, decide DD level (parallel + sequential)",
+				"agentId": "agent-preliminary-checks-001",
+				"invokedCapability": "PRELIMINARY_CHECKS",
+				"invokedSkill": "verify.company",
+				"inputMapping": {
+					"case_id": "$.shared_state.case_id",
+					"supplier_name": "$.input.supplier_name",
+					"supplier_country": "$.input.supplier_country",
+					"registration_number": "$.input.registration_number",
+					"spend_amount": "$.input.spend_amount",
+					"supply_category": "$.input.supply_category"
+				},
+				"outputMapping": {
+					"verified": "$.verified",
+					"is_active": "$.is_active",
+					"previous_kys_valid": "$.previous_kys_valid",
+					"due_diligence_level": "$.due_diligence_level",
+					"stop_kys": "$.stop_kys",
+					"stop_reason": "$.stop_reason"
+				},
+				"timeout": 120,
+				"executionPattern": "MIXED",
+				"parallelSkills": ["verify.company", "match.registry", "check.activity", "check.csr_prescreen"],
+				"sequentialSkills": ["check.previous_kys", "decide.dd_level"]
+			},
+			{
+				"id": "data_collection_node",
+				"name": "Data & Document Collection",
+				"type": "PARALLEL",
+				"description": "Collect all required data in parallel",
+				"agentId": "agent-data-collection-001",
+				"invokedCapability": "DATA_COLLECTION",
+				"invokedSkill": "collect.ownership",
+				"parallelSkills": ["collect.ownership", "collect.ubo", "collect.legal_reps", "collect.financial", "collect.documents", "collect.regulation_proof"],
+				"inputMapping": {
+					"case_id": "$.shared_state.case_id",
+					"registration_number": "$.shared_state.registration_number",
+					"supplier_country": "$.input.supplier_country",
+					"supplier_name": "$.input.supplier_name",
+					"sg_spend_amount": "$.input.spend_amount"
+				},
+				"outputMapping": {
+					"shareholders": "$.shareholders",
+					"ubos": "$.ubos",
+					"legal_representatives": "$.legal_representatives",
+					"financial_data": "$.financial_data",
+					"documents": "$.documents",
+					"regulation_proof": "$.regulation_proof",
+					"requires_outreach": "$.requires_outreach",
+					"missing_items": "$.missing_items"
+				},
+				"timeout": 300,
+				"waitForAll": true,
+				"errorHandling": {
+					"strategy": "PARTIAL_SUCCESS",
+					"minSuccessfulAgents": 3
+				}
+			},
+			{
+				"id": "outreach_node",
+				"name": "Outreach & Evidence Gathering",
+				"type": "AGENT",
+				"description": "Handle supplier outreach for missing data (SLA paused)",
+				"agentId": "agent-outreach-001",
+				"invokedCapability": "OUTREACH",
+				"invokedSkill": "outreach.send",
+				"inputMapping": {
+					"case_id": "$.shared_state.case_id",
+					"supplier_name": "$.input.supplier_name",
+					"supplier_email": "$.input.supplier_email",
+					"missing_items": "$.shared_state.missing_items",
+					"follow_up_number": "$.shared_state.follow_up_count"
+				},
+				"outputMapping": {
+					"outreach_id": "$.outreach_id",
+					"sent": "$.sent",
+					"sla_paused": "$.sla_paused",
+					"response_received": "$.response_received",
+					"cancel_kys": "$.cancel_kys"
+				},
+				"timeout": 120,
+				"slaPaused": true
+			},
+			{
+				"id": "document_analysis_node",
+				"name": "Data & Document Analysis",
+				"type": "HUMAN_IN_THE_LOOP",
+				"description": "Analyze documents with potential human review (Luca)",
+				"agentId": "agent-document-analysis-001",
+				"invokedCapability": "DOCUMENT_ANALYSIS",
+				"invokedSkill": "analyze.documents",
+				"inputMapping": {
+					"case_id": "$.shared_state.case_id",
+					"documents": "$.shared_state.documents",
+					"shareholders": "$.shared_state.shareholders",
+					"legal_representatives": "$.shared_state.legal_representatives",
+					"sg_spend_amount": "$.input.spend_amount"
+				},
+				"outputMapping": {
+					"extracted_data": "$.extracted_data",
+					"resolved_ownership": "$.resolved_ownership",
+					"turnover_analysis": "$.turnover_analysis",
+					"requires_review": "$.requires_review",
+					"review_id": "$.review_id",
+					"review_status": "$.review_status"
+				},
+				"timeout": 600,
+				"executionPattern": "MIXED",
+				"parallelSkills": ["analyze.documents", "analyze.legal_reps", "analyze.turnover_dependency"],
+				"sequentialSkills": ["resolve.ownership", "verify.data"],
+				"hitlConfiguration": {
+					"waitForApproval": true,
+					"demoMode": false,
+					"pollingIntervalSeconds": 60,
+					"callbackUrl": "${HITL_CALLBACK_URL}",
+					"webhookSecret": "${HITL_WEBHOOK_SECRET}"
+				}
+			},
+			{
+				"id": "screening_node",
+				"name": "Screening, Mitigation & Exception Handling",
+				"type": "HUMAN_IN_THE_LOOP",
+				"description": "Run compliance screening with potential approval (Sofia)",
+				"agentId": "agent-screening-001",
+				"invokedCapability": "SCREENING",
+				"invokedSkill": "screen.sanctions",
+				"inputMapping": {
+					"case_id": "$.shared_state.case_id",
+					"entities": "$.shared_state.entities_to_screen",
+					"supplier_name": "$.input.supplier_name",
+					"industry_sector": "$.input.industry_sector"
+				},
+				"outputMapping": {
+					"screening_complete": "$.screening_complete",
+					"csr_result": "$.csr_result",
+					"sanctions_clear": "$.sanctions_clear",
+					"pep_found": "$.pep_found",
+					"negative_news_material": "$.negative_news_material",
+					"requires_approval": "$.requires_approval",
+					"approval_id": "$.approval_id",
+					"decision": "$.decision"
+				},
+				"timeout": 900,
+				"executionPattern": "MIXED",
+				"sequentialSkills": ["screen.csr"],
+				"parallelSkills": ["screen.sanctions", "screen.pep", "screen.negative_news", "screen.es"],
+				"hitlConfiguration": {
+					"waitForApproval": true,
+					"demoMode": false,
+					"pollingIntervalSeconds": 60,
+					"callbackUrl": "${HITL_CALLBACK_URL}",
+					"webhookSecret": "${HITL_WEBHOOK_SECRET}"
+				}
+			},
+			{
+				"id": "risk_calculation_node",
+				"name": "Risk Calculation, Reporting & Closure",
+				"type": "HUMAN_IN_THE_LOOP",
+				"description": "Calculate risk and finalize case with potential approval (Sofia)",
+				"agentId": "agent-risk-calculation-001",
+				"invokedCapability": "RISK_CALCULATION",
+				"invokedSkill": "calculate.risk",
+				"inputMapping": {
+					"case_id": "$.shared_state.case_id",
+					"screening_results": "$.shared_state.screening_results",
+					"company_data": "$.shared_state.company_data",
+					"financial_data": "$.shared_state.financial_data"
+				},
+				"outputMapping": {
+					"risk_score": "$.risk_score",
+					"risk_rating": "$.risk_rating",
+					"risk_factors": "$.risk_factors",
+					"srsm_file_url": "$.srsm_file_url",
+					"requires_approval": "$.requires_approval",
+					"approval_id": "$.approval_id",
+					"decision": "$.decision",
+					"case_finalized": "$.case_finalized"
+				},
+				"timeout": 300,
+				"hitlConfiguration": {
+					"waitForApproval": true,
+					"demoMode": false,
+					"pollingIntervalSeconds": 60,
+					"callbackUrl": "${HITL_CALLBACK_URL}",
+					"webhookSecret": "${HITL_WEBHOOK_SECRET}"
+				}
+			},
+			{
+				"id": "stop_kys_node",
+				"name": "Stop KYS",
+				"type": "END",
+				"description": "Stop KYS - company inactive, duplicate, CSR exclusion, or approval rejected"
+			},
+			{
+				"id": "cancel_kys_node",
+				"name": "Cancel KYS",
+				"type": "END",
+				"description": "Cancel KYS - max follow-ups reached without response"
+			},
+			{
+				"id": "complete_kys_node",
+				"name": "Complete KYS",
+				"type": "END",
+				"description": "KYS completed successfully"
+			}
+		],
+		"edges": [
+			{"id": "edge-1", "source": "work_allocation_node", "target": "preliminary_checks_node", "type": "CONDITIONAL", "condition": "!is_duplicate", "label": "continue"},
+			{"id": "edge-2", "source": "work_allocation_node", "target": "stop_kys_node", "type": "CONDITIONAL", "condition": "is_duplicate", "label": "stop_duplicate"},
+			{"id": "edge-3", "source": "preliminary_checks_node", "target": "data_collection_node", "type": "CONDITIONAL", "condition": "is_active && !stop_kys", "label": "continue"},
+			{"id": "edge-4", "source": "preliminary_checks_node", "target": "stop_kys_node", "type": "CONDITIONAL", "condition": "!is_active || stop_kys", "label": "stop_inactive"},
+			{"id": "edge-5", "source": "data_collection_node", "target": "outreach_node", "type": "CONDITIONAL", "condition": "requires_outreach", "label": "outreach"},
+			{"id": "edge-6", "source": "data_collection_node", "target": "document_analysis_node", "type": "CONDITIONAL", "condition": "!requires_outreach", "label": "analyze"},
+			{"id": "edge-7", "source": "outreach_node", "target": "document_analysis_node", "type": "CONDITIONAL", "condition": "!cancel_kys", "label": "proceed"},
+			{"id": "edge-8", "source": "outreach_node", "target": "cancel_kys_node", "type": "CONDITIONAL", "condition": "cancel_kys", "label": "cancel"},
+			{"id": "edge-9", "source": "document_analysis_node", "target": "outreach_node", "type": "CONDITIONAL", "condition": "requires_outreach", "label": "outreach"},
+			{"id": "edge-10", "source": "document_analysis_node", "target": "screening_node", "type": "CONDITIONAL", "condition": "!requires_outreach && (!requires_review || review_resolved)", "label": "screen"},
+			{"id": "edge-11", "source": "screening_node", "target": "risk_calculation_node", "type": "CONDITIONAL", "condition": "screening_complete && (!requires_approval || decision == 'APPROVED')", "label": "calculate_risk"},
+			{"id": "edge-12", "source": "screening_node", "target": "stop_kys_node", "type": "CONDITIONAL", "condition": "decision == 'REJECTED' || csr_critical_exclusion", "label": "stop_rejected"},
+			{"id": "edge-13", "source": "risk_calculation_node", "target": "complete_kys_node", "type": "CONDITIONAL", "condition": "case_finalized && (!requires_approval || decision == 'APPROVED')", "label": "complete"},
+			{"id": "edge-14", "source": "risk_calculation_node", "target": "stop_kys_node", "type": "CONDITIONAL", "condition": "decision == 'REJECTED'", "label": "stop_rejected"}
+		]
+	},
+	"handoffStrategy": {
+		"type": "MIXED",
+		"dataFlow": "ACCUMULATE",
+		"deltaHandling": {
+			"enabled": true,
+			"accumulateDeltas": true,
+			"applyBeforeHandoff": true
+		},
+		"contextPropagation": {
+			"enabled": true,
+			"propagateHeaders": ["X-Request-ID", "X-Trace-ID", "X-Workflow-ID", "X-PHTN-Agent-ID", "X-Correlation-ID", "X-Case-ID"],
+			"propagateContext": ["case_id", "supplier_id", "tenant_id", "analyst_id", "due_diligence_level"]
+		},
+		"stateSharing": {
+			"enabled": true,
+			"ttlSeconds": 604800,
+			"shareKeys": ["case_id", "supplier_name", "registration_number", "shareholders", "ubos", "legal_representatives", "documents", "financial_data", "screening_results", "risk_rating"]
+		},
+		"errorPropagation": {
+			"propagateErrors": true,
+			"stopOnFirstError": false,
+			"enableSagaCompensation": false
+		}
+	},
+	"stateManagement": {
+		"persistenceStrategy": "CHECKPOINT",
+		"checkpointFrequency": "AFTER_EACH_NODE",
+		"storageBackend": "${STATE_STORAGE_BACKEND:-POSTGRESQL}",
+		"postgresql": {
+			"enabled": true,
+			"host": "${POSTGRES_HOST:-localhost}",
+			"port": "${POSTGRES_PORT:-5432}",
+			"database": "${POSTGRES_DB:-kys_workflow}",
+			"table": "kys_checkpoints",
+			"user": "${POSTGRES_USER}",
+			"password": "${POSTGRES_PASSWORD}"
+		},
+		"redis": {
+			"enabled": "${REDIS_ENABLED:-false}",
+			"connectionMode": "${REDIS_CONNECTION_MODE:-STANDALONE}",
+			"host": "${REDIS_HOST:-localhost}",
+			"port": "${REDIS_PORT:-6379}",
+			"password": "${REDIS_PASSWORD}",
+			"database": "${REDIS_DB:-0}",
+			"keyPrefix": "phtn:kys:workflow:",
+			"connectionPool": {
+				"maxConnections": 20,
+				"minIdleConnections": 5,
+				"connectionTimeoutMs": 5000
+			}
+		},
+		"ttlSeconds": 7776000,
+		"lifecycleStates": ["PENDING", "WORK_ALLOCATION", "PRELIMINARY_CHECKS", "DATA_COLLECTION", "AWAITING_OUTREACH", "DOCUMENT_ANALYSIS", "AWAITING_REVIEW", "SCREENING", "AWAITING_SCREENING_APPROVAL", "RISK_CALCULATION", "AWAITING_RISK_APPROVAL", "COMPLETED", "STOPPED", "CANCELLED"],
+		"initialState": "PENDING"
+	},
+	"artifactStorage": {
+		"backend": "${ARTIFACT_STORAGE_BACKEND:-LOCAL}",
+		"local": {
+			"basePath": "${ARTIFACT_STORE_PATH:-./artifacts}",
+			"baseUrl": "${ARTIFACT_BASE_URL:-http://localhost:5001/artifacts}"
+		},
+		"azureBlob": {
+			"connectionString": "${ARTIFACT_AZURE_CONNECTION_STRING}",
+			"accountName": "${ARTIFACT_AZURE_ACCOUNT_NAME}",
+			"container": "${ARTIFACT_AZURE_CONTAINER:-kys-artifacts}",
+			"prefix": "${ARTIFACT_AZURE_PREFIX:-artifacts/}"
+		},
+		"lifecycle": {
+			"enabled": true,
+			"defaultTtlSeconds": 7776000,
+			"expiryWarningThreshold": 0.1,
+			"cleanupIntervalSeconds": 86400,
+			"maxArtifactsPerExecution": 100,
+			"useRedisRegistry": "${REDIS_ENABLED:-false}"
+		}
+	},
+	"costTracking": {
+		"enabled": true,
+		"budgetLimits": {
+			"maxCostPerRequest": 10.00,
+			"maxCostPerDay": 500.00,
+			"maxTokensPerRequest": 100000,
+			"warningThreshold": 0.8
+		},
+		"pricingOverrides": {
+			"gpt-4o": {
+				"inputPer1kTokens": 0.0025,
+				"outputPer1kTokens": 0.01
+			},
+			"gpt-4o-mini": {
+				"inputPer1kTokens": 0.00015,
+				"outputPer1kTokens": 0.0006
+			}
+		},
+		"trackByContentType": true,
+		"trackByAgent": true
+	},
+	"deployment": {
+		"environment": "development",
+		"replicas": 1,
+		"scaling": {"minReplicas": 1, "maxReplicas": 5, "targetCPUUtilization": 70},
+		"healthChecks": {
+			"liveness": {"path": "/health/live", "initialDelaySeconds": 15, "periodSeconds": 10},
+			"readiness": {"path": "/health/ready", "initialDelaySeconds": 10, "periodSeconds": 5}
+		}
+	},
+	"observability": {
+		"metrics": {
+			"enabled": true,
+			"contentTypeMetrics": true,
+			"costMetrics": true,
+			"artifactMetrics": true,
+			"customMetrics": [
+				{"name": "kys_case_duration", "type": "HISTOGRAM", "description": "End-to-end KYS case processing time", "labels": ["case_type", "dd_level", "risk_rating"]},
+				{"name": "kys_agent_duration", "type": "HISTOGRAM", "description": "Per-agent processing time", "labels": ["agent_id", "skill"]},
+				{"name": "kys_outreach_count", "type": "COUNTER", "description": "Outreach emails sent", "labels": ["case_id", "follow_up_number"]},
+				{"name": "kys_hitl_wait_time", "type": "HISTOGRAM", "description": "Time waiting for human review/approval", "labels": ["hitl_type", "reviewer"]},
+				{"name": "kys_stop_rate", "type": "GAUGE", "description": "KYS stop rate by reason", "labels": ["stop_reason"]},
+				{"name": "kys_risk_distribution", "type": "COUNTER", "description": "Risk rating distribution", "labels": ["risk_rating"]}
+			]
+		},
+		"logging": {
+			"enabled": true,
+			"level": "INFO",
+			"includeAgentLogs": true,
+			"logContentTypes": true,
+			"logCosts": true
+		},
+		"tracing": {
+			"enabled": true,
+			"samplingRate": 1.0,
+			"contentTypeSpans": true,
+			"artifactSpans": true,
+			"costSpans": true
+		},
+		"alerts": [
+			{"name": "kys_sla_breach", "condition": "case_duration > sla_deadline", "severity": "critical"},
+			{"name": "kys_high_stop_rate", "condition": "stop_rate > 0.3", "severity": "warning"},
+			{"name": "kys_hitl_timeout", "condition": "hitl_wait_time > 86400", "severity": "warning"},
+			{"name": "kys_cost_exceeded", "condition": "daily_cost > budget_limit", "severity": "critical"}
+		]
+	},
+	"security": {
+		"rbac": {
+			"enabled": true,
+			"roles": [
+				{"role": "kys_analyst", "permissions": ["view", "edit", "submit"]},
+				{"role": "kys_reviewer", "permissions": ["view", "review", "resolve"]},
+				{"role": "compliance_reviewer", "permissions": ["view", "approve", "reject", "escalate"]},
+				{"role": "admin", "permissions": ["*"]}
+			]
+		},
+		"dataProtection": {
+			"enabled": true,
+			"piiHandling": "MASKED",
+			"noPiiLogging": true
+		},
+		"auditLogging": {"enabled": true, "retentionDays": 2555}
+	},
+	"slaConfiguration": {
+		"caseTypes": {
+			"Low": {"maxDays": 3, "ddLevel": "SDD"},
+			"Medium": {"maxDays": 5, "ddLevel": "SDD"},
+			"Medium-High": {"maxDays": 6, "ddLevel": "SDD"},
+			"High": {"maxDays": 8, "ddLevel": "EDD"},
+			"Critical": {"maxDays": 10, "ddLevel": "EDD"}
+		},
+		"pauseAllowed": true,
+		"pauseReasons": ["supplier_outreach", "human_review", "compliance_approval"],
+		"targetAutomationTime": "100 minutes",
+		"currentManualTime": "255 minutes"
+	},
+	"riskConfiguration": {
+		"ratings": {
+			"Green": {"minScore": 0, "maxScore": 39, "approvalRequired": false},
+			"Amber": {"minScore": 40, "maxScore": 59, "approvalRequired": false},
+			"Red": {"minScore": 60, "maxScore": 79, "approvalRequired": true},
+			"Critical": {"minScore": 80, "maxScore": 100, "approvalRequired": true}
+		},
+		"validityYears": 2,
+		"eddSpendThreshold": 200000,
+		"dependencyThreshold": 30
+	},
+	"metadata": {
+		"labels": {
+			"environment": "development",
+			"team": "compliance",
+			"domain": "kys",
+			"pattern": "mixed-hitl-outreach-loop",
+			"schemaVersion": "v7"
+		},
+		"documentation": {
+			"readme": "# KYS (Know Your Supplier) Automation Orchestration\n\n## Overview\n\nComplete KYS workflow with multi-agent hierarchical orchestration using LangGraph.\n\n## Workflow\n\n1. **Work Allocation** (Agent 1) - Case creation, risk triage, SLA assignment\n2. **Preliminary Checks** (Agent 2) - Company verification, previous KYS check, SDD/EDD decision\n3. **Data Collection** (Agent 3) - Ownership, UBO, legal reps, financial data, regulation proof\n4. **Outreach** (Agent 4) - Supplier outreach for missing data (SLA paused)\n5. **Document Analysis** (Agent 5) - Document analysis with HITL Human Review (Luca)\n6. **Screening** (Agent 6) - CSR, Sanctions, PEP, NN, E&S with HITL Compliance Approval (Sofia)\n7. **Risk Calculation** (Agent 7) - Risk scoring, SRSM generation with HITL Compliance Approval (Sofia)\n\n## HITL Types\n\n- **Human Review (Luca)**: Agent 5 - Input-based for ownership resolution, entity disambiguation\n- **Compliance Approval (Sofia)**: Agents 6 & 7 - Webhook-based approval for screening hits, Red/Critical ratings\n\n## Execution Patterns\n\n- **Sequential**: Work Allocation → Preliminary Checks\n- **Parallel**: Data Collection skills, Screening skills\n- **Mixed**: Preliminary Checks (parallel verification + sequential decision)\n- **HITL**: Document Analysis, Screening, Risk Calculation\n- **Loop**: Outreach ↔ Data Collection"
+		}
+	}
+}

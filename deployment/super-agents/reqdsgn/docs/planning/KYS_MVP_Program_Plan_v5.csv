@@ -1,0 +1,710 @@
+Epic ID,Epic Name,Feature ID,Feature Name,Feature Priority,Story ID,Story Name,Story Priority (within Feature),Story Points,Sprint,Track,Agent(s),AI Enabler,Requirement Ref,Resource Role(s),Acceptance Criteria,Dependencies,Notes
+EP-M01,POC Feedback Integration & Foundation,FT-M01,POC Feedback Analysis & Backlog Refinement,P1 - Critical,ST-M001,Analyze POC user feedback and create prioritized improvement backlog,P1,5,Sprint 1,Process & Functional,All,-,-,"BA, PM","1. [BA] Collect and consolidate all POC feedback from 6 persona groups (Requestor, Analyst, Reviewer, Compliance, Manager, Admin).
+2. [BA] Categorize feedback into themes: UX improvements, accuracy issues, performance bottlenecks, workflow gaps, missing features.
+3. [BA] Prioritize improvement areas using MoSCoW method with customer input.
+4. [BA] Create MVP backlog items from feedback with story-level acceptance criteria.
+5. [PM] Agree prioritized backlog with customer stakeholders.
+6. [PM] Deliverable: POC feedback analysis report with prioritized MVP backlog.",,Transition from POC - foundational for all MVP work
+EP-M01,POC Feedback Integration & Foundation,FT-M01,POC Feedback Analysis & Backlog Refinement,P1 - Critical,ST-M002,Apply POC learnings to agent accuracy and threshold tuning,P1,8,Sprint 1,Technical,All,"AI, Agentic AI",-,"AI/RAG, DE, QA","1. [AI/RAG] Review POC accuracy metrics per agent and identify top 5 accuracy gaps.
+2. [AI/RAG] Re-tune entity resolution model (Agent 2) using POC misclassification data.
+3. [AI/RAG] Re-tune document extraction model (Agent 5) using POC error corrections.
+4. [AI/RAG] Adjust confidence thresholds per data type based on POC false positive/negative analysis.
+5. [AI/RAG] Refine escalation triggers to reduce unnecessary escalations by 20% from POC rates.
+6. [DE] Prepare retraining datasets incorporating POC corrections and human override data.
+7. [QA] Re-run golden dataset (30 suppliers): verify accuracy improvement vs POC baseline.
+8. [QA] Verify false positive rate reduced by >=20% from POC baseline.
+9. [QA] Confirm no compliance-critical items missed at new thresholds.",ST-M001,
+EP-M01,POC Feedback Integration & Foundation,FT-M02,Cloud Infrastructure Scaling for Production,P1 - Critical,ST-M003,Scale cloud infrastructure for 50 concurrent users and production workload,P1,8,Sprint 1,Technical,All,-,"REQ-X-040, REQ-X-041","DevOps, Arch, DE, QA","1. [Arch] Define production infrastructure sizing: compute nodes, database tier, cache capacity, message queue partitioning for 50 concurrent users.
+2. [DevOps] Scale PostgreSQL to production tier: configure connection pooling (max 200 connections), read replicas for reporting queries, automated backups (daily, 30-day retention).
+3. [DevOps] Scale Redis cluster: configure for high availability with replica sets, memory allocation for 50 concurrent sessions.
+4. [DE] Scale Kafka cluster: partition topics per agent for parallel consumption, configure message retention (7 days).
+5. [DevOps] Configure auto-scaling rules: scale LangGraph worker nodes based on active case count (min 2, max 10 nodes).
+6. [DevOps] Implement resource monitoring: CPU, memory, disk, network alerts at 80% threshold.
+7. [QA] Load test with 50 simulated concurrent users: verify response times <5 sec for chat, <30 sec for agent processing.
+8. [QA] Verify auto-scaling triggers correctly under load.
+9. [QA] Test database failover: primary to replica promotion completes within 60 seconds.",,Cloud scaling for production readiness
+EP-M01,POC Feedback Integration & Foundation,FT-M02,Cloud Infrastructure Scaling for Production,P1 - Critical,ST-M004,Implement production-grade error handling and state recovery,P1,8,Sprint 1,Technical,All,-,"REQ-X-045, REQ-SA-010","AI/RAG, FSD, DE, QA","1. [AI/RAG] Implement retry logic for all agents: 3 retries with exponential backoff (1s, 5s, 15s).
+2. [FSD] Implement circuit breaker pattern for external API calls: open after 5 consecutive failures, half-open after 60 seconds.
+3. [DE] Implement dead letter queue (DLQ) in Kafka for failed events that exceed retry limit.
+4. [AI/RAG] Build state recovery service: detect stuck cases (no progress for 30 min) and alert admin.
+5. [AI/RAG] Implement checkpoint-based recovery: resume from last successful agent step on system restart.
+6. [FSD] Build admin error dashboard: view failed cases, error types, retry status, manual intervention options.
+7. [QA] Simulate 10 different failure scenarios (API timeout, database down, Kafka unavailable): verify graceful recovery.
+8. [QA] Verify DLQ captures all unrecoverable errors with full context for debugging.
+9. [QA] Test state recovery: kill agent mid-processing, verify case resumes from last checkpoint.",ST-M003,
+EP-M01,POC Feedback Integration & Foundation,FT-M02,Cloud Infrastructure Scaling for Production,P1 - Critical,ST-M005,Set up Dev/UAT/Production environments with CI/CD promotion pipeline,P1,8,Sprint 1,Technical,All,-,REQ-SA-NF-004,"DevOps, Arch, QA","1. [Arch] Design multi-environment strategy: environment isolation, promotion gates, configuration management approach.
+2. [DevOps] Provision three isolated cloud environments: Development, UAT (User Acceptance Testing), Production.
+3. [DevOps] Configure environment-specific settings: database connections, API endpoints, feature flags, log levels.
+4. [DevOps] Implement CI/CD pipeline with promotion gates: Dev to UAT (automated tests pass), UAT to Prod (manual approval).
+5. [DevOps] Configure infrastructure-as-code (Terraform/Pulumi) for reproducible environment provisioning.
+6. [DevOps] Implement blue-green deployment strategy for zero-downtime production deployments.
+7. [DevOps] Set up database migration tooling (Flyway/Alembic) for safe schema changes across environments.
+8. [QA] Verify deployment pipeline promotes correctly through all stages.
+9. [QA] Test rollback capability: revert production to previous version within 5 minutes.
+10. [QA] Confirm environment isolation: UAT changes do not affect Production.",,
+EP-M01,POC Feedback Integration & Foundation,FT-M03,Cloud Networking & Security Hardening,P1 - Critical,ST-M006,Configure cloud networking with VPN and private endpoints,P1,5,Sprint 1,Technical,All,-,"REQ-X-001, REQ-X-004","DevOps, Arch, QA","1. [Arch] Design network architecture: VPN topology, private endpoint strategy, firewall rules, traffic flow diagrams.
+2. [DevOps] Configure VPN or private link connectivity between cloud environment and SG corporate network.
+3. [DevOps] Set up private endpoints for PostgreSQL, Redis, and Kafka (no public internet exposure).
+4. [DevOps] Configure Web Application Firewall (WAF) for API gateway with OWASP Top 10 protection rules.
+5. [DevOps] Implement IP allowlisting for admin endpoints.
+6. [DevOps] Configure DDoS protection on all public-facing endpoints.
+7. [QA] Verify database services are not accessible from public internet.
+8. [QA] Test WAF blocks common attack patterns (SQL injection, XSS, CSRF).
+9. [QA] Confirm VPN connectivity from SG corporate network to KYS platform.",,Security hardening for production
+EP-M01,POC Feedback Integration & Foundation,FT-M03,Cloud Networking & Security Hardening,P1 - Critical,ST-M007,Implement cloud backup and disaster recovery strategy,P1,5,Sprint 1,Technical,All,-,"REQ-SA-NF-004, REQ-X-045","DevOps, DE, QA","1. [DevOps] Configure automated PostgreSQL backups: daily full backup, hourly incremental, 30-day retention.
+2. [DevOps] Implement point-in-time recovery (PITR) capability for PostgreSQL.
+3. [DevOps] Configure cross-region backup replication for disaster recovery.
+4. [DE] Document data recovery procedures for all data stores (PostgreSQL, Redis, Kafka, SharePoint).
+5. [DevOps] Document Recovery Point Objective (RPO): maximum 1 hour data loss.
+6. [DevOps] Document Recovery Time Objective (RTO): maximum 4 hours to full recovery.
+7. [DevOps] Create disaster recovery runbook with step-by-step restoration procedures.
+8. [QA] Test backup restoration: restore from daily backup, verify data integrity.
+9. [QA] Test PITR: restore to specific timestamp, verify data consistency.
+10. [QA] Conduct DR drill: simulate region failure, verify recovery within RTO.",,
+EP-M01,POC Feedback Integration & Foundation,FT-M04,Tech Design & Architecture Deliverables,P1 - Critical,ST-M079,Create MVP Solution Architecture Addendum,P1,8,Sprint 1,Process & Technical,All,-,"REQ-SA-NF-004, REQ-X-040, REQ-X-041","Arch, PM, BA","1. [Arch] Update Solution Architecture Document for MVP scope: Admin Dashboard, Cases & Inbox, Create Request, Outreach Queue, Compliance & Escalation, Training UI, Reporting modules.
+2. [Arch] Design production-grade deployment architecture: multi-environment (Dev/UAT/Production), high availability, load balancing, CDN for static assets, blue-green deployment.
+3. [Arch] Define horizontal scaling architecture: auto-scaling groups for agent workers, database read replicas for reporting, Redis cluster for session management, Kafka partitioning for 50 concurrent users.
+4. [Arch] Document technology decisions for new MVP components: frontend framework choices, charting/reporting library, notification service, email templating engine.
+5. [Arch] Update component architecture diagram with all new MVP modules and their integration points with existing POC components.
+6. [BA] Map new MVP features to requirements from KYS_REQUIREMENTS_v3.md and validate full coverage.
+7. [PM] Conduct MVP architecture review with customer stakeholders and obtain sign-off.
+8. [PM] Deliverable: Signed-off MVP Solution Architecture Addendum v2.0.",,Extends POC SAD to cover all MVP modules. Must be completed in Sprint 1 before new feature development begins.
+EP-M01,POC Feedback Integration & Foundation,FT-M04,Tech Design & Architecture Deliverables,P1 - Critical,ST-M080,Create Agent Optimisation and Training Design Document,P1,8,Sprint 1,Process & Technical,All,"Agentic AI, ML","REQ-X-045, REQ-A-001","AI/RAG, Arch, DE","1. [AI/RAG] Design agent accuracy optimisation strategy: model fine-tuning approach, prompt engineering improvements, confidence threshold tuning methodology based on POC learnings.
+2. [AI/RAG] Define training data pipeline design: data collection from production, labelling workflow (human review), validation criteria, dataset versioning, automated retraining triggers.
+3. [AI/RAG] Design A/B testing framework for agent performance comparison: baseline vs optimised models, statistical significance criteria, rollback procedures for underperforming models.
+4. [Arch] Design agent monitoring and performance tracking architecture: accuracy metrics per agent, processing time tracking, escalation rate monitoring, drift detection.
+5. [DE] Design training data storage and versioning: dataset versioning (DVC/MLflow), model registry, experiment tracking, model lineage and reproducibility.
+6. [AI/RAG] Define automation rate measurement methodology: how to calculate and track 65-72% NHI target (ST-M056) with breakdown per agent and case type.
+7. [AI/RAG] Document model governance framework: model approval workflow, bias detection methodology, explainability requirements per agent decision.
+8. [PM] Deliverable: Signed-off Agent Optimisation & Training Design Document v1.0.",ST-M079,AI/RAG lead deliverable. Guides all agent tuning work in MVP and defines how automation targets are measured.
+EP-M01,POC Feedback Integration & Foundation,FT-M04,Tech Design & Architecture Deliverables,P1 - Critical,ST-M081,Create Production Data Architecture and Migration Design,P1,5,Sprint 1,Process & Technical,All,-,"REQ-A-003, REQ-X-010","DE, Arch, BA","1. [DE] Design production database architecture: primary-replica topology, connection pooling (max 200 connections), query optimisation strategy, index strategy for 50 concurrent users.
+2. [DE] Design data migration plan: POC to MVP schema migration, historical data transformation rules, data validation checks, rollback procedures.
+3. [DE] Define data partitioning strategy: case data by date range, screening results by risk level, audit trail by time window for query performance.
+4. [Arch] Design data archival and purging strategy: active to archive thresholds, GDPR-compliant data deletion procedures, right-to-erasure implementation approach.
+5. [DE] Document reporting data model: pre-aggregated reporting tables, materialised views for dashboard KPIs, ETL refresh schedules, SLA metrics calculation logic.
+6. [BA] Define data quality monitoring framework: automated data quality checks, anomaly detection rules, alerting on data integrity issues.
+7. [PM] Deliverable: Signed-off Production Data Architecture & Migration Design v1.0.",ST-M079,DE lead deliverable. Covers production-grade data tier and migration from POC to MVP.
+EP-M01,POC Feedback Integration & Foundation,FT-M04,Tech Design & Architecture Deliverables,P1 - Critical,ST-M082,Create Production Security Architecture and Compliance Design,P1,5,Sprint 1,Process & Technical,All,-,"REQ-X-001, REQ-X-002, REQ-X-004","Arch, DevOps, FSD","1. [Arch] Update security architecture for production: SSO integration design (SAML 2.0/OIDC with SG identity provider), MFA strategy, session management hardening (concurrent session limits, idle timeout).
+2. [Arch] Design security monitoring and incident response: SIEM integration, security event correlation rules, incident severity classification, escalation procedures.
+3. [DevOps] Design vulnerability management process: dependency scanning (Snyk/Dependabot), container image scanning, infrastructure scanning schedule, remediation SLAs by severity.
+4. [FSD] Define penetration testing scope and approach: OWASP Top 10 coverage, API security testing, authentication bypass testing, data leakage testing, reporting format.
+5. [Arch] Document GDPR compliance architecture: data processing register, consent management design, data subject access request (DSAR) workflow, data retention enforcement automation.
+6. [DevOps] Design security hardening checklist: CIS benchmarks for cloud services, database security configuration, network security verification, encryption validation.
+7. [PM] Deliverable: Signed-off Production Security Architecture & Compliance Design v1.0.",ST-M079,Security hardening design for production. Informs penetration testing scope and GDPR compliance implementation.
+EP-M01,POC Feedback Integration & Foundation,FT-M04,Tech Design & Architecture Deliverables,P1 - Critical,ST-M083,Create Performance and Load Testing Strategy Document,P1,5,Sprint 1,Process & Technical,All,-,"REQ-X-040, REQ-X-041, REQ-SA-NF-004","QA, Arch, DevOps","1. [QA] Define performance testing strategy: load testing, stress testing, soak testing, spike testing scenarios for KYS platform with 50 concurrent users.
+2. [QA] Design test scenarios: concurrent case processing (50 users), peak load simulation (100 users burst), API gateway throughput testing, agent processing pipeline under load.
+3. [Arch] Define performance baselines and acceptance criteria: API response times (<2s P95), agent processing times (per agent), database query times (<500ms P95), end-to-end case processing (<100 min).
+4. [QA] Select and configure performance testing tools: JMeter/Gatling/k6 for API load testing, browser automation for UI performance, custom agent pipeline load generator.
+5. [DevOps] Design performance monitoring during tests: real-time metrics collection, resource utilisation tracking, bottleneck identification methodology, capacity planning recommendations.
+6. [QA] Define performance regression testing approach: automated performance tests in CI/CD pipeline, threshold-based pass/fail criteria, trend analysis over sprints.
+7. [PM] Deliverable: Signed-off Performance & Load Testing Strategy Document v1.0.",ST-M079,QA lead deliverable. Performance baselines used for load testing in Sprint 7 and acceptance criteria for go-live.
+EP-M01,POC Feedback Integration & Foundation,FT-M04,Tech Design & Architecture Deliverables,P1 - Critical,ST-M084,Create Operations and Support Model Design Document,P1,5,Sprint 1,Process & Technical,All,-,"REQ-SA-NF-004, REQ-SA-009, REQ-SA-010","DevOps, Arch, PM","1. [DevOps] Design production operations model: L1/L2/L3 support structure, escalation paths, on-call rotation, incident severity classification (P1-P4).
+2. [DevOps] Design monitoring and alerting architecture: alert routing rules, PagerDuty/Opsgenie integration, dashboard hierarchy (executive, operational, technical), notification channels.
+3. [Arch] Define SLA framework: system availability (99.5%), case processing SLA (SDD: 2 business days, EDD: 5 business days), support response times by severity.
+4. [DevOps] Design change management process: change request workflow, approval gates (Dev Lead + Arch for standard, CTO for emergency), deployment windows, emergency change procedures.
+5. [DevOps] Create runbook template and define initial runbook inventory: system startup/shutdown, backup restoration, agent restart, database failover, Kafka recovery, common troubleshooting.
+6. [PM] Define hypercare plan: 4-week post-go-live support model with daily health checks, weekly performance reviews, issue triage process, rollback criteria.
+7. [PM] Deliverable: Signed-off Operations & Support Model Design Document v1.0.",ST-M079,DevOps lead deliverable. Operations model defines how the platform is supported post-go-live during hypercare and BAU.
+EP-M02,Admin Dashboard,FT-M05,Dashboard - KPI & Metrics Overview,P1 - Critical,ST-M008,Build admin dashboard application shell with sidebar navigation,P1,8,Sprint 2,Technical,All,-,"REQ-TL-001, REQ-SA-003","FSD, Arch, QA","1. [Arch] Design dashboard information architecture: page hierarchy, navigation patterns, responsive breakpoints, component library selection.
+2. [FSD] Create responsive dashboard layout with collapsible sidebar navigation containing: Dashboard, Cases/Inbox, Create Request, Outreach Queue, Compliance/Escalations, Reports, Training, Admin.
+3. [FSD] Implement active section highlighting and breadcrumb navigation.
+4. [FSD] Build role-based menu visibility: show menu items based on user role (Analyst, Reviewer, Manager, Admin).
+5. [FSD] Implement dark/light theme toggle with user preference persistence.
+6. [FSD] Add global search bar: search by case ID, supplier name, or analyst name.
+7. [QA] Verify sidebar navigation works on desktop (1920x1080) and tablet (1024x768) viewports.
+8. [QA] Test role-based visibility: verify Analyst cannot see Admin section, Manager sees all sections.
+9. [QA] Verify navigation between sections maintains scroll position and form state.",,MVP UI #1 - Admin Dashboard
+EP-M02,Admin Dashboard,FT-M05,Dashboard - KPI & Metrics Overview,P1 - Critical,ST-M009,Implement KPI summary cards with real-time metrics,P1,8,Sprint 2,Technical,All,-,"REQ-TL-001, REQ-TL-002","FSD, DE, QA","1. [FSD] Build KPI card component displaying: Total Open Cases (count), SLA Compliance Rate (%), Automation Rate (%), Average Processing Time (minutes).
+2. [DE] Implement data aggregation API: query PostgreSQL for real-time metrics with <2 second response time.
+3. [FSD] Add auto-refresh: KPI data refreshes every 60 seconds with visual refresh indicator.
+4. [FSD] Display trend indicators: up/down arrows showing change vs previous period.
+5. [FSD] Add drill-down capability: clicking a KPI card navigates to detailed view.
+6. [QA] Verify KPI calculations are accurate against manually calculated values for 100 test cases.
+7. [QA] Test auto-refresh: verify data updates without page reload.
+8. [QA] Verify KPI loading state shows skeleton placeholder (no flash of empty content).",ST-M008,
+EP-M02,Admin Dashboard,FT-M05,Dashboard - KPI & Metrics Overview,P1 - Critical,ST-M010,Implement Applications in Progress chart with agent breakdown,P1,5,Sprint 2,Technical,All,-,REQ-TL-005,"FSD, DE, QA","1. [FSD] Build stacked bar chart showing case count per agent (Agent 1-7) using charting library (Recharts/Chart.js).
+2. [FSD] Colour-code bars by SLA status: green (on-track), amber (at-risk: >80% SLA consumed), red (breached).
+3. [FSD] Enable click-through: clicking a bar segment navigates to filtered case list for that agent.
+4. [DE] Implement chart data API: aggregate case counts per agent with SLA status classification.
+5. [FSD] Add tooltip on hover: show exact count and SLA breakdown.
+6. [QA] Verify chart data matches actual case distribution across agents.
+7. [QA] Test click-through: verify correct case list is displayed per agent.
+8. [QA] Verify chart renders correctly with 0 cases, 10 cases, and 500 cases.",ST-M008,
+EP-M02,Admin Dashboard,FT-M05,Dashboard - KPI & Metrics Overview,P1 - Critical,ST-M011,Implement Backlog Trend chart with historical data,P1,5,Sprint 2,Technical,All,-,REQ-TL-005,"FSD, DE, QA","1. [FSD] Build line chart showing backlog trend: pending cases count over time.
+2. [FSD] Support three time ranges: daily (last 30 days), weekly (last 12 weeks), monthly (last 12 months).
+3. [FSD] Add secondary line: average wait time trend.
+4. [FSD] Implement date range picker for custom period selection.
+5. [DE] Store historical metrics daily in separate analytics table for fast querying.
+6. [DE] Build analytics data pipeline: nightly aggregation job to compute and store historical metrics.
+7. [QA] Verify chart data aggregation is correct for all three time ranges.
+8. [QA] Test with 6 months of historical data: verify chart performance (render <1 second).
+9. [QA] Verify custom date range filter produces correct subset.",ST-M008,
+EP-M02,Admin Dashboard,FT-M06,Dashboard - Notifications & Workload,P2 - High,ST-M012,Implement real-time Notifications & Alerts panel,P1,5,Sprint 2,Technical,All,-,REQ-TL-002,"FSD, DE, QA","1. [FSD] Build notification panel with categories: SLA Breach Alerts, Escalation Notifications, System Alerts, Case Updates.
+2. [FSD] Implement WebSocket-based real-time notification delivery (no polling).
+3. [FSD] Add notification urgency levels: Critical (red), Warning (amber), Info (blue).
+4. [FSD] Enable notification actions: click to navigate to related case, dismiss, mark as read.
+5. [DE] Build notification event pipeline: Kafka consumer that generates notifications from case state changes.
+6. [FSD] Show unread notification count badge on navigation icon.
+7. [QA] Test notification delivery: create SLA breach condition, verify notification appears within 5 seconds.
+8. [QA] Verify notification persistence: unread notifications survive page refresh.
+9. [QA] Test notification volume: verify panel handles 100+ notifications without UI lag.",ST-M008,
+EP-M02,Admin Dashboard,FT-M06,Dashboard - Notifications & Workload,P2 - High,ST-M013,Implement My Workload widget and Quick Links panel,P1,5,Sprint 2,Technical,All,-,"REQ-TL-003, REQ-A-002","FSD, QA","1. [FSD] Build My Workload widget showing analyst's assigned cases: case ID, supplier name, SLA remaining, priority rank.
+2. [FSD] Sort cases by priority: SLA-breached first, then at-risk, then on-track.
+3. [FSD] Build Quick Links panel with context-aware shortcuts: Create New KYS, My Top 5 Cases, Team Snapshot, Recent Activity.
+4. [FSD] Make Quick Links configurable: user can pin/unpin favourite shortcuts.
+5. [QA] Verify workload widget shows correct cases for logged-in analyst.
+6. [QA] Test priority sorting: verify SLA-breached cases appear at top.
+7. [QA] Verify Quick Links navigate to correct destinations.",ST-M008,
+EP-M02,Admin Dashboard,FT-M06,Dashboard - Notifications & Workload,P2 - High,ST-M014,Integrate KYS AI Assistant widget into dashboard,P1,5,Sprint 2-3,Technical,All,Agentic AI,"REQ-A-001, REQ-A-003","FSD, AI/RAG, QA","1. [FSD] Embed KYS Assistant chat widget as a collapsible panel on the right side of dashboard.
+2. [AI/RAG] Connect chat widget to existing POC chat backend via WebSocket.
+3. [AI/RAG] Implement context awareness: Assistant knows which dashboard page user is on.
+4. [FSD] Add quick action buttons in chat: Create Request, Check Case Status, Ask About Policy.
+5. [FSD] Implement chat history persistence per user session.
+6. [QA] Verify chat widget opens/closes without disrupting dashboard layout.
+7. [QA] Test context-aware queries: on Cases page, ask 'show my urgent cases' - verify relevant response.
+8. [QA] Verify chat widget WebSocket reconnects gracefully on network interruption.",ST-M008,Connects to POC chat interface
+EP-M02,Admin Dashboard,FT-M07,Dashboard - Team & Performance Views,P2 - High,ST-M015,Implement Team Workload view with per-analyst breakdown,P1,8,Sprint 3,Technical,Agent 1,-,"REQ-TL-003, REQ-TL-006","FSD, DE, QA","1. [FSD] Build team workload grid: columns for analyst name, active cases, case complexity distribution, SLA compliance rate, current availability status.
+2. [FSD] Implement drag-and-drop case reassignment between analysts.
+3. [FSD] Add absence management: mark analyst as absent, auto-redistribute cases based on team capacity.
+4. [FSD] Show workload balancing indicator: highlight over-loaded and under-loaded analysts.
+5. [DE] Build team metrics aggregation: compute per-analyst and team-average metrics from case data.
+6. [FSD] Display team average metrics: average processing time, SLA compliance, automation rate.
+7. [QA] Test drag-and-drop reassignment: verify case moves, both analysts notified, audit trail updated.
+8. [QA] Test absence handling: mark analyst absent with 5 active cases, verify redistribution logic.
+9. [QA] Verify Team Workload view is only accessible to Team Lead and Admin roles.",ST-M008,
+EP-M02,Admin Dashboard,FT-M07,Dashboard - Team & Performance Views,P2 - High,ST-M016,Implement Escalation Overview panel,P1,5,Sprint 3,Technical,"Agent 2, 5, 6",-,"REQ-TL-007, REQ-RV-001","FSD, DE, QA","1. [FSD] Build escalation overview panel with two tabs: KYS Reviewer Queue and Compliance Reviewer Queue.
+2. [FSD] Display per escalation: Case ID, Supplier Name, Escalation Type, Triggering Agent, Urgency Level, Aging Time, SLA Impact.
+3. [FSD] Add filtering by: reviewer name, escalation type, aging threshold, priority.
+4. [DE] Build escalation metrics aggregation: pending count, average resolution time, overdue count per queue.
+5. [FSD] Show escalation resolution metrics: average resolution time, pending count, overdue count.
+6. [QA] Verify escalation data matches actual pending escalations in system.
+7. [QA] Test filtering combinations: verify correct results for each filter.
+8. [QA] Verify escalation aging time calculates in business hours only.",ST-M008,
+EP-M02,Admin Dashboard,FT-M07,Dashboard - Team & Performance Views,P2 - High,ST-M017,Implement Automation Effectiveness report per agent,P2,5,Sprint 3,Technical,All,-,REQ-TL-008,"FSD, DE, AI/RAG, QA","1. [FSD] Build automation effectiveness view: per-agent table showing automation rate (%), manual intervention rate (%), average processing time.
+2. [FSD] Add comparison column: POC baseline vs current MVP performance.
+3. [DE] Build automation metrics pipeline: compute automation rates from case processing data per agent.
+4. [AI/RAG] Provide agent performance analysis: identify top reasons for manual intervention per agent.
+5. [FSD] Build trend chart: automation rate over time per agent (weekly granularity).
+6. [FSD] Highlight underperforming agents (below target automation rate) with action recommendations.
+7. [QA] Verify automation rate calculations match manual audit of 50 sample cases.
+8. [QA] Test trend data with 8 weeks of data: verify chart accuracy and readability.
+9. [QA] Verify report export to PDF and Excel formats.",ST-M015,
+EP-M03,Cases & Inbox Management,FT-M08,Case List & Filtering,P1 - Critical,ST-M018,Build Cases/Inbox page with advanced filtering and sorting,P1,8,Sprint 3,Technical,All,-,"REQ-A-002, REQ-RV-001","FSD, DE, QA","1. [FSD] Build case list table with columns: Case ID, Supplier Name, Country, Case Type (SDD/EDD), DD Level, Current Agent, Status, SLA Remaining, Assigned Analyst, Risk Rating.
+2. [FSD] Implement multi-field filtering: filter by status, agent, analyst, case type, country, risk rating, SLA status.
+3. [FSD] Add sorting: click column header to sort ascending/descending.
+4. [DE] Implement server-side pagination API: 25 cases per page with total count display, optimized query for large datasets.
+5. [FSD] Add saved filters: user can save and recall favourite filter combinations.
+6. [FSD] Add bulk actions: select multiple cases for reassignment or status change.
+7. [QA] Test filtering with 500+ cases: verify filter combinations return correct results within 2 seconds.
+8. [QA] Test pagination: verify page navigation, total count, and edge cases (first/last page).
+9. [QA] Verify saved filters persist across sessions.",ST-M008,
+EP-M03,Cases & Inbox Management,FT-M08,Case List & Filtering,P1 - Critical,ST-M019,Implement case detail view with comprehensive case context,P1,8,Sprint 3,Technical,All,-,"REQ-A-003, REQ-RV-002","FSD, AI/RAG, QA","1. [FSD] Build tabbed case detail view with tabs: Overview, Documents, Screening, Risk Score, Audit Trail, Notes.
+2. [FSD] Overview tab: supplier info, current agent status, completed steps timeline, pending actions, SLA countdown.
+3. [FSD] Documents tab: list all collected documents with type, source, date, download link.
+4. [AI/RAG] Screening tab: all screening results with hit/no-hit status, AI summaries, reviewer decisions.
+5. [FSD] Audit Trail tab: chronological log of all actions with timestamp, actor, action, outcome.
+6. [FSD] Notes tab: internal notes with add/edit capability, tagged by agent or reviewer.
+7. [QA] Verify all tabs load data correctly for 5 test cases at different stages.
+8. [QA] Test audit trail: verify complete action history matches system logs.
+9. [QA] Verify document download links work for all stored document types.",ST-M018,
+EP-M03,Cases & Inbox Management,FT-M08,Case List & Filtering,P1 - Critical,ST-M020,Implement case reassignment and lifecycle status management,P1,5,Sprint 3,Technical,Agent 1,-,"REQ-TL-004, REQ-A-005","FSD, AI/RAG, QA","1. [FSD] Build case reassignment dialog: select target analyst from dropdown with workload info.
+2. [AI/RAG] Implement intelligent reassignment suggestion: recommend best-fit analyst based on workload and expertise.
+3. [FSD] Implement status management: In Progress, On Hold (outreach), Escalated, Completed, Cancelled.
+4. [FSD] Add SLA pause/resume for outreach: automatic pause when outreach initiated, resume on response.
+5. [FSD] Implement case cancellation workflow: mandatory cancellation reason, notification to Requestor.
+6. [FSD] Log all status changes and reassignments to audit trail.
+7. [QA] Test reassignment: verify old analyst loses access, new analyst gains access, both notified.
+8. [QA] Test each status transition: verify only valid transitions are allowed (cannot go from Completed to In Progress).
+9. [QA] Verify SLA timer pauses accurately (to the minute) during outreach period.",ST-M018,
+EP-M04,Create Request Flow,FT-M09,Request Submission UI,P1 - Critical,ST-M021,Build Create Request page with validated supplier input form,P1,5,Sprint 3,Technical,Agent 1,AI,"REQ-R-001, REQ-R-NF-001","FSD, AI/RAG, QA","1. [FSD] Build request form with fields: Supplier Name (text, required), Country (dropdown with country list), Business Unit (dropdown from CREW data), Spend Amount (numeric, required), Spend Currency (dropdown), Supply Category (dropdown).
+2. [FSD] Implement real-time validation: mandatory field checks, numeric validation for spend, country code validation.
+3. [AI/RAG] Add auto-suggest: supplier name auto-complete from existing supplier database using fuzzy matching.
+4. [FSD] On submit: trigger Agent 1 for case creation and classification.
+5. [FSD] Display submission confirmation: Case ID, assigned analyst, case type (SDD/EDD), estimated SLA.
+6. [QA] Test form submission with valid data: verify case created with all fields correctly stored.
+7. [QA] Test all validation rules: empty fields, invalid spend format, missing mandatory fields.
+8. [QA] Measure form completion time: target <2 minutes for experienced users.
+9. [QA] Verify auto-suggest returns relevant suggestions for partial supplier names.",ST-M008,
+EP-M04,Create Request Flow,FT-M09,Request Submission UI,P1 - Critical,ST-M022,Implement multi-channel request acceptance (CREW / Sourcing Hub / Chat),P1,5,Sprint 3-4,Technical,Agent 1,AI,REQ-R-002,"FSD, DE, QA","1. [FSD] Build CREW inbound webhook: accept case creation requests from CREW API with field mapping.
+2. [FSD] Build Sourcing Hub inbound webhook: accept requests with supplier data and spend information.
+3. [DE] Map incoming fields from each channel to standard case record format with data transformation rules.
+4. [FSD] Log channel source on each case for analytics (Dashboard: 'Cases by Channel').
+5. [FSD] Send confirmation notification back to originating channel (CREW API response / Sourcing Hub callback).
+6. [QA] Test CREW channel: send 5 test requests via CREW API, verify case creation with correct data.
+7. [QA] Test Sourcing Hub channel: send 5 test requests, verify case creation.
+8. [QA] Test Chat channel: create 5 cases via AI Assistant, verify identical case records.
+9. [QA] Verify all three channels produce identical case structures in database.",ST-M021,
+EP-M04,Create Request Flow,FT-M09,Request Submission UI,P1 - Critical,ST-M023,Implement case confirmation with SLA display and classification rationale,P1,3,Sprint 3,Technical,Agent 1,AI,"REQ-R-003, REQ-A-011","FSD, AI/RAG, QA","1. [FSD] Build confirmation panel displaying: Case ID, assigned analyst name, case type (SDD/EDD), DD level, calculated SLA (date and time remaining).
+2. [AI/RAG] Display classification rationale: which factors determined SDD vs EDD (spend threshold, TPIGN status, country risk).
+3. [FSD] Send confirmation email to Requestor with case summary and expected completion date.
+4. [FSD] Add 'Track My Request' link in confirmation email for Requestor status tracking.
+5. [QA] Verify confirmation details are accurate for 10 test submissions.
+6. [QA] Verify Requestor receives email within 2 minutes of submission.
+7. [QA] Test 'Track My Request' link: verify it opens correct case tracking view.",ST-M021,
+EP-M05,Outreach Queue Management,FT-M10,Outreach Workflow UI,P2 - High,ST-M024,Build Outreach Queue page with pending outreach management,P1,8,Sprint 4,Technical,Agent 4,"Agentic AI, RPA",REQ-A-040 to REQ-A-046,"FSD, AI/RAG, QA","1. [FSD] Build outreach queue table: columns for Case ID, Supplier Name, Missing Items (list), Follow-up Count (X/4), Next Follow-up Date, SLA Status, Days Waiting.
+2. [FSD] Group outreach items by urgency: Overdue (red), Due Today (amber), Upcoming (green).
+3. [FSD] Enable bulk actions: send follow-up to multiple suppliers, mark as resolved.
+4. [AI/RAG] Show outreach history per case: all sent communications with AI-generated summaries and response status.
+5. [FSD] Add response indicator: visual flag when supplier has responded (inbox monitoring).
+6. [QA] Verify queue shows all active outreach items across all cases.
+7. [QA] Test bulk follow-up: select 3 suppliers, send follow-up, verify emails sent and counts updated.
+8. [QA] Verify follow-up count never exceeds 4 per case.",ST-M008,
+EP-M05,Outreach Queue Management,FT-M10,Outreach Workflow UI,P2 - High,ST-M025,Implement outreach communication review and send approval,P1,5,Sprint 4,Technical,Agent 4,"Agentic AI, RPA","REQ-A-040, REQ-A-041","AI/RAG, FSD, QA","1. [AI/RAG] Display AI-generated outreach email draft with: supplier name, missing items, deadline, escalation language appropriate to follow-up number.
+2. [FSD] Enable analyst to edit draft before sending: rich text editor with formatting.
+3. [FSD] Implement send approval flow: analyst reviews, approves, email sent via Outlook API.
+4. [FSD] Track email delivery status: sent, delivered, opened, replied.
+5. [AI/RAG] Notify analyst when supplier response is detected in inbox with AI-classified response type.
+6. [QA] Test draft generation for 5 different missing item scenarios: verify personalization accuracy.
+7. [QA] Test edit and send flow: modify draft, send, verify email received in test mailbox.
+8. [QA] Verify response detection: reply to outreach email, verify analyst notification within 5 minutes.",ST-M024,
+EP-M05,Outreach Queue Management,FT-M10,Outreach Workflow UI,P2 - High,ST-M026,Implement auto-cancel logic and SLA pause management,P1,5,Sprint 4,Technical,Agent 4,RPA,"REQ-A-045, REQ-A-046","AI/RAG, FSD, QA","1. [AI/RAG] Implement auto-cancel recommendation: after 4 follow-ups with no response AND no active contract, recommend cancellation with AI-generated rationale.
+2. [FSD] Display auto-cancel recommendation to analyst with override option (continue outreach with justification).
+3. [FSD] Implement SLA timer management: automatically pause SLA on first outreach, resume on supplier response or cancellation.
+4. [FSD] Send cancellation notification to Requestor with reason and timeline summary.
+5. [FSD] Log all SLA pause/resume events with timestamps to audit trail.
+6. [QA] Test auto-cancel: create case with 4 unanswered follow-ups, verify cancel recommendation appears.
+7. [QA] Test analyst override: analyst chooses to continue, verify justification captured and 5th follow-up allowed.
+8. [QA] Verify SLA timer accuracy: pause and resume, verify elapsed time calculation is correct to the minute.",ST-M024,
+EP-M06,Compliance & Escalation Management,FT-M11,Compliance Review Interface,P1 - Critical,ST-M027,Build Compliance/Escalations page with dual review queues,P1,8,Sprint 4,Technical,Agent 6,-,"REQ-CR-001, REQ-RV-001","FSD, AI/RAG, QA","1. [FSD] Build page with two queue tabs: KYS Reviewer Escalations and Compliance Reviewer Items.
+2. [FSD] Display per escalation: Case ID, Supplier Name, Escalation Type, Triggering Agent, Urgency Level, Aging Time, SLA Impact.
+3. [AI/RAG] Categorize by review type using AI classification: Ownership/Entity (KYS Reviewer), Sanctions/Materiality/Risk Report (Compliance Reviewer).
+4. [FSD] Add one-click case context: clicking escalation opens case detail in side panel.
+5. [FSD] Show escalation volume metrics: pending count, average resolution time, SLA breach risk.
+6. [QA] Verify queue shows all pending escalations with correct categorization.
+7. [QA] Test role-based access: KYS Reviewer sees only their queue items, Compliance Reviewer sees only theirs.
+8. [QA] Verify escalation aging time calculates in business hours only.",ST-M008,
+EP-M06,Compliance & Escalation Management,FT-M11,Compliance Review Interface,P1 - Critical,ST-M028,Implement sanctions hit review and decision capture interface,P1,8,Sprint 4,Technical,Agent 6,AI,"REQ-CR-002, REQ-CR-003","FSD, AI/RAG, QA","1. [FSD] Build sanctions review panel: display match details (entity name, match type, source database, match score percentage).
+2. [AI/RAG] Show AI-generated summary: explain why match was flagged, contributing factors, similar past decisions from training data.
+3. [FSD] Display side-by-side comparison: supplier entity vs matched sanctions entry.
+4. [FSD] Implement decision buttons: Approve (True Hit), Reject (False Positive), Defer (Need More Information).
+5. [FSD] Require mandatory justification text (minimum 50 characters) for every decision.
+6. [FSD] Log decision immutably: timestamp, reviewer ID, decision, justification, all evidence reviewed.
+7. [QA] Test each decision path: verify downstream processing (True Hit triggers flag case, False Positive resumes, Defer requests info).
+8. [QA] Verify decision immutability: attempt to modify logged decision, confirm it fails.
+9. [QA] Test justification enforcement: submit with empty justification, verify rejection.",ST-M027,
+EP-M06,Compliance & Escalation Management,FT-M11,Compliance Review Interface,P1 - Critical,ST-M029,Implement materiality assessment and negative news review interface,P1,5,Sprint 4,Technical,Agent 6,"AI, Agentic AI","REQ-CR-004, REQ-A-065","AI/RAG, FSD, BA, QA","1. [AI/RAG] Display negative news articles with: headline, source, date, AI-generated relevance summary and materiality recommendation.
+2. [BA] Define materiality threshold context: document what constitutes material vs immaterial per SG policy for display in UI.
+3. [FSD] Implement assessment capture: Material (action required), Not Material (continue), Conditional (monitor with conditions).
+4. [FSD] Require reviewer reasoning text explaining materiality assessment.
+5. [FSD] Add compliance notes field: free-text area for additional observations attached to case record.
+6. [QA] Test with 5 negative news scenarios: verify AI summary accurately represents article content.
+7. [QA] Verify all assessment decisions are logged to audit trail.
+8. [QA] Test conditional assessment: verify conditions are tracked and followed up.",ST-M027,
+EP-M06,Compliance & Escalation Management,FT-M11,Compliance Review Interface,P1 - Critical,ST-M030,Implement risk report sign-off workflow,P1,5,Sprint 4-5,Technical,Agent 7,AI,"REQ-CR-005, REQ-CR-008","FSD, AI/RAG, QA","1. [FSD] Display risk report with: SRSM score breakdown, overall rating (Green/Amber/Red/Critical), contributing factors, all evidence summary.
+2. [AI/RAG] Show AI recommendation with confidence score and reasoning narrative generated by Agent 7.
+3. [FSD] Implement Compliance Reviewer actions: Approve, Conditional Approve (with requirements), Reject (with mandatory reasoning).
+4. [FSD] For Conditional Approve: capture requirements list with deadlines and assigned owner.
+5. [FSD] For Reject: require detailed rejection reasoning and recommended next steps.
+6. [FSD] Log all sign-off decisions immutably with full context.
+7. [QA] Test all three decision paths: verify case proceeds correctly after each.
+8. [QA] Test conditional approval: verify requirements are tracked and reminders sent at deadline.",ST-M027,
+EP-M06,Compliance & Escalation Management,FT-M12,KYS Reviewer Interface,P1 - Critical,ST-M031,Implement KYS Reviewer escalation resolution interface,P1,8,Sprint 4,Technical,"Agent 2, 5",-,"REQ-RV-003, REQ-RV-004, REQ-RV-005","FSD, AI/RAG, QA","1. [FSD] Display full case history panel: all agent outputs, AI decisions, data inconsistencies, ownership analysis.
+2. [FSD] Build resolution tools: entity match confirmation/rejection with evidence selection, ownership chain editing with manual additions.
+3. [AI/RAG] Provide AI-assisted resolution suggestions: recommend most likely correct entity based on multi-source evidence.
+4. [FSD] Implement data inconsistency resolution: show conflicting values, allow reviewer to select correct value with source.
+5. [FSD] Capture resolution notes (mandatory) explaining reviewer decision and evidence used.
+6. [AI/RAG] Return case to automation pipeline at correct agent step after resolution using LangGraph state management.
+7. [QA] Test entity match resolution: reviewer confirms correct match, case resumes from Agent 2 completion.
+8. [QA] Test ownership resolution: reviewer adds missing UBO, case resumes from Agent 5.
+9. [QA] Verify resolution notes are mandatory and saved to audit trail.
+10. [QA] Test case resumption: verify downstream agents receive corrected data.",ST-M027,
+EP-M06,Compliance & Escalation Management,FT-M12,KYS Reviewer Interface,P1 - Critical,ST-M032,Implement bulk case review and quality audit capability,P2,5,Sprint 5,Technical,All,-,"REQ-RV-007, REQ-RV-008","FSD, AI/RAG, QA","1. [FSD] Build batch review interface: group similar escalations (same type, same data issue) for bulk resolution.
+2. [AI/RAG] Implement AI-powered grouping: automatically cluster similar escalations for efficient batch review.
+3. [QA] Implement spot-check audit: randomly select 10% of completed cases for quality review.
+4. [FSD] Build audit interface: display completed case decisions for reviewer validation.
+5. [FSD] Track quality metrics: accuracy rate, consistency score, time to resolution.
+6. [FSD] Enable reviewer to flag cases for re-processing with reason.
+7. [QA] Test bulk resolution: resolve 5 similar escalations in batch, verify all cases updated correctly.
+8. [QA] Test spot-check: verify 10% random selection produces representative sample.
+9. [QA] Verify flagged cases are re-queued and re-processed correctly.",ST-M031,
+EP-M07,Training UI,FT-M13,Agent Training Interface,P1 - Critical,ST-M033,Build Training UI shell with agent selection and training controls,P1,8,Sprint 5,Technical,All,"AI, Agentic AI",-,"FSD, AI/RAG, Arch, QA","1. [Arch] Design training UI architecture: agent model registry, training job orchestration, GPU resource management strategy.
+2. [FSD] Create Training UI page with agent selector: dropdown/tabs for Agent 1-7 and 'All Agents'.
+3. [AI/RAG] Build training configuration panel: select dataset, set hyperparameters (learning rate, epochs, batch size) with sensible defaults per agent type.
+4. [FSD] Implement training controls: Start Training, Pause, Resume, Cancel with confirmation dialogs.
+5. [FSD] Display training prerequisites: dataset selected (yes/no), minimum dataset size met (yes/no), GPU resources available (yes/no).
+6. [FSD] Show training history: list of past training runs with date, dataset, duration, final accuracy.
+7. [QA] Verify agent selector shows all 7 agents plus 'All' option.
+8. [QA] Test training controls: start/pause/resume/cancel - verify each state transition works correctly.
+9. [QA] Verify training cannot start without prerequisites met (validation enforced).",,MVP UI #2 - Training UI
+EP-M07,Training UI,FT-M13,Agent Training Interface,P1 - Critical,ST-M034,Implement training dataset management (upload / validate / version),P1,8,Sprint 5,Technical,All,"AI, Agentic AI",-,"DE, AI/RAG, FSD, QA","1. [FSD] Build dataset upload interface: drag-and-drop or file browser for CSV, JSON, and document files.
+2. [DE] Implement upload validation pipeline: check file format, required columns, data completeness, min/max record count.
+3. [DE] Build data quality report generator: missing values per field, duplicate records, outlier detection, label distribution.
+4. [DE] Implement dataset versioning: each upload creates a new version with semantic version number (v1.0, v1.1).
+5. [FSD] Build version comparison view: diff between two dataset versions showing added/removed/modified records.
+6. [AI/RAG] Enable rollback: select previous dataset version to use for training with compatibility check against current model.
+7. [QA] Test upload with valid dataset: verify parsing, validation, and storage.
+8. [QA] Test upload with invalid data: verify meaningful error messages for each validation failure.
+9. [QA] Test version comparison: upload two versions, verify diff display is accurate.",,
+EP-M07,Training UI,FT-M13,Agent Training Interface,P1 - Critical,ST-M035,Implement training execution with real-time progress monitoring,P1,8,Sprint 5,Technical,All,"AI, Agentic AI, ML",-,"AI/RAG, DE, DevOps, FSD, QA","1. [AI/RAG] Implement training job submission: create background training job with selected agent, dataset, and configuration.
+2. [AI/RAG] Build real-time progress dashboard: current epoch, loss value, accuracy curve (training and validation).
+3. [FSD] Display estimated time remaining based on current progress rate.
+4. [AI/RAG] Implement training notifications: completion alert, early stopping trigger, error notification.
+5. [FSD] Build training log viewer: scrollable log output with filtering by log level (INFO, WARNING, ERROR).
+6. [DevOps] Configure GPU resource allocation and monitoring for training workloads.
+7. [AI/RAG] Support concurrent training: allow training different agents simultaneously (resource-permitting).
+8. [QA] Test training execution: start training for Agent 2, verify progress updates in real-time.
+9. [QA] Test early stopping: configure early stopping at 3 epochs no improvement, verify it triggers.
+10. [QA] Test error handling: simulate GPU out-of-memory, verify meaningful error message and job cleanup.",ST-M034,
+EP-M07,Training UI,FT-M14,Training Results & Model Management,P1 - Critical,ST-M036,Implement training results dashboard with per-agent accuracy metrics,P1,8,Sprint 5-6,Technical,All,"AI, Agentic AI",-,"AI/RAG, FSD, DE, QA","1. [AI/RAG] Build results dashboard per agent: accuracy, precision, recall, F1 score with visual gauges.
+2. [AI/RAG] Display confusion matrix for classification agents (Agent 1, 2, 6): true positives, false positives, true negatives, false negatives.
+3. [AI/RAG] Show extraction accuracy breakdown for Agent 5: accuracy per field type (company name, registration number, financial data, UBO).
+4. [FSD] Build comparison view: current training run vs previous run, highlight improvements and regressions.
+5. [DE] Build training metrics data pipeline: store and aggregate training metrics for historical analysis.
+6. [FSD] Generate downloadable training report: PDF with all metrics, charts, and recommendations.
+7. [QA] Verify metric calculations match manually computed values for 50-sample validation set.
+8. [QA] Test comparison view with 3 training runs: verify visual comparison is clear and accurate.
+9. [QA] Verify PDF report generates correctly with all sections populated.",ST-M035,
+EP-M07,Training UI,FT-M14,Training Results & Model Management,P1 - Critical,ST-M037,Implement model version management and A/B testing capability,P1,8,Sprint 6,Technical,All,"AI, Agentic AI",-,"AI/RAG, DevOps, FSD, QA","1. [AI/RAG] Build model version registry: track all trained model versions per agent with metadata (date, dataset, accuracy, status).
+2. [DevOps] Implement model deployment controls: deploy specific version to production, rollback to previous version with zero downtime.
+3. [AI/RAG] Build A/B test configuration: set traffic split percentage (e.g. 80% current model, 20% challenger).
+4. [AI/RAG] Implement A/B results dashboard: compare model versions on accuracy, processing time, escalation rate.
+5. [FSD] Add promote/demote actions: promote winning model to 100% traffic, demote losing model.
+6. [AI/RAG] Log all model deployments to audit trail for compliance.
+7. [QA] Test model deployment: deploy new version, verify agent uses new model for processing.
+8. [QA] Test rollback: revert to previous version, verify agent reverts correctly.
+9. [QA] Test A/B split: verify traffic distribution matches configured percentage (+-5% tolerance).
+10. [QA] Verify A/B results comparison accurately reflects performance differences.",ST-M036,
+EP-M07,Training UI,FT-M14,Training Results & Model Management,P1 - Critical,ST-M038,Implement training feedback loop for continuous improvement,P1,8,Sprint 6,Technical,All,"AI, Agentic AI",-,"AI/RAG, DE, FSD, QA","1. [AI/RAG] Build misclassification review interface: list cases where AI was overridden by human reviewer.
+2. [FSD] Display original AI output vs human-corrected output for each misclassification.
+3. [DE] Build correction data pipeline: automated extraction and transformation of human corrections into training-ready format.
+4. [AI/RAG] Enable one-click addition of corrected labels to training dataset.
+5. [AI/RAG] Implement incremental training: retrain model using corrected data without full dataset reprocessing.
+6. [AI/RAG] Track accuracy improvement over training iterations: plot accuracy trend chart.
+7. [FSD] Set target indicator: show progress towards 80%+ no-human-interaction rate.
+8. [QA] Test feedback loop: override 10 AI decisions, add corrections to dataset, retrain, verify accuracy improvement.
+9. [QA] Verify incremental training produces equivalent or better results than full retraining.
+10. [QA] Confirm accuracy trend chart accurately reflects improvement over iterations.",ST-M036,
+EP-M08,Reporting & Analytics,FT-M15,Operational Reports,P2 - High,ST-M039,Build Reports page with configurable periodic report generation,P1,8,Sprint 6,Technical,All,-,"REQ-TL-009, REQ-TL-NF-003","FSD, DE, QA","1. [FSD] Build Reports page with report type selector: Daily Operations, Weekly Summary, Monthly Performance, Custom.
+2. [DE] Implement report content data pipeline: case volume, processing times by agent, SLA compliance rate, automation rate, escalation frequency, outreach statistics.
+3. [FSD] Add date range picker and filters: by team, by analyst, by case type, by risk rating.
+4. [DE] Implement report scheduling: configure automatic report generation and email delivery (daily at 8am, weekly on Monday).
+5. [FSD] Support export formats: PDF (formatted), Excel (raw data), CSV.
+6. [QA] Generate each report type with 3 months of data: verify accuracy of all metrics.
+7. [QA] Test scheduled report delivery: configure weekly report, verify email received on schedule.
+8. [QA] Verify export formats: open PDF, Excel, CSV in respective applications, confirm data integrity.",ST-M008,
+EP-M08,Reporting & Analytics,FT-M15,Operational Reports,P2 - High,ST-M040,Implement per-analyst performance report,P2,5,Sprint 6,Technical,All,-,REQ-TL-006,"FSD, DE, QA","1. [FSD] Build analyst performance dashboard: cases completed, average processing time, SLA compliance rate, escalation rate, quality score.
+2. [DE] Build analyst metrics aggregation pipeline: compute per-analyst performance from case data.
+3. [FSD] Add team comparison view: ranked table of analysts by selected metric.
+4. [FSD] Show trend charts per analyst: performance over time (weekly/monthly).
+5. [FSD] Implement anonymized view option for aggregate team metrics (privacy consideration).
+6. [FSD] Support export to PDF and Excel.
+7. [QA] Verify metrics match actual case data for 3 test analysts.
+8. [QA] Test team comparison: verify ranking is correct and updates with new data.
+9. [QA] Verify anonymized view hides individual analyst names.",ST-M039,
+EP-M08,Reporting & Analytics,FT-M16,Compliance Reports,P1 - Critical,ST-M041,Implement compliance audit report generation,P1,8,Sprint 6,Technical,All,-,"REQ-CR-NF-003, REQ-X-010","FSD, DE, AI/RAG, QA","1. [FSD] Build compliance report generator UI: configuration panel for report parameters and generation trigger.
+2. [DE] Build compliance data extraction: all compliance decisions, justifications, reviewer identities, timestamps, evidence references.
+3. [AI/RAG] Generate AI decision audit section: all AI-assisted decisions with confidence scores and explainability text.
+4. [FSD] Include screening results summary: sanctions, PEP, adverse media with hit/no-hit per entity.
+5. [FSD] Implement filters: by date range, by case ID, by reviewer, by decision type.
+6. [FSD] Generate regulatory-ready format: structured sections suitable for external audit presentation.
+7. [FSD] Add digital signature or hash for report integrity verification.
+8. [QA] Generate compliance report for 50 completed cases: verify all required sections present.
+9. [QA] Verify report includes every compliance decision without gaps.
+10. [QA] Test with external auditor format requirements: confirm report structure meets regulatory standards.",ST-M039,
+EP-M08,Reporting & Analytics,FT-M16,Compliance Reports,P1 - Critical,ST-M042,Implement proof package generation (PDF per agent per case),P1,8,Sprint 6,Technical,All,-,REQ-X-015,"FSD, AI/RAG, DE, QA","1. [FSD] Build PDF proof package generator: create one PDF per agent for each case documenting all steps, inputs, outputs, and decisions.
+2. [AI/RAG] Include in each agent PDF: agent name, processing steps, data sources accessed, extracted data, AI decisions with confidence and explainability narrative, human overrides (if any).
+3. [FSD] Generate case summary PDF: executive overview combining all agent proof packages.
+4. [FSD] Implement batch generation: generate proof packages for multiple cases simultaneously.
+5. [DE] Build data extraction pipeline for proof packages: aggregate all case data across agents and data stores.
+6. [FSD] Store generated PDFs in SharePoint with case-linked folder structure.
+7. [QA] Generate proof packages for 10 completed cases: verify all 7 agent PDFs plus summary are created.
+8. [QA] Review PDF content: verify no missing data, correct formatting, readable tables and charts.
+9. [QA] Test batch generation with 50 cases: verify performance and completion without errors.",ST-M041,
+EP-M09,Admin Configuration,FT-M17,System Administration UI,P2 - High,ST-M043,Build Admin page with user management and RBAC,P1,8,Sprint 7,Technical,All,-,"REQ-SA-001, REQ-SA-002","FSD, Arch, QA","1. [Arch] Design RBAC model for MVP: define 6 roles with granular permissions covering all API endpoints, UI sections, and data visibility rules.
+2. [FSD] Build user management page: list all users with name, email, role, status (active/inactive), last login.
+3. [FSD] Implement CRUD operations: create user, edit user details, deactivate/reactivate user, reset password.
+4. [FSD] Implement permission matrix: each role has specific menu access, action permissions, and data visibility rules.
+5. [FSD] Build user activity log: login history, actions performed, cases accessed.
+6. [QA] Test each role: verify correct menu visibility, action availability, and data access.
+7. [QA] Test user creation: create user with each role, verify they can only access permitted functions.
+8. [QA] Verify deactivated user cannot log in.
+9. [QA] Test permission boundaries: attempt unauthorized action from each role, verify access denied.",ST-M008,
+EP-M09,Admin Configuration,FT-M17,System Administration UI,P2 - High,ST-M044,Implement integration health monitoring dashboard,P1,5,Sprint 7,Technical,All,-,REQ-SA-003,"FSD, DevOps, QA","1. [FSD] Build integration health panel: row per integration (Sourcing Hub, CREW, Infogreffe, D&B, Dow Jones, SharePoint, Outlook).
+2. [DevOps] Implement automated health checks: ping each integration every 5 minutes with latency measurement.
+3. [FSD] Display per integration: status (healthy/degraded/down), uptime percentage (last 30 days), average latency, last successful API call timestamp.
+4. [DevOps] Configure alerting: notify admin via email when integration goes down for >5 minutes.
+5. [FSD] Show error log: last 20 errors per integration with timestamp and error message.
+6. [QA] Simulate integration failure: take test endpoint offline, verify status changes to 'down' within 5 minutes.
+7. [QA] Verify alert email is received when integration goes down.
+8. [QA] Test health recovery: restore endpoint, verify status returns to 'healthy'.",ST-M043,
+EP-M09,Admin Configuration,FT-M17,System Administration UI,P2 - High,ST-M045,Implement system health monitoring (LangGraph / PostgreSQL / Redis / Kafka),P1,5,Sprint 7,Technical,All,-,REQ-SA-009,"DevOps, FSD, QA","1. [DevOps] Build system health monitoring: collect metrics from LangGraph engine, PostgreSQL, Redis, Kafka via cloud monitoring APIs.
+2. [FSD] Build system health dashboard UI: status panels per component with CPU, memory, disk, active connections, throughput.
+3. [DevOps] Add LangSmith observability integration: one-click navigation to LangSmith dashboard for agent tracing.
+4. [DevOps] Implement resource alerts: warning at 70% utilization, critical at 90% utilization.
+5. [FSD] Show active case processing: number of cases currently being processed, queue depth per agent.
+6. [QA] Verify dashboard metrics match actual cloud monitoring data (cross-reference with Azure Monitor/CloudWatch).
+7. [QA] Test alert thresholds: simulate high CPU load, verify warning and critical alerts trigger.
+8. [QA] Verify LangSmith link opens correct dashboard with recent agent traces.",ST-M043,
+EP-M09,Admin Configuration,FT-M18,Configuration Management,P3 - Medium,ST-M046,Implement confidence threshold and SLA configuration interface,P1,5,Sprint 7,Technical,All,-,"REQ-SA-005, REQ-SA-006","FSD, AI/RAG, QA","1. [FSD] Build threshold configuration page: editable table of confidence thresholds per data type (entity matching, document extraction, screening, risk scoring).
+2. [AI/RAG] Set default threshold at 70% with per-data-type override capability validated against model performance data.
+3. [FSD] Build SLA configuration: editable SLA parameters (SDD days, EDD days, pause rules, escalation thresholds).
+4. [FSD] Implement change preview: show impact analysis before saving (estimated change in escalation volume).
+5. [FSD] Log all configuration changes to audit trail: old value, new value, changed by, timestamp.
+6. [AI/RAG] Apply changes immediately without system restart via hot-reload mechanism.
+7. [QA] Test threshold change: lower entity matching threshold to 60%, verify more results are auto-accepted.
+8. [QA] Verify configuration changes are logged with full detail in audit trail.
+9. [QA] Test hot reload: change SLA parameter, verify active cases use new value immediately.",ST-M043,
+EP-M09,Admin Configuration,FT-M18,Configuration Management,P3 - Medium,ST-M047,Implement decision rules management (SDD/EDD thresholds and scoring),P2,5,Sprint 7,Technical,All,-,REQ-SA-007,"FSD, AI/RAG, BA, QA","1. [BA] Define decision rule taxonomy: classification rules, scoring weights, outreach limits, escalation triggers with business rationale.
+2. [FSD] Build decision rules editor: editable rule sets for SDD/EDD classification, outreach follow-up limits, risk scoring weights.
+3. [FSD] Implement rule versioning: each change creates new version, previous versions retained.
+4. [AI/RAG] Add rule testing sandbox: test new rules against historical cases before activating using agent simulation.
+5. [FSD] Show impact preview: estimated effect of rule change on case distribution and processing times.
+6. [FSD] Implement rule promotion: test, staging, active lifecycle.
+7. [QA] Test rule change: modify SDD spend threshold, verify new cases use updated threshold.
+8. [QA] Test rule versioning: verify previous version can be viewed and rolled back.
+9. [QA] Test sandbox: run new rules against 50 historical cases, verify results displayed without affecting live system.",ST-M046,
+EP-M09,Admin Configuration,FT-M18,Configuration Management,P3 - Medium,ST-M048,Implement template management for outreach and reports,P2,5,Sprint 7,Technical,Agent 4,-,REQ-SA-011,"FSD, AI/RAG, QA","1. [FSD] Build template management page: CRUD operations for outreach email templates, report templates, notification templates.
+2. [FSD] Implement template editor: rich text editor with variable placeholders ({supplier_name}, {missing_items}, {deadline}).
+3. [FSD] Add template versioning: track changes, compare versions, rollback.
+4. [AI/RAG] Build template preview: render template with AI-generated sample data to verify appearance before publishing.
+5. [FSD] Support multilingual templates: French and English versions per template.
+6. [QA] Test template CRUD: create, edit, preview, delete templates.
+7. [QA] Test variable substitution: verify all placeholders replaced correctly in outreach emails.
+8. [QA] Test multilingual: verify French template selected for French suppliers, English for others.",ST-M043,
+EP-M10,Security & Access Control,FT-M19,Authentication & Authorization,P1 - Critical,ST-M049,Implement corporate SSO integration and session management,P1,8,Sprint 2,Technical,All,-,"REQ-X-001, REQ-X-002","FSD, Arch, DevOps, QA","1. [Arch] Design SSO integration architecture: SAML 2.0 / OAuth 2.0 flow design, group-to-role mapping strategy, session management model.
+2. [FSD] Integrate corporate SSO provider (Azure AD / SAML 2.0) for user authentication.
+3. [FSD] Map SSO groups to KYS roles: configure group-to-role mapping in SSO provider.
+4. [FSD] Implement session management: 30-minute inactivity timeout with warning at 25 minutes.
+5. [FSD] Implement concurrent session control: maximum 2 active sessions per user.
+6. [DevOps] Configure SSO application registration in corporate identity provider.
+7. [FSD] Log all authentication events: login, logout, session timeout, failed attempts.
+8. [FSD] Implement account lockout: lock after 5 failed attempts, auto-unlock after 30 minutes.
+9. [QA] Test SSO login: verify user authenticates through corporate portal and lands on KYS dashboard.
+10. [QA] Test session timeout: leave session idle for 30 minutes, verify automatic logout.
+11. [QA] Test role mapping: verify SSO group membership correctly assigns KYS role.",,Security foundation - must be implemented early
+EP-M10,Security & Access Control,FT-M19,Authentication & Authorization,P1 - Critical,ST-M050,Implement data encryption at rest and in transit,P1,5,Sprint 2,Technical,All,-,"REQ-X-004, REQ-X-005","DevOps, Arch, QA","1. [Arch] Define encryption strategy: algorithms, key management, certificate lifecycle, compliance with SG data classification.
+2. [DevOps] Configure PostgreSQL Transparent Data Encryption (TDE) for data at rest.
+3. [DevOps] Configure Redis encryption for cached data.
+4. [DevOps] Implement TLS 1.2+ for all inter-service communication (service mesh / mTLS).
+5. [DevOps] Configure HTTPS with valid certificates for all user-facing endpoints.
+6. [DevOps] Implement encryption for SharePoint document storage.
+7. [DevOps] Apply SG data classification policies: tag data fields with sensitivity level (Public, Internal, Confidential, Restricted).
+8. [QA] Verify database encryption: inspect storage files, confirm data is not readable in plaintext.
+9. [QA] Test TLS enforcement: attempt HTTP connection, verify redirect to HTTPS.
+10. [QA] Run SSL Labs test on all endpoints: verify A+ rating.",,Security foundation
+EP-M10,Security & Access Control,FT-M20,Audit Trail & Compliance,P1 - Critical,ST-M051,Implement complete immutable audit trail system,P1,8,Sprint 2-3,Technical,All,-,"REQ-X-010, REQ-X-011","DE, FSD, Arch, QA","1. [Arch] Design audit trail architecture: schema design, immutability mechanism (hash chain), retention strategy, query optimization.
+2. [DE] Design audit trail schema: event_id, timestamp, actor_id, actor_role, action_type, target_entity, old_value, new_value, outcome, correlation_id (case_id).
+3. [DE] Implement write-once audit table with no UPDATE/DELETE permissions, append-only log with hash chain for tamper detection.
+4. [FSD] Implement audit logging middleware: automatically capture all create, read, update, delete operations.
+5. [FSD] Build audit search interface: filter by date, actor, action type, case ID with full-text search.
+6. [FSD] Implement audit export: generate audit report for selected date range in CSV and PDF formats.
+7. [DE] Set retention policy: minimum 7 years for compliance records with automated archival.
+8. [QA] Verify audit entries for 10 different action types: verify completeness of captured data.
+9. [QA] Attempt to modify audit entry via direct database access: verify modification is blocked.
+10. [QA] Test audit search with 10000+ entries: verify query performance <3 seconds.",ST-M049,
+EP-M10,Security & Access Control,FT-M20,Audit Trail & Compliance,P1 - Critical,ST-M052,Implement decision explainability for all AI-assisted decisions,P1,5,Sprint 3,Technical,All,"AI, Agentic AI","REQ-X-014, REQ-X-013","AI/RAG, FSD, QA","1. [AI/RAG] Implement explainability framework: for every AI decision, generate structured explanation with: reasoning narrative, top 5 contributing factors with weights, confidence score, data sources used.
+2. [AI/RAG] Store explanations alongside decisions in database with foreign key to audit trail.
+3. [FSD] Display explanations in case detail view: expandable section per AI decision.
+4. [AI/RAG] Support explanation for all agent types: classification (Agent 1-2), extraction (Agent 5), screening (Agent 6), scoring (Agent 7).
+5. [FSD] Enable reviewer to reference explanations when making escalation decisions.
+6. [QA] Review 20 AI explanations: verify they are clear, accurate, and actionable for human reviewers.
+7. [QA] Verify explanations are logged to audit trail and included in compliance reports.",ST-M051,
+EP-M10,Security & Access Control,FT-M20,Audit Trail & Compliance,P1 - Critical,ST-M053,Implement GDPR and data privacy controls for supplier PII,P1,5,Sprint 3,Technical,All,-,"REQ-X-004, REQ-X-005","DE, FSD, DevOps, QA","1. [DE] Implement data classification tagging: identify and tag all PII fields (supplier contacts, UBO names, addresses).
+2. [DevOps] Implement data masking: mask PII in non-production environments (dev, UAT).
+3. [DE] Build data retention management: automatic purge of case data after configurable retention period (default 7 years).
+4. [FSD] Implement access logging for PII: every access to PII fields logged with accessor identity.
+5. [FSD] Build data subject access request (DSAR) capability: export all data for a specific supplier.
+6. [QA] Verify PII masking in UAT environment: confirm names, addresses, IDs are masked.
+7. [QA] Test DSAR export: request all data for test supplier, verify complete data package generated.
+8. [QA] Verify PII access logging captures all accesses without impacting performance.",ST-M051,GDPR/data privacy compliance
+EP-M11,Agent Optimization & Accuracy,FT-M21,Agent Performance Optimization,P1 - Critical,ST-M054,Optimize Agent 5 (Document Analysis) processing time from 80 min to <40 min,P1,13,Sprint 4-5,Technical,Agent 5,"Agentic AI, AI",REQ-X-043,"AI/RAG, DE, DevOps, QA","1. [AI/RAG] Profile Agent 5 processing: identify top 5 time-consuming steps (LLM calls, OCR, document parsing).
+2. [AI/RAG] Implement parallel document processing: analyze multiple documents concurrently (up to 5 parallel).
+3. [AI/RAG] Optimize LLM prompts: reduce token usage while maintaining extraction accuracy.
+4. [DE] Implement document caching: cache extracted data for previously processed document types.
+5. [DevOps] Optimize OCR pipeline: configure GPU-accelerated OCR for scanned documents.
+6. [AI/RAG] Implement chunked processing: split large documents into sections for parallel extraction.
+7. [QA] Benchmark processing time: measure P50, P90, P99 for 50 test documents before and after optimization.
+8. [QA] Verify no accuracy regression: compare extraction results before and after optimization against golden dataset.
+9. [QA] Target: P90 processing time <40 minutes with accuracy maintained at >85%.",,Highest effort agent - biggest time saving opportunity
+EP-M11,Agent Optimization & Accuracy,FT-M21,Agent Performance Optimization,P1 - Critical,ST-M055,Optimize Agent 6 (Screening) processing time from 83 min to <40 min,P1,13,Sprint 4-5,Technical,Agent 6,"AI, Agentic AI",REQ-X-043,"AI/RAG, DE, QA","1. [AI/RAG] Profile Agent 6 processing: identify bottlenecks in sanctions, PEP, and adverse media screening.
+2. [AI/RAG] Implement parallel screening: run sanctions, PEP, and adverse media checks concurrently instead of sequentially.
+3. [AI/RAG] Optimize false positive filtering: pre-filter obvious non-matches before detailed comparison (reduce candidate set by 60%).
+4. [DE] Implement screening result caching: cache recent screening results for frequently checked entities.
+5. [AI/RAG] Batch entity screening: submit all entities (supplier, directors, UBOs) in single API call where provider supports batching.
+6. [QA] Benchmark processing time: measure before and after optimization for 50 test cases.
+7. [QA] Verify screening accuracy: zero missed true positives after optimization (false negative rate = 0%).
+8. [QA] Verify false positive reduction: target 40% reduction from baseline false positive rate.
+9. [QA] Target: P90 processing time <40 minutes with screening accuracy >99%.",,Second highest effort agent
+EP-M11,Agent Optimization & Accuracy,FT-M21,Agent Performance Optimization,P1 - Critical,ST-M056,Achieve 65-72% automation rate across all agents,P1,8,Sprint 5-6,Technical,All,"AI, Agentic AI, ML",-,"AI/RAG, BA, QA","1. [AI/RAG] Calculate current automation rate per agent: percentage of steps completed without human intervention.
+2. [AI/RAG] Identify remaining manual intervention points and classify as: reducible (can be further automated) vs irreducible (compliance requirement).
+3. [AI/RAG] Implement targeted automation for top 5 reducible manual steps.
+4. [BA] Verify all irreducible manual steps are genuinely compliance-required (human-on-exception principle) with business justification.
+5. [QA] Process 200 test cases end-to-end: measure overall automation rate.
+6. [QA] Verify per-agent automation rates: Agent 1 (>90%), Agent 2 (>80%), Agent 3 (>85%), Agent 4 (>60%), Agent 5 (>70%), Agent 6 (>65%), Agent 7 (>75%).
+7. [QA] Confirm zero compliance-critical decisions are fully automated without human sign-off.
+8. [BA] Deliverable: Automation rate report with per-agent breakdown and improvement roadmap.",,Key MVP success metric
+EP-M11,Agent Optimization & Accuracy,FT-M22,End-to-End Processing Target,P1 - Critical,ST-M057,Achieve <100 min end-to-end processing time target,P1,8,Sprint 6-7,Technical,All,-,-,"AI/RAG, QA, BA","1. [QA] Process 100 test cases (mix of SDD and EDD): measure average end-to-end processing time.
+2. [QA] Break down time per agent: identify if any agent exceeds its target processing time.
+3. [AI/RAG] Address remaining bottlenecks: implement further optimizations for agents exceeding targets.
+4. [QA] Target: average processing time <100 min for SDD, <130 min for EDD.
+5. [QA] Measure P50, P90, P99 processing times: ensure P90 is within acceptable range.
+6. [BA] Compare against baseline: 255 min to <100 min = 60%+ reduction in processing time.
+7. [BA] Deliverable: Processing time benchmark report with agent-by-agent breakdown.",,Primary MVP target metric
+EP-M11,Agent Optimization & Accuracy,FT-M22,End-to-End Processing Target,P1 - Critical,ST-M058,Achieve 94%+ SLA compliance rate,P1,5,Sprint 6-7,Technical,All,-,-,"AI/RAG, FSD, QA, BA","1. [QA] Process 200 test cases: measure percentage completing within assigned SLA.
+2. [QA] Target: >=94% cases completed within SLA (including pauses for outreach).
+3. [AI/RAG] Implement proactive SLA management: intelligent alert when case reaches 70% SLA consumed.
+4. [FSD] Implement auto-escalation UI: auto-escalate case to Team Lead when 90% SLA consumed with visual indicator.
+5. [QA] Verify SLA tracking accuracy: compare system-calculated SLA vs manually calculated SLA for 20 cases.
+6. [QA] Test SLA pause/resume: verify outreach pauses correctly subtract from SLA calculation.
+7. [BA] Deliverable: SLA compliance report with breach analysis and root cause for any failures.",,
+EP-M12,Integration Hardening,FT-M23,Production Integrations,P1 - Critical,ST-M059,Harden Sourcing Hub and CREW integrations for production reliability,P1,8,Sprint 5-6,Technical,All,-,"REQ-X-020, REQ-X-021","FSD, DevOps, QA","1. [FSD] Configure production API endpoints for Sourcing Hub and CREW (separate from dev/UAT).
+2. [FSD] Implement retry logic with exponential backoff: 1s, 5s, 15s, 30s, max 4 retries.
+3. [FSD] Implement circuit breaker: open after 5 consecutive failures, half-open check every 60s.
+4. [FSD] Add data consistency validation: verify write operations succeed by reading back and comparing.
+5. [FSD] Implement idempotency: ensure retried operations do not create duplicate records.
+6. [DevOps] Set up monitoring and alerting: integration health checks every 5 minutes, alert on failure.
+7. [QA] Test retry logic: simulate transient failures, verify successful retry.
+8. [QA] Test circuit breaker: simulate sustained failure, verify circuit opens and prevents cascading failures.
+9. [QA] Test idempotency: retry same write operation 3 times, verify single record created.",,
+EP-M12,Integration Hardening,FT-M23,Production Integrations,P1 - Critical,ST-M060,Harden external data source integrations (Infogreffe / D&B / Dow Jones),P1,8,Sprint 5-6,Technical,"Agent 2, 3, 6",-,"REQ-X-024, REQ-X-025, REQ-X-029","FSD, DevOps, DE, QA","1. [DevOps] Configure production API credentials with separate accounts from dev/UAT via secrets manager.
+2. [FSD] Implement rate limiting compliance: track API call counts per provider, throttle before exceeding quotas.
+3. [FSD] Build fallback strategies: if provider unavailable, queue request and retry (up to 24 hours).
+4. [DE] Implement data freshness monitoring: alert if cached data is older than 7 days.
+5. [DevOps] Support credential rotation: update API keys without service downtime via secrets manager.
+6. [QA] Test rate limiting: send burst of requests, verify throttling activates before quota breach.
+7. [QA] Test fallback: simulate provider outage, verify queuing and successful retry on recovery.
+8. [QA] Test credential rotation: rotate API key, verify zero-downtime during rotation.",,
+EP-M12,Integration Hardening,FT-M23,Production Integrations,P1 - Critical,ST-M061,Implement Outlook integration for outreach communications,P1,5,Sprint 5,Technical,Agent 4,-,REQ-X-023,"FSD, DevOps, QA","1. [DevOps] Configure production Outlook mailbox and Microsoft Graph API application registration.
+2. [FSD] Implement email sending via Microsoft Graph API with retry logic and delivery tracking.
+3. [FSD] Build response monitoring: poll inbox every 5 minutes for replies to outreach emails.
+4. [FSD] Implement email threading: link follow-up emails to original outreach thread.
+5. [FSD] Add email tracking: track sent, delivered, opened, replied status per outreach.
+6. [QA] Test email sending: send 10 test outreach emails, verify delivery.
+7. [QA] Test response detection: reply to outreach email, verify system detects and flags within 10 minutes.
+8. [QA] Test email threading: verify 4 follow-ups appear as single conversation thread.",,
+EP-M12,Integration Hardening,FT-M24,Cloud CDN & Performance Optimization,P2 - High,ST-M062,Implement CDN and frontend performance optimization,P2,5,Sprint 5,Technical,All,-,REQ-X-040,"DevOps, FSD, QA","1. [DevOps] Configure CDN (Azure CDN / CloudFront) for static assets: JavaScript bundles, CSS, images.
+2. [DevOps] Implement cache headers: immutable assets (fingerprinted files) cached for 1 year, HTML cached for 5 minutes.
+3. [FSD] Optimize frontend bundle size: code splitting, lazy loading for non-critical pages.
+4. [FSD] Implement API response caching for read-heavy endpoints (KPI data, case lists).
+5. [QA] Measure page load time: target <3 seconds for dashboard first meaningful paint.
+6. [QA] Verify CDN cache hit rate: target >90% for static assets.
+7. [QA] Test cache invalidation: deploy new version, verify users get updated assets.",,Cloud performance optimization
+EP-M13,Testing & Quality Assurance,FT-M25,Load Testing & Performance Validation,P1 - Critical,ST-M063,Conduct load testing with 50 concurrent users,P1,8,Sprint 7,Technical,All,-,REQ-X-040,"QA, DevOps, DE","1. [QA] Create load test scripts using k6/JMeter simulating 50 concurrent users performing: case creation, case processing, dashboard viewing, chat interaction.
+2. [QA] Define performance SLAs: chat response <5 sec, dashboard load <3 sec, API response <2 sec, agent processing throughput >100 cases/day.
+3. [QA] Execute load test for 2 hours sustained: verify no performance degradation over time.
+4. [DevOps] Monitor resource utilization during load: CPU <70%, memory <80%, database connections <80% pool.
+5. [QA] Identify and document performance bottlenecks with recommended fixes.
+6. [DE] Fix any data layer performance issues discovered during load testing (query optimization, indexing).
+7. [QA] Re-run load test after fixes: verify all SLAs met.
+8. [QA] Deliverable: Load test report with metrics, graphs, and pass/fail status per SLA.",,
+EP-M13,Testing & Quality Assurance,FT-M25,Load Testing & Performance Validation,P1 - Critical,ST-M064,Execute end-to-end regression testing with full supplier dataset,P1,8,Sprint 7,Technical,All,-,-,"QA, AI/RAG, FSD","1. [QA] Design regression test suite: cover all SDD and EDD paths, exception paths, escalation flows, outreach scenarios.
+2. [QA] Execute regression suite against full 200+ supplier dataset.
+3. [AI/RAG] Verify all agent outputs match expected results for golden dataset suppliers.
+4. [QA] Test all HITL workflows: KYS Reviewer escalation, Compliance Reviewer escalation, analyst override.
+5. [QA] Verify all integrations functional: CREW, Sourcing Hub, D&B, Infogreffe, Dow Jones, SharePoint, Outlook.
+6. [QA] Confirm zero P1 (critical) defects and fewer than 3 P2 (high) defects remaining.
+7. [QA] Deliverable: Regression test report with test execution summary, pass/fail rates, and open defect list.
+8. [FSD] Fix all P1 and P2 defects discovered during regression testing.",,
+EP-M13,Testing & Quality Assurance,FT-M25,Load Testing & Performance Validation,P1 - Critical,ST-M065,Conduct penetration testing and security assessment,P1,8,Sprint 7,Technical,All,-,"REQ-X-001, REQ-X-004","DevOps, QA, Arch, PM","1. [Arch] Define penetration test scope: API security, authentication/authorization bypass, injection attacks, data exposure, session management.
+2. [DevOps] Engage security team (internal or third-party) to conduct penetration test on KYS platform.
+3. [DevOps] Run automated security scanning: OWASP ZAP, Snyk dependency scan, container image scanning.
+4. [DevOps] Remediate all Critical and High severity findings before UAT.
+5. [DevOps] Document accepted Medium/Low risks with mitigation plans.
+6. [QA] Verify remediated vulnerabilities are resolved: re-scan after fixes.
+7. [QA] Deliverable: Penetration test report with findings, remediation status, and risk acceptance.
+8. [PM] Gate: no Critical or High vulnerabilities open before proceeding to UAT.",,Security gate before production
+EP-M13,Testing & Quality Assurance,FT-M26,User Acceptance Testing (UAT),P1 - Critical,ST-M066,Conduct UAT with customer team across all personas,P1,8,Sprint 8,Process & Functional,All,-,-,"QA, BA, PM","1. [QA] Prepare UAT test scenarios: 10 end-to-end cases covering all persona interactions.
+2. [QA] Set up UAT environment with representative production-like data (anonymized).
+3. [Customer] KYS Analysts (Emma) test: case processing via chat, document review, override capability.
+4. [Customer] Managers test: dashboard KPIs, team workload, case reassignment, reports.
+5. [Customer] KYS Reviewers (Luca) test: escalation resolution, entity matching, ownership chain review.
+6. [Customer] Compliance Reviewers (Sofia) test: sanctions review, materiality assessment, risk report sign-off.
+7. [Customer] Requestors test: request submission, status tracking, completion notification.
+8. [QA] Capture and categorize all UAT feedback: defects, enhancements, UX improvements.
+9. [PM] Obtain UAT sign-off from customer: formal acceptance of all critical functionality.
+10. [PM] Deliverable: UAT sign-off document with test results and accepted known issues.",,Customer milestone - formal acceptance gate
+EP-M13,Testing & Quality Assurance,FT-M26,User Acceptance Testing (UAT),P1 - Critical,ST-M067,Conduct compliance audit readiness validation,P1,8,Sprint 8,Process & Functional,All,-,-,"BA, QA, PM","1. [BA] Prepare compliance audit package: audit trails, decision logs, proof packages, compliance reports.
+2. [BA] Conduct internal mock audit: simulate external regulatory review process.
+3. [QA] Verify audit trail completeness: every action logged, no gaps, immutable.
+4. [QA] Verify decision traceability: every AI decision has explainability, every human decision has justification.
+5. [QA] Verify data provenance: every extraction traces to source document and page.
+6. [QA] Verify proof packages: complete per-agent documentation for 10 sample cases.
+7. [Customer] Compliance team reviews mock audit results and provides feedback.
+8. [PM] Deliverable: Compliance readiness certification document.
+9. [PM] Gate: compliance team sign-off required before production deployment.",,Compliance gate - regulatory requirement
+EP-M13,Testing & Quality Assurance,FT-M26,User Acceptance Testing (UAT),P1 - Critical,ST-M068,Conduct disaster recovery drill and failover testing,P1,5,Sprint 7-8,Technical,All,-,"REQ-X-045, REQ-SA-NF-004","DevOps, DE, QA","1. [DevOps] Execute DR drill: simulate primary database failure, verify automatic failover to replica.
+2. [DevOps] Measure actual RTO (Recovery Time Objective): target <4 hours for full recovery.
+3. [DevOps] Measure actual RPO (Recovery Point Objective): target <1 hour data loss.
+4. [DevOps] Test backup restoration: restore from most recent backup, verify data integrity.
+5. [QA] Verify in-flight cases are recoverable: cases processing during failure resume correctly after recovery.
+6. [DE] Verify no data corruption after failover: compare checksums of restored data across all data stores.
+7. [DevOps] Deliverable: DR drill report with actual RTO, RPO, and improvement recommendations.",,Cloud DR validation
+EP-M14,Production Readiness,FT-M27,Production Deployment,P1 - Critical,ST-M069,Create production deployment runbook and monitoring configuration,P1,5,Sprint 8,Technical,All,-,-,"DevOps, Arch, QA","1. [DevOps] Create step-by-step production deployment runbook: pre-deployment checks, deployment steps, post-deployment validation, rollback procedure.
+2. [Arch] Review and approve deployment architecture and runbook for production readiness.
+3. [DevOps] Configure production monitoring dashboards: system health, application metrics, business KPIs, SLA tracking.
+4. [DevOps] Set up production alerting rules: SLA breach (immediate), system error rate >1% (5 min), integration down (5 min), CPU >85% (warning).
+5. [DevOps] Define on-call rotation and incident escalation matrix.
+6. [DevOps] Create incident response playbook: severity classification, response times, communication templates.
+7. [QA] Dry-run deployment runbook in UAT: verify all steps are accurate and complete.
+8. [DevOps] Deliverable: Production readiness checklist signed off by tech lead.",,
+EP-M14,Production Readiness,FT-M27,Production Deployment,P1 - Critical,ST-M070,Execute production go-live with phased rollout,P1,5,Sprint 8,Technical,All,-,-,"DevOps, PM, QA","1. [DevOps] Phase 1 deployment: deploy to production with access limited to 10 pilot analysts.
+2. [DevOps] Monitor Phase 1 for 3 business days: track error rates, processing times, SLA compliance.
+3. [DevOps] Phase 2 deployment: expand access to full analyst team (all 50 users) after Phase 1 success.
+4. [DevOps] Monitor Phase 2 for 5 business days: verify performance at full capacity.
+5. [DevOps] Maintain rollback readiness: previous version deployable within 5 minutes during first 2 weeks.
+6. [QA] Verify production metrics match UAT benchmarks (within 10% tolerance).
+7. [PM] Deliverable: Go-live report with Phase 1 and Phase 2 metrics.
+8. [PM] Communication: notify all stakeholders of go-live status and support channels.",,
+EP-M14,Production Readiness,FT-M27,Production Deployment,P1 - Critical,ST-M071,Implement production log management and data archival strategy,P1,5,Sprint 8,Technical,All,-,"REQ-SA-NF-004, REQ-X-010","DevOps, DE, QA","1. [DevOps] Configure production log retention: application logs 90 days, audit logs 7 years, compliance logs 7 years.
+2. [DevOps] Implement log archival: automatically move logs older than 90 days to cold storage.
+3. [DevOps] Configure log-based alerting: parse production logs for ERROR/CRITICAL patterns and alert.
+4. [DE] Implement data archival for completed cases: archive after 1 year, retain in cold storage for 7 years.
+5. [DE] Build data restoration capability: restore archived cases on-demand for audit purposes.
+6. [QA] Verify log retention: confirm logs are retained for correct duration per category.
+7. [QA] Test data archival: archive 10 test cases, verify successful restoration.",,Cloud data lifecycle management
+EP-M14,Production Readiness,FT-M28,Training & Documentation,P2 - High,ST-M072,Create comprehensive user training materials for all personas,P1,8,Sprint 8,Process & Functional,All,-,-,"BA, PM, QA","1. [BA] Create KYS Analyst training guide: chat interface usage, case processing steps, override procedures, tips and tricks.
+2. [BA] Create Team Lead/Manager training guide: dashboard navigation, KPI interpretation, team management, report generation.
+3. [BA] Create Compliance Reviewer training guide: escalation review process, decision capture, audit trail usage.
+4. [BA] Create Admin training guide: user management, configuration changes, system monitoring, troubleshooting.
+5. [BA] Record video walkthroughs (5-10 minutes each) for top 5 workflows per persona.
+6. [BA] Create FAQ document with top 30 anticipated questions and answers.
+7. [QA] Review all training materials for accuracy against current system behaviour.
+8. [PM] Deliverable: Complete training package: guides, videos, FAQ, quick reference cards.",,
+EP-M14,Production Readiness,FT-M28,Training & Documentation,P2 - High,ST-M073,Conduct user training sessions and knowledge transfer,P1,5,Sprint 8,Process & Functional,All,-,-,"BA, PM","1. [BA] Schedule and facilitate training sessions: 2-hour session per persona group.
+2. [BA] Provide hands-on practice in sandbox environment: each participant processes at least 2 test cases.
+3. [BA] Conduct Q&A session after each training: capture questions and update FAQ.
+4. [BA] Distribute training materials and quick reference cards to all participants.
+5. [BA] Track training completion: all designated users must complete training before go-live.
+6. [PM] Communicate support model: how to report issues, escalation path, SLA for support responses.
+7. [PM] Deliverable: Training completion register with participant signatures.
+8. [PM] Deliverable: Post-go-live support plan with contacts, channels, and response SLAs.",,
+EP-M14,Production Readiness,FT-M29,Post-Go-Live Support & Hypercare,P1 - Critical,ST-M074,Execute hypercare support period (2 weeks post-go-live),P1,8,Sprint 8+,Process & Functional,All,-,-,"PM, BA, AI/RAG, FSD, DevOps, QA","1. [DevOps] Provide dedicated support team during hypercare: 2-hour response time for P1, 4-hour for P2, 1 business day for P3.
+2. [DevOps] Monitor production closely: daily review of error logs, performance metrics, and user feedback.
+3. [BA] Conduct daily stand-up with customer during first week: review issues, answer questions, gather feedback.
+4. [FSD] Fix production UI/UX defects within hypercare SLA: P1 within 4 hours, P2 within 1 business day.
+5. [AI/RAG] Fix agent accuracy issues discovered in production within hypercare SLA.
+6. [BA] Collect user feedback during hypercare: satisfaction survey, feature requests, pain points.
+7. [PM] Transition to steady-state support model after hypercare period.
+8. [PM] Deliverable: Hypercare summary report with: issues resolved, feedback received, system stability metrics.
+9. [PM] Deliverable: Transition plan from hypercare to ongoing managed services.",,Post-deployment customer support
+EP-M14,Production Readiness,FT-M29,Post-Go-Live Support & Hypercare,P1 - Critical,ST-M075,Create operations manual and system administration guide,P1,5,Sprint 8,Technical,All,-,-,"DevOps, Arch, DE, QA","1. [DevOps] Create system administration guide: environment management, deployment procedures, configuration management.
+2. [DevOps] Document troubleshooting playbook: common issues, diagnostic steps, resolution procedures for top 20 known scenarios.
+3. [DevOps] Create integration management guide: API credential rotation, health monitoring, fallback procedures.
+4. [DevOps] Document backup and recovery procedures: step-by-step restoration guide with screenshots.
+5. [DE] Create data management guide: archival procedures, data restoration, query reference for operational needs.
+6. [Arch] Create capacity planning guide: current resource utilization, scaling thresholds, expansion procedures.
+7. [QA] Review all documentation for accuracy and completeness.
+8. [DevOps] Deliverable: Operations manual covering all system administration tasks.",,Knowledge transfer for customer ops team
+EP-M14,Production Readiness,FT-M30,Programme Management & Governance (MVP),P1 - Critical,ST-M076,Programme management sprint ceremonies and stakeholder reporting,P1,8,Sprint 1-8,Process & Functional,All,-,-,PM,"1. [PM] Facilitate sprint planning at start of each sprint: prioritize stories, assign to resources across all 8 roles, confirm capacity.
+2. [PM] Conduct daily stand-ups: track progress, identify blockers, coordinate cross-team dependencies across 11 team members.
+3. [PM] Facilitate sprint reviews at end of each sprint: demo completed stories to customer stakeholders.
+4. [PM] Conduct sprint retrospectives: identify process improvements, action items for next sprint.
+5. [PM] Maintain RAID log: Risks, Assumptions, Issues, Dependencies tracked and updated weekly.
+6. [PM] Produce bi-weekly status report: progress vs plan, velocity metrics, risk summary, upcoming milestones, budget tracking.
+7. [PM] Manage scope changes: change control process for any additions/modifications to MVP scope.
+8. [PM] Deliverable: Bi-weekly status reports throughout MVP (8+ reports total).",,Programme governance - continuous throughout MVP
+EP-M14,Production Readiness,FT-M30,Programme Management & Governance (MVP),P1 - Critical,ST-M077,Architecture governance and technical debt management,P1,5,Sprint 1-8,Process & Functional,All,-,-,"Arch, PM","1. [Arch] Conduct architecture review at Sprint 1: validate production infrastructure scaling decisions and MVP technical approach.
+2. [Arch] Perform mid-MVP architecture assessment (Sprint 4): review system performance, identify technical debt, validate scaling path.
+3. [Arch] Conduct security architecture review (Sprint 7): validate all security controls meet SG policies before production.
+4. [Arch] Review and approve all major design decisions and integration approaches.
+5. [Arch] Maintain architecture decision records (ADRs): document key technical decisions with rationale.
+6. [Arch] Create post-MVP roadmap: future architecture evolution, capacity scaling, feature enhancements.
+7. [PM] Schedule and coordinate architecture review sessions with customer IT team.
+8. [Arch] Deliverable: Architecture governance reports at Sprint 1, Sprint 4, and Sprint 8.",,Technical governance - continuous throughout MVP
+EP-M14,Production Readiness,FT-M30,Programme Management & Governance (MVP),P1 - Critical,ST-M078,Quality assurance strategy and continuous testing,P1,5,Sprint 1-8,Process & Functional,All,-,-,"QA, BA","1. [QA] Create MVP test strategy: test scope, test types (unit, integration, E2E, performance, security), entry/exit criteria per sprint.
+2. [QA] Design test cases for all new MVP features: dashboard, cases/inbox, create request, outreach, compliance, training UI, admin, reports.
+3. [QA] Execute weekly regression cycles: run automated regression suite against all implemented features.
+4. [BA] Review test cases for business accuracy: verify expected outputs match business rules and compliance requirements.
+5. [QA] Maintain defect tracking: log, prioritize, and track defects to resolution with sprint-level reporting.
+6. [QA] Build automated test suite: maintain and expand automated tests as features are delivered.
+7. [QA] Deliverable: Test strategy document (Sprint 1), weekly test execution reports, final test summary report (Sprint 8).",,QA governance - continuous throughout MVP

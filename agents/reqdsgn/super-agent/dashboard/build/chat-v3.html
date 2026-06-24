@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYS AI Assistant - PHTN.AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f5f5;
+            color: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* PHTN.AI Header */
+        .header {
+            background: #1a1a2e;
+            color: white;
+            padding: 0 1.5rem;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #2d2d44;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #d4a574 0%, #c4956a 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-size: 0.9rem;
+        }
+
+        .page-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #a0a0b0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-badge {
+            background: #10b981;
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .status-badge.disconnected {
+            background: #ef4444;
+        }
+
+        .header-btn {
+            background: transparent;
+            border: 1px solid #3d3d5c;
+            color: #a0a0b0;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            background: #2d2d44;
+            color: white;
+        }
+
+        /* Main Layout - Fixed height */
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 56px);
+            overflow: hidden;
+        }
+
+        /* Left Panel - Process Flow (75%) */
+        .process-panel {
+            width: 75%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e5e7eb;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fafbfc;
+            flex-shrink: 0;
+        }
+
+        .panel-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panel-title i {
+            color: #d4a574;
+        }
+
+        .panel-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .control-btn {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        /* Flowchart Container - Scrollable */
+        .flowchart-container {
+            flex: 1;
+            overflow: auto;
+            padding: 1rem;
+            background: #fefefe;
+            scroll-behavior: smooth;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Active Agent Highlight Animation */
+        @keyframes agentPulse {
+            0%, 100% { 
+                filter: drop-shadow(0 0 0 rgba(59, 130, 246, 0));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.8));
+            }
+        }
+
+        /* HITL Waiting Animation - Orange pulsing */
+        @keyframes hitlPulse {
+            0%, 100% { 
+                filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.5));
+                stroke-width: 4px;
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(245, 158, 11, 1));
+                stroke-width: 6px;
+            }
+        }
+
+        /* HITL Waiting Badge */
+        .active-agent-badge.hitl-waiting {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+            animation: badgePulse 1s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.02); }
+        }
+
+        @keyframes agentBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Progress Footer - Compact */
+        .progress-footer {
+            padding: 0.5rem 1rem;
+            background: #fafbfc;
+            border-top: 1px solid #e5e7eb;
+            flex-shrink: 0;
+        }
+
+        .progress-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+        }
+
+        .stat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+
+        .stat-dot.completed { background: #10b981; }
+        .stat-dot.active { background: #d4a574; }
+        .stat-dot.pending { background: #d1d5db; }
+        .stat-dot.hitl { background: #f59e0b; }
+
+        .stat-value {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .stat-label {
+            color: #6b7280;
+        }
+
+        .progress-bar-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            max-width: 300px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4a574, #10b981);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #d4a574;
+            min-width: 35px;
+        }
+
+        /* Right Panel - Chat (25%) - FIXED */
+        .chat-panel {
+            width: 25%;
+            min-width: 300px;
+            max-width: 400px;
+            background: #fafbfc;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 0.75rem 1rem;
+            background: #1a1a2e;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .chat-header-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-header-title i {
+            color: #d4a574;
+        }
+
+        .chat-header-subtitle {
+            font-size: 0.7rem;
+            color: #a0a0b0;
+            margin-top: 0.15rem;
+        }
+
+        /* Chat Messages - Scrollable area */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: #f5f5f5;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 95%;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+            align-self: flex-end;
+        }
+
+        .message-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .message.assistant .message-avatar {
+            background: #1a1a2e;
+            color: #d4a574;
+        }
+
+        .message.user .message-avatar {
+            background: #d4a574;
+            color: white;
+        }
+
+        .message-body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message.user .message-body {
+            align-items: flex-end;
+        }
+
+        .message-content {
+            padding: 0.6rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .message.assistant .message-content {
+            background: white;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px 10px 10px 2px;
+        }
+
+        .message.user .message-content {
+            background: #1a1a2e;
+            color: white;
+            border-radius: 10px 10px 2px 10px;
+        }
+
+        .message-time {
+            font-size: 0.6rem;
+            color: #9ca3af;
+            margin-top: 0.15rem;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 3px;
+            padding: 0.6rem 0.8rem;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            background: #d4a574;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Chat Input - Fixed at bottom */
+        .chat-input-area {
+            padding: 0.75rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            flex-shrink: 0;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 0.4rem;
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 0.3rem;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input-wrapper:focus-within {
+            border-color: #d4a574;
+            background: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.4rem;
+            font-size: 0.85rem;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            min-height: 20px;
+            max-height: 80px;
+        }
+
+        .chat-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .send-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: #1a1a2e;
+            color: #d4a574;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .send-btn:hover {
+            background: #2d2d44;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        /* Error Toast */
+        .error-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef4444;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            z-index: 1000;
+            display: none;
+        }
+
+        .error-toast.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        /* Active Agent Indicator */
+        .active-agent-badge {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-75%);
+            background: linear-gradient(135deg, #d4a574, #c4956a);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+            animation: badgePulse 2s infinite;
+        }
+
+        .active-agent-badge.show {
+            display: flex;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(212, 165, 116, 0.7); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .process-panel {
+                width: 100%;
+                height: 55%;
+            }
+
+            .chat-panel {
+                width: 100%;
+                height: 45%;
+                min-width: unset;
+                max-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <span>PHTN.AI</span>
+            </div>
+            <span class="page-title">KYS AI Assistant</span>
+        </div>
+        <div class="header-right">
+            <div class="status-badge" id="connectionBadge">
+                <i class="fas fa-circle" style="font-size: 6px;"></i>
+                <span id="connectionStatus">Connected</span>
+            </div>
+            <a href="/dashboard/" class="header-btn">
+                <i class="fas fa-arrow-left"></i>
+                Dashboard
+            </a>
+        </div>
+    </header>
+
+    <!-- Active Agent Badge -->
+    <div class="active-agent-badge" id="activeAgentBadge">
+        <i class="fas fa-cog fa-spin"></i>
+        <span id="activeAgentName">Processing...</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Process Flow Panel - Left 75% -->
+        <div class="process-panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fas fa-project-diagram"></i>
+                    KYS Process Flow
+                </div>
+                <div class="panel-controls">
+                    <button class="control-btn" onclick="zoomIn()" title="Zoom In">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="control-btn" onclick="zoomOut()" title="Zoom Out">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="control-btn" onclick="resetZoom()" title="Reset">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flowchart-container" id="flowchartContainer">
+                <div class="mermaid" id="mermaidChart">
+flowchart TB
+    subgraph START[" "]
+        A0[/"KYS AI Assistant<br/>receives request via chat"/]
+    end
+
+    subgraph AGENT1["<b>AGENT 1 - Work Allocation & Request Intake</b><br/>[Agentic AI] ~13 min"]
+        direction TB
+        A1["Create case in Sourcing Hub<br/>(e.g., KYS-2026-0214)"]
+        A2["Triage for risk level"]
+        A3["Set case type, DD level, SLA"]
+        A4["Assign to analyst"]
+        A1 --> A2 --> A3 --> A4
+    end
+
+    subgraph AGENT2["<b>AGENT 2 - Preliminary Checks & Triage</b><br/>[Agentic AI + ML] ~27 min"]
+        direction TB
+        B1["Company Identification Check<br/><b>[Agentic AI + ML]</b>"]
+        B2["Mandatory Checks<br/>(BU/SU, Amount, TPIGN)<br/><b>[Deterministic + ML]</b>"]
+        B3{"Company<br/>Active?"}
+        B4["Check for Previous KYS<br/><b>[Agentic AI]</b>"]
+        B5{"Duplicate?"}
+        B6["Decision SDD vs EDD<br/><b>[Agentic AI]</b>"]
+        B7(["STOP KYS<br/>(Duplicate found)"])
+        B8(["STOP KYS<br/>(Company not active)"])
+        B1 --> B2 --> B3
+        B3 -->|Yes| B4
+        B3 -->|No| B8
+        B4 --> B5
+        B5 -->|Yes| B7
+        B5 -->|No| B6
+    end
+
+    subgraph AGENT3["<b>AGENT 3 - Data & Document Collection</b><br/>[Agentic AI + Deterministic] ~27 min"]
+        direction TB
+        C1["Proof of Existence Collection<br/><b>[Deterministic]</b>"]
+        C2{"Supplier<br/>Country?"}
+        C3["Download from Infogreffe<br/>Access Ellipro / Provigis"]
+        C4["FR vs Non-FR Routing<br/><b>[Agentic AI]</b>"]
+        C5["Regulation Proof / Listing /<br/>Ethical Framework<br/><b>[Agentic AI]</b>"]
+        C6["Query Power BI<br/>(financial data)"]
+        C7{"DD Level?"}
+        C8["Collect UBO data<br/>(INPI / D&B)"]
+        C9{"All info<br/>collected?"}
+        C10["Flag for Outreach<br/>(missing data)"]
+        C1 --> C2
+        C2 -->|French| C3
+        C2 -->|Non-French| C4
+        C3 --> C5
+        C4 --> C5
+        C5 --> C6 --> C7
+        C7 -->|EDD| C8
+        C7 -->|SDD| C9
+        C8 --> C9
+        C9 -->|No| C10
+    end
+
+    subgraph AGENT4["<b>AGENT 4 - Outreach & Evidence Gathering</b><br/>[Agentic AI + RPA] ~25 min"]
+        direction TB
+        D1["Generate outreach request<br/><b>[Agentic AI]</b> drafts communication"]
+        D2["Send via CREW / Email<br/><b>[RPA]</b> triggers workflow"]
+        D3["Schedule follow-ups<br/><b>[RPA]</b> manages reminders"]
+        D4["Monitor for response"]
+        D5{"Response?"}
+        D6["Agent interprets supplier<br/>response/documents"]
+        D7["Request remaining info"]
+        D8["Follow-up sequence<br/>(every 7 days, max 4)"]
+        D9(["Cancel KYS<br/>Notify requester"])
+        D1 --> D2 --> D3 --> D4 --> D5
+        D5 -->|Complete| D6
+        D5 -->|Incomplete| D7
+        D5 -->|No response| D8
+        D7 --> D4
+        D8 -->|Max reached| D9
+    end
+
+    subgraph AGENT5["<b>AGENT 5 - Data & Document Analysis</b><br/>[Agentic AI + ML] ~80 min"]
+        direction TB
+        E1["Company Data & Document Analysis<br/><b>[Agentic AI]</b>"]
+        E2["Legal Representative ID<br/><b>[Agentic AI + ML]</b>"]
+        E3["Turnover & Dependency Checks<br/><b>[Agentic AI]</b>"]
+        E4{"DD Level?"}
+        E5["UBO Identification<br/><b>[Agentic AI + ML]</b>"]
+        E6{"Ownership<br/>complete?"}
+        E7["Flag unresolved ownership<br/>for human review"]
+        E1 --> E2 --> E3 --> E4
+        E4 -->|EDD| E5
+        E5 --> E6
+        E6 -->|No| E7
+    end
+
+    subgraph AGENT6["<b>AGENT 6 - Screening, Mitigation & Exception</b><br/>[Agentic AI + ML] ~83 min"]
+        direction TB
+        F1["CSR Exclusion Check"]
+        F2{"CSR<br/>excluded?"}
+        F3["Ask requester for decision"]
+        F4(["STOP KYS<br/>(CSR exclusion)"])
+        F5["Screening (Sanctions, CSR, PEP, NN)<br/><b>[Agentic AI + ML]</b>"]
+        F6{"Sanctions<br/>hit?"}
+        F7["Escalate to Compliance<br/><b>[Human-on-Exception]</b>"]:::hitl
+        F8{"EDD<br/>required?"}
+        F9["PEP Screening<br/>(Dow Jones - LRs, UBOs)"]
+        F10["E&S Screening<br/>(Dow Jones - Entity)"]
+        F1 --> F2
+        F2 -->|Yes| F3
+        F3 -->|No| F4
+        F3 -->|Yes| F5
+        F2 -->|No| F5
+        F5 --> F6
+        F6 -->|Yes| F7
+        F7 --> F8
+        F6 -->|No| F8
+        F8 -->|Yes| F9
+        F9 --> F10
+        F8 -->|No| F10
+    end
+
+    subgraph AGENT7["<b>AGENT 7 - Risk Calculation, Reporting & Closure</b><br/>[Agentic AI + RPA] ~27 min"]
+        direction TB
+        G1["Risk Calculation & SRSM Completion<br/><b>[Agentic AI]</b>"]
+        G2["Calculate risk score"]
+        G3["Compliance Review<br/><b>[Human-on-Exception]</b>"]:::hitl
+        G4["Supplier Profile Update +<br/>Notifications<br/><b>[RPA]</b>"]
+        G5["Upload KYS proofs & SRSM<br/>to Sourcing Hub"]
+        G6{"Source is<br/>CREW?"}
+        G7["Update risk rating in CREW<br/>Set status Completed"]
+        G8["Mark report valid for 2 years"]
+        G9["Send completion notification"]
+        G1 --> G2 --> G3 --> G4 --> G5 --> G6
+        G6 -->|Yes| G7
+        G7 --> G8
+        G6 -->|No| G8
+        G8 --> G9
+    end
+
+    subgraph COMPLETE[" "]
+        H1(["KYS Assessment Complete<br/>Audit bundle exported"]):::complete
+    end
+
+    A0 --> AGENT1
+    AGENT1 --> AGENT2
+    B6 --> AGENT3
+    C9 -->|Yes| AGENT5
+    C10 --> AGENT4
+    D6 --> AGENT5
+    AGENT5 --> AGENT6
+    E4 -->|SDD| AGENT6
+    E6 -->|Yes| AGENT6
+    E7 --> AGENT6
+    F10 --> AGENT7
+    G9 --> H1
+
+    classDef agent1 fill:#E8F5E9,stroke:#4CAF50,stroke-width:2px
+    classDef agent2 fill:#E3F2FD,stroke:#2196F3,stroke-width:2px
+    classDef agent3 fill:#FFF3E0,stroke:#FF9800,stroke-width:2px
+    classDef agent4 fill:#FCE4EC,stroke:#E91E63,stroke-width:2px
+    classDef agent5 fill:#F3E5F5,stroke:#9C27B0,stroke-width:2px
+    classDef agent6 fill:#FFEBEE,stroke:#F44336,stroke-width:2px
+    classDef agent7 fill:#E8EAF6,stroke:#3F51B5,stroke-width:2px
+    classDef stop fill:#FFCDD2,stroke:#D32F2F,stroke-width:2px
+    classDef hitl fill:#E1BEE7,stroke:#7B1FA2,stroke-width:3px
+    classDef complete fill:#A5D6A7,stroke:#388E3C,stroke-width:2px
+
+    class A1,A2,A3,A4 agent1
+    class B1,B2,B3,B4,B5,B6 agent2
+    class B7,B8 stop
+    class C1,C2,C3,C4,C5,C6,C7,C8,C9,C10 agent3
+    class D1,D2,D3,D4,D5,D6,D7,D8 agent4
+    class D9 stop
+    class E1,E2,E3,E4,E5,E6,E7 agent5
+    class F1,F2,F3,F5,F6,F8,F9,F10 agent6
+    class F4 stop
+    class G1,G2,G4,G5,G6,G7,G8,G9 agent7
+                </div>
+            </div>
+
+            <!-- Progress Footer - Compact -->
+            <div class="progress-footer">
+                <div class="progress-row">
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <div class="stat-dot completed"></div>
+                            <span class="stat-value" id="completedCount">0</span>
+                            <span class="stat-label">Done</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-dot active"></div>
+                            <span class="stat-value" id="activeCount">0</span>
+                            <span class="stat-label">Active</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-dot pending"></div>
+                            <span class="stat-value" id="pendingCount">7</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-dot hitl"></div>
+                            <span class="stat-value" id="hitlCount">0</span>
+                            <span class="stat-label">HITL</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Panel - Right 25% - FIXED HEIGHT -->
+        <div class="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <i class="fas fa-comments"></i>
+                    KYS AI Assistant
+                </div>
+                <div class="chat-header-subtitle">Chat to start and monitor assessments</div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Message -->
+                <div class="message assistant">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-body">
+                        <div class="message-content">
+                            <strong>Welcome!</strong><br><br>
+                            Try: "Start KYS for ACME Corp in France"
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input - Fixed at bottom -->
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <textarea 
+                        class="chat-input" 
+                        id="chatInput" 
+                        placeholder="Type your message..." 
+                        rows="1"
+                        onkeydown="handleChatKeydown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendChatMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="error-toast" id="errorToast"></div>
+
+    <script>
+        // =====================================================
+        // MERMAID INITIALIZATION
+        // =====================================================
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#E8F5E9',
+                primaryTextColor: '#1a1a2e',
+                primaryBorderColor: '#4CAF50',
+                lineColor: '#6b7280',
+                secondaryColor: '#f3f4f6',
+                tertiaryColor: '#fafbfc',
+                fontFamily: 'Inter, sans-serif',
+                fontSize: '12px'
+            },
+            flowchart: {
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 15,
+                nodeSpacing: 30,
+                rankSpacing: 50,
+                useMaxWidth: false
+            }
+        });
+
+        // =====================================================
+        // STATE
+        // =====================================================
+        let chatHistory = [];
+        let chatSessionId = null;
+        let isProcessing = false;
+        let currentZoom = 1;
+        let statusEventSource = null;
+        let currentActiveAgent = null;
+
+        // Agent configuration
+        const agentConfig = {
+            1: { name: 'Work Allocation', subgraphId: 'AGENT1', color: '#4CAF50' },
+            2: { name: 'Preliminary Checks', subgraphId: 'AGENT2', color: '#2196F3' },
+            3: { name: 'Data Collection', subgraphId: 'AGENT3', color: '#FF9800' },
+            4: { name: 'Outreach', subgraphId: 'AGENT4', color: '#E91E63' },
+            5: { name: 'Document Analysis', subgraphId: 'AGENT5', color: '#9C27B0' },
+            6: { name: 'Screening', subgraphId: 'AGENT6', color: '#F44336' },
+            7: { name: 'Risk Calculation', subgraphId: 'AGENT7', color: '#3F51B5' }
+        };
+
+        // Agent mapping from backend IDs
+        const agentMapping = {
+            'work_allocation_agent': 1,
+            'preliminary_checks_agent': 2,
+            'data_collection_agent': 3,
+            'outreach_agent': 4,
+            'document_analysis_agent': 5,
+            'screening_agent': 6,
+            'risk_calculation_agent': 7
+        };
+
+        // =====================================================
+        // INITIALIZATION
+        // =====================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing KYS Chat UI...');
+            
+            // Wait for Mermaid to render, then set up
+            setTimeout(() => {
+                connectToStatusStream();
+            }, 1000);
+        });
+
+        // =====================================================
+        // ZOOM CONTROLS
+        // =====================================================
+        function zoomIn() {
+            currentZoom = Math.min(currentZoom + 0.2, 3);
+            applyZoom();
+        }
+
+        function zoomOut() {
+            currentZoom = Math.max(currentZoom - 0.2, 0.3);
+            applyZoom();
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            applyZoom();
+        }
+
+        function applyZoom() {
+            const chart = document.querySelector('.mermaid svg');
+            if (chart) {
+                chart.style.transform = `scale(${currentZoom})`;
+                chart.style.transformOrigin = 'top center';
+            }
+        }
+
+        // =====================================================
+        // SCROLL TO AGENT & HIGHLIGHT
+        // =====================================================
+        function scrollToAgent(agentNum) {
+            const container = document.getElementById('flowchartContainer');
+            const svg = document.querySelector('.mermaid svg');
+            if (!container || !svg) return;
+
+            // Find the agent subgraph
+            const subgraphId = agentConfig[agentNum]?.subgraphId;
+            if (!subgraphId) return;
+
+            // Look for the subgraph element
+            const subgraph = svg.querySelector(`[id*="${subgraphId}"]`) || 
+                             svg.querySelector(`g[id*="${subgraphId}"]`) ||
+                             svg.querySelector(`.cluster[id*="${subgraphId}"]`);
+            
+            if (subgraph) {
+                // Get bounding box
+                const bbox = subgraph.getBBox ? subgraph.getBBox() : null;
+                const svgRect = svg.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+                
+                if (bbox) {
+                    // Calculate scroll position to center the agent
+                    const scrollTop = (bbox.y * currentZoom) - (containerRect.height / 3);
+                    container.scrollTo({
+                        top: Math.max(0, scrollTop),
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        }
+
+        function highlightAgent(agentNum, status) {
+            const svg = document.querySelector('.mermaid svg');
+            if (!svg) return;
+
+            const subgraphId = agentConfig[agentNum]?.subgraphId;
+            if (!subgraphId) return;
+
+            // Find all elements related to this agent
+            const elements = svg.querySelectorAll(`[id*="${subgraphId}"], [class*="${subgraphId}"]`);
+            
+            // Also find by cluster/subgraph
+            const clusters = svg.querySelectorAll('.cluster');
+            clusters.forEach(cluster => {
+                const label = cluster.querySelector('.cluster-label, text');
+                if (label && label.textContent.includes(`AGENT ${agentNum}`)) {
+                    // Apply highlight based on status
+                    const rect = cluster.querySelector('rect');
+                    if (rect) {
+                        if (status === 'active') {
+                            rect.style.stroke = '#3b82f6';
+                            rect.style.strokeWidth = '4px';
+                            rect.style.animation = 'agentPulse 1.5s infinite';
+                            rect.style.fill = '#dbeafe';
+                        } else if (status === 'completed') {
+                            rect.style.stroke = '#10b981';
+                            rect.style.strokeWidth = '3px';
+                            rect.style.animation = 'none';
+                            rect.style.fill = '#d1fae5';
+                        } else if (status === 'hitl') {
+                            // HITL waiting state - orange blinking
+                            rect.style.stroke = '#f59e0b';
+                            rect.style.strokeWidth = '5px';
+                            rect.style.animation = 'hitlPulse 0.8s infinite';
+                            rect.style.fill = '#fef3c7';
+                        } else if (status === 'rejected') {
+                            // Rejected state - red
+                            rect.style.stroke = '#ef4444';
+                            rect.style.strokeWidth = '4px';
+                            rect.style.animation = 'none';
+                            rect.style.fill = '#fee2e2';
+                        } else if (status === 'pending') {
+                            // Reset to default
+                            rect.style.stroke = '';
+                            rect.style.strokeWidth = '';
+                            rect.style.animation = 'none';
+                            rect.style.fill = '';
+                        }
+                    }
+                }
+            });
+        }
+
+        // =====================================================
+        // SSE CONNECTION
+        // =====================================================
+        function connectToStatusStream() {
+            if (statusEventSource) {
+                statusEventSource.close();
+            }
+
+            try {
+                statusEventSource = new EventSource('/api/agent-status/stream');
+
+                statusEventSource.onopen = function() {
+                    console.log('SSE connected');
+                    updateConnectionStatus(true);
+                };
+
+                statusEventSource.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.agents) {
+                            updateAgentStatuses(data.agents);
+                        }
+                    } catch (e) {
+                        console.error('Error parsing SSE data:', e);
+                    }
+                };
+
+                statusEventSource.onerror = function() {
+                    console.log('SSE error, reconnecting...');
+                    updateConnectionStatus(false);
+                    setTimeout(connectToStatusStream, 3000);
+                };
+            } catch (e) {
+                console.error('Failed to connect to SSE:', e);
+                updateConnectionStatus(false);
+            }
+        }
+
+        function updateConnectionStatus(connected) {
+            const badge = document.getElementById('connectionBadge');
+            const status = document.getElementById('connectionStatus');
+            
+            if (connected) {
+                badge.classList.remove('disconnected');
+                status.textContent = 'Connected';
+            } else {
+                badge.classList.add('disconnected');
+                status.textContent = 'Reconnecting...';
+            }
+        }
+
+        // =====================================================
+        // AGENT STATUS UPDATES
+        // =====================================================
+        function updateAgentStatuses(agentsData) {
+            let completed = 0, active = 0, pending = 7, hitl = 0;
+            let newActiveAgent = null;
+
+            Object.entries(agentsData).forEach(([agentId, status]) => {
+                const agentNum = agentMapping[agentId];
+                if (!agentNum) return;
+
+                const statusValue = status.status || status;
+                
+                if (statusValue === 'completed' || statusValue === 'success' || statusValue === 'healthy') {
+                    completed++;
+                    highlightAgent(agentNum, 'completed');
+                } else if (statusValue === 'running' || statusValue === 'active') {
+                    active++;
+                    newActiveAgent = agentNum;
+                    highlightAgent(agentNum, 'active');
+                } else if (statusValue === 'hitl' || statusValue === 'waiting_approval') {
+                    hitl++;
+                    newActiveAgent = agentNum;
+                    highlightAgent(agentNum, 'hitl');
+                }
+            });
+
+            pending = 7 - completed - active - hitl;
+
+            // Update counters
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('activeCount').textContent = active;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('hitlCount').textContent = hitl;
+
+            // Update progress
+            const progress = Math.round((completed / 7) * 100);
+            document.getElementById('progressPercent').textContent = `${progress}%`;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+
+            // Scroll to active agent if changed
+            if (newActiveAgent && newActiveAgent !== currentActiveAgent) {
+                currentActiveAgent = newActiveAgent;
+                scrollToAgent(newActiveAgent);
+                showActiveAgentBadge(newActiveAgent, true);
+            } else if (!newActiveAgent && active === 0 && hitl === 0) {
+                showActiveAgentBadge(null, false);
+            }
+        }
+
+        // =====================================================
+        // WORKFLOW STATE MANAGEMENT
+        // =====================================================
+        let workflowState = {
+            isRunning: false,
+            isPaused: false,
+            pausedAtAgent: null,
+            completedAgents: [],
+            currentAgent: null,
+            isHitlScenario: false,
+            hitlAgent: null
+        };
+
+        // Reset workflow state
+        function resetWorkflowState() {
+            workflowState = {
+                isRunning: false,
+                isPaused: false,
+                pausedAtAgent: null,
+                completedAgents: [],
+                currentAgent: null,
+                isHitlScenario: false,
+                hitlAgent: null
+            };
+            // Reset all agent highlights
+            [1, 2, 3, 4, 5, 6, 7].forEach(agent => highlightAgent(agent, 'pending'));
+            updateCounters(0, 0, 7, 0);
+            showActiveAgentBadge(null, false);
+        }
+
+        // Update progress counters
+        function updateCounters(completed, active, pending, hitl) {
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('activeCount').textContent = active;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('hitlCount').textContent = hitl;
+            const progress = Math.round((completed / 7) * 100);
+            document.getElementById('progressPercent').textContent = `${progress}%`;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // =====================================================
+        // SIMULATE WORKFLOW (HITL-aware)
+        // =====================================================
+        function simulateWorkflow(isHitlScenario = false, hitlAgent = 5) {
+            resetWorkflowState();
+            workflowState.isRunning = true;
+            workflowState.isHitlScenario = isHitlScenario;
+            workflowState.hitlAgent = hitlAgent;
+
+            // Define workflow steps
+            const steps = [
+                { agent: 1, delay: 0, name: 'Workflow Allocation' },
+                { agent: 2, delay: 2000, name: 'Preliminary Checks' },
+                { agent: 3, delay: 4000, name: 'Data Collection' },
+                { agent: 5, delay: 6000, name: 'Screening' },
+                { agent: 6, delay: 8000, name: 'Risk Assessment' },
+                { agent: 7, delay: 10000, name: 'Finalization' }
+            ];
+
+            let currentStepIndex = 0;
+
+            function executeStep(index) {
+                if (index >= steps.length) {
+                    // Workflow complete
+                    completeWorkflow();
+                    return;
+                }
+
+                const step = steps[index];
+                
+                // Mark previous as completed (if any)
+                if (index > 0) {
+                    const prevAgent = steps[index - 1].agent;
+                    highlightAgent(prevAgent, 'completed');
+                    workflowState.completedAgents.push(prevAgent);
+                }
+
+                // Check if this is the HITL pause point
+                if (isHitlScenario && step.agent === hitlAgent) {
+                    // PAUSE at HITL agent - show as waiting
+                    workflowState.isPaused = true;
+                    workflowState.pausedAtAgent = step.agent;
+                    workflowState.currentAgent = step.agent;
+                    
+                    highlightAgent(step.agent, 'hitl');
+                    scrollToAgent(step.agent);
+                    showActiveAgentBadge(step.agent, true, true); // true = HITL mode
+                    
+                    // Update counters with HITL
+                    updateCounters(index, 0, steps.length - index - 1, 1);
+                    
+                    console.log(`⏸️ Workflow PAUSED at Agent ${step.agent} - Waiting for HITL approval`);
+                    return; // Stop here, wait for approval
+                }
+
+                // Normal step execution
+                workflowState.currentAgent = step.agent;
+                highlightAgent(step.agent, 'active');
+                scrollToAgent(step.agent);
+                showActiveAgentBadge(step.agent, true, false);
+                
+                // Update counters
+                updateCounters(index, 1, steps.length - index - 1, 0);
+
+                // Schedule next step
+                currentStepIndex = index + 1;
+                setTimeout(() => executeStep(currentStepIndex), 2000);
+            }
+
+            // Start workflow
+            setTimeout(() => executeStep(0), 500);
+        }
+
+        // Complete the workflow
+        function completeWorkflow() {
+            workflowState.isRunning = false;
+            workflowState.isPaused = false;
+            
+            // Mark last agent as completed
+            highlightAgent(7, 'completed');
+            showActiveAgentBadge(null, false);
+            updateCounters(7, 0, 0, 0);
+            
+            console.log('✅ Workflow completed');
+        }
+
+        // Simulate STOP workflow (company inactive, duplicate, etc.)
+        // Workflow runs Agent 1 -> Agent 2, then STOPS at Agent 2
+        function simulateStopWorkflow(stopReason = 'Company inactive') {
+            resetWorkflowState();
+            workflowState.isRunning = true;
+
+            console.log('🛑 Starting STOP workflow - will stop at Agent 2');
+
+            // Step 1: Agent 1 (Workflow Allocation)
+            setTimeout(() => {
+                highlightAgent(1, 'active');
+                scrollToAgent(1);
+                showActiveAgentBadge(1, true, false);
+                updateCounters(0, 1, 6, 0);
+            }, 500);
+
+            // Step 2: Agent 1 completes, Agent 2 starts
+            setTimeout(() => {
+                highlightAgent(1, 'completed');
+                highlightAgent(2, 'active');
+                scrollToAgent(2);
+                showActiveAgentBadge(2, true, false);
+                updateCounters(1, 1, 5, 0);
+            }, 2500);
+
+            // Step 3: Agent 2 finds issue and STOPS (red)
+            setTimeout(() => {
+                highlightAgent(2, 'rejected');
+                scrollToAgent(2);
+                showActiveAgentBadge(2, true, false);
+                
+                // Update badge to show stopped
+                const badge = document.getElementById('activeAgentBadge');
+                if (badge) {
+                    badge.innerHTML = `<i class="fas fa-stop-circle"></i> <strong>STOPPED:</strong> Preliminary Checks - ${stopReason}`;
+                    badge.style.background = '#ef4444';
+                    badge.className = 'active-agent-badge';
+                }
+                
+                // Update counters - workflow stopped
+                updateCounters(1, 0, 0, 0);
+                document.getElementById('progressPercent').textContent = 'STOPPED';
+                document.getElementById('progressFill').style.width = '15%';
+                document.getElementById('progressFill').style.background = '#ef4444';
+                
+                workflowState.isRunning = false;
+                console.log('🛑 Workflow STOPPED at Agent 2');
+            }, 4500);
+        }
+
+        // Simulate OUTREACH workflow (pauses at Agent 4)
+        function simulateOutreachWorkflow() {
+            resetWorkflowState();
+            workflowState.isRunning = true;
+            workflowState.isHitlScenario = false;
+
+            console.log('📧 Starting OUTREACH workflow - will show outreach at Agent 4');
+
+            const steps = [
+                { agent: 1, delay: 500 },
+                { agent: 2, delay: 2500 },
+                { agent: 3, delay: 4500 },
+                { agent: 4, delay: 6500 }  // Outreach agent
+            ];
+
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    // Mark previous as completed
+                    if (index > 0) {
+                        highlightAgent(steps[index - 1].agent, 'completed');
+                    }
+                    
+                    if (step.agent === 4) {
+                        // Outreach agent - show as active with special indicator
+                        highlightAgent(step.agent, 'hitl');
+                        scrollToAgent(step.agent);
+                        
+                        const badge = document.getElementById('activeAgentBadge');
+                        if (badge) {
+                            badge.innerHTML = `<i class="fas fa-envelope"></i> <strong>OUTREACH:</strong> Supplier Contact & Outreach - Awaiting Response`;
+                            badge.style.background = '#f59e0b';
+                            badge.className = 'active-agent-badge hitl-waiting';
+                        }
+                        
+                        updateCounters(3, 0, 3, 1);
+                    } else {
+                        highlightAgent(step.agent, 'active');
+                        scrollToAgent(step.agent);
+                        showActiveAgentBadge(step.agent, true, false);
+                        updateCounters(index, 1, 6 - index, 0);
+                    }
+                }, step.delay);
+            });
+
+            // After outreach, continue to completion
+            setTimeout(() => {
+                highlightAgent(4, 'completed');
+                
+                // Continue with remaining agents
+                const remainingSteps = [
+                    { agent: 3, delay: 0 },  // Back to data collection briefly
+                    { agent: 5, delay: 2000 },
+                    { agent: 6, delay: 4000 },
+                    { agent: 7, delay: 6000 }
+                ];
+
+                remainingSteps.forEach((step, idx) => {
+                    setTimeout(() => {
+                        if (idx > 0) {
+                            highlightAgent(remainingSteps[idx - 1].agent, 'completed');
+                        }
+                        highlightAgent(step.agent, 'active');
+                        scrollToAgent(step.agent);
+                        showActiveAgentBadge(step.agent, true, false);
+                        updateCounters(4 + idx, 1, 3 - idx, 0);
+                    }, step.delay);
+                });
+
+                // Complete
+                setTimeout(() => {
+                    completeWorkflow();
+                }, 8000);
+            }, 10000);
+        }
+
+        // Continue workflow after HITL approval
+        function continueWorkflowAfterApproval() {
+            if (!workflowState.isPaused) return;
+            
+            console.log('▶️ Continuing workflow after HITL approval');
+            
+            const pausedAgent = workflowState.pausedAtAgent;
+            
+            // Mark HITL agent as completed
+            highlightAgent(pausedAgent, 'completed');
+            workflowState.completedAgents.push(pausedAgent);
+            workflowState.isPaused = false;
+            workflowState.pausedAtAgent = null;
+
+            // Define remaining steps after HITL
+            const allSteps = [1, 2, 3, 5, 6, 7];
+            const pausedIndex = allSteps.indexOf(pausedAgent);
+            const remainingSteps = allSteps.slice(pausedIndex + 1);
+            
+            let completedCount = pausedIndex + 1;
+            
+            // Continue with remaining steps
+            remainingSteps.forEach((agent, idx) => {
+                setTimeout(() => {
+                    // Mark previous as completed
+                    if (idx > 0) {
+                        highlightAgent(remainingSteps[idx - 1], 'completed');
+                    }
+                    
+                    highlightAgent(agent, 'active');
+                    scrollToAgent(agent);
+                    showActiveAgentBadge(agent, true, false);
+                    
+                    updateCounters(completedCount + idx, 1, remainingSteps.length - idx - 1, 0);
+                    
+                    // If last step, complete
+                    if (idx === remainingSteps.length - 1) {
+                        setTimeout(() => completeWorkflow(), 2000);
+                    }
+                }, idx * 2000);
+            });
+        }
+
+        // Stop workflow after HITL rejection
+        function stopWorkflowAfterRejection() {
+            if (!workflowState.isPaused) return;
+            
+            console.log('🛑 Workflow stopped after HITL rejection');
+            
+            const pausedAgent = workflowState.pausedAtAgent;
+            
+            // Mark HITL agent as rejected/stopped
+            highlightAgent(pausedAgent, 'rejected');
+            workflowState.isRunning = false;
+            workflowState.isPaused = false;
+            
+            showActiveAgentBadge(pausedAgent, true, false);
+            
+            // Update counters - show as stopped
+            const completedCount = workflowState.completedAgents.length;
+            updateCounters(completedCount, 0, 0, 0);
+        }
+
+        // Show active agent badge with HITL indicator
+        function showActiveAgentBadge(agentNum, show, isHitl = false) {
+            const badge = document.getElementById('activeAgentBadge');
+            if (!badge) return;
+            
+            if (show && agentNum) {
+                const config = agentConfig[agentNum];
+                if (isHitl) {
+                    badge.innerHTML = `<i class="fas fa-pause-circle"></i> <strong>WAITING:</strong> ${config?.name || 'Agent ' + agentNum} - Approval Required`;
+                    badge.style.background = '#f59e0b';
+                    badge.className = 'active-agent-badge hitl-waiting';
+                } else {
+                    badge.innerHTML = `<i class="fas fa-cog fa-spin"></i> <strong>Active:</strong> ${config?.name || 'Agent ' + agentNum}`;
+                    badge.style.background = '#3b82f6';
+                    badge.className = 'active-agent-badge';
+                }
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // =====================================================
+        // CHAT FUNCTIONS
+        // =====================================================
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 80) + 'px';
+        }
+
+        function handleChatKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendChatMessage();
+            }
+        }
+
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatMarkdownToHtml(text) {
+            return text
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>')
+                .replace(/^• /gm, '&bull; ')
+                .replace(/^- /gm, '&bull; ');
+        }
+
+        function addMessageToChat(role, content, isHtml = false, isLoading = false) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            messageDiv.id = isLoading ? 'orchestrationMessage' : '';
+
+            const avatar = role === 'assistant' 
+                ? '<i class="fas fa-robot"></i>' 
+                : '<i class="fas fa-user"></i>';
+
+            const displayContent = isHtml ? content : escapeHtml(content);
+
+            // If this is a loading message, add loading animation class
+            let messageClass = 'message-content';
+            if (isLoading) {
+                messageClass += ' loading-message';
+            }
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-body">
+                    <div class="${messageClass}">
+                        ${displayContent}
+                        ${isLoading ? '<div class="loading-spinner" style="margin-top: 8px; display: flex; gap: 4px; align-items: center;"><span style="width: 6px; height: 6px; background: #d4a574; border-radius: 50%; animation: typing 1.4s infinite;"></span><span style="width: 6px; height: 6px; background: #d4a574; border-radius: 50%; animation: typing 1.4s infinite; animation-delay: 0.2s;"></span><span style="width: 6px; height: 6px; background: #d4a574; border-radius: 50%; animation: typing 1.4s infinite; animation-delay: 0.4s;"></span></div>' : ''}
+                    </div>
+                    <div class="message-time">${formatTime(new Date())}</div>
+                </div>
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar" style="background: #1a1a2e; color: #d4a574;">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        function showError(message) {
+            const toast = document.getElementById('errorToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+
+        // Detect if message is a HITL test scenario
+        function isHitlScenario(message) {
+            const hitlKeywords = ['sanctions', 'pep', 'highrisk', 'high risk', 'csr'];
+            const lowerMsg = message.toLowerCase();
+            return hitlKeywords.some(kw => lowerMsg.includes(kw));
+        }
+
+        // Detect if message is a STOP scenario (company inactive, duplicate, liquidated)
+        function isStopScenario(message) {
+            const stopKeywords = ['inactive', 'duplicate', 'liquidated'];
+            const lowerMsg = message.toLowerCase();
+            return stopKeywords.some(kw => lowerMsg.includes(kw));
+        }
+
+        // Detect if message is an OUTREACH scenario
+        function isOutreachScenario(message) {
+            const outreachKeywords = ['offshore', 'incomplete', 'expired', 'missing'];
+            const lowerMsg = message.toLowerCase();
+            return outreachKeywords.some(kw => lowerMsg.includes(kw));
+        }
+
+        // Detect if message is an approval/rejection
+        function isApprovalMessage(message) {
+            const lowerMsg = message.toLowerCase().trim();
+            return lowerMsg === 'approve' || lowerMsg === 'reject' || 
+                   lowerMsg.includes('approve') || lowerMsg.includes('reject');
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const message = input.value.trim();
+
+            if (!message || isProcessing) return;
+
+            console.log('Sending message:', message);
+
+            // Hide suggested prompts
+            document.getElementById('suggestedPrompts').style.display = 'none';
+
+            // Add user message
+            addMessageToChat('user', message);
+            chatHistory.push({ role: 'user', content: message });
+
+            // Clear input
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Disable send button
+            isProcessing = true;
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            // Detect workflow trigger type
+            const lowerMessage = message.toLowerCase();
+            const isStartingKys = (lowerMessage.includes('start') || lowerMessage.includes('assess') || lowerMessage.includes('check')) 
+                                  && (lowerMessage.includes('kys') || lowerMessage.includes('corp') || lowerMessage.includes('ltd') || lowerMessage.includes('holdings') || lowerMessage.includes('gmbh') || lowerMessage.includes('inc'));
+            const isHitl = isHitlScenario(message);
+            const isStop = isStopScenario(message);
+            const isOutreach = isOutreachScenario(message);
+            const isApproval = isApprovalMessage(message);
+
+            // Handle workflow simulation based on message type
+            if (isStartingKys) {
+                // Starting a new assessment - determine which type
+                setTimeout(() => {
+                    if (isStop) {
+                        // STOP scenario - workflow stops at Agent 2
+                        console.log('🛑 Starting STOP workflow - company inactive/duplicate/liquidated');
+                        let stopReason = 'Company verification failed';
+                        if (lowerMessage.includes('inactive')) stopReason = 'Company is inactive';
+                        else if (lowerMessage.includes('liquidated')) stopReason = 'Company is liquidated';
+                        else if (lowerMessage.includes('duplicate')) stopReason = 'Duplicate KYS found';
+                        simulateStopWorkflow(stopReason);
+                    } else if (isHitl) {
+                        // HITL scenario - workflow will pause at screening agent
+                        console.log('🔶 Starting HITL workflow - will pause for approval');
+                        simulateWorkflow(true, 5); // Pause at Agent 5 (Screening)
+                    } else if (isOutreach) {
+                        // OUTREACH scenario - workflow pauses at Agent 4
+                        console.log('📧 Starting OUTREACH workflow');
+                        simulateOutreachWorkflow();
+                    } else {
+                        // Normal workflow - runs to completion
+                        console.log('🟢 Starting normal workflow');
+                        simulateWorkflow(false);
+                    }
+                }, 1500);
+            } else if (isApproval && workflowState.isPaused) {
+                // Handle approval/rejection for paused HITL workflow
+                const isApprove = lowerMessage.includes('approve');
+                setTimeout(() => {
+                    if (isApprove) {
+                        console.log('✅ Approval received - continuing workflow');
+                        continueWorkflowAfterApproval();
+                    } else {
+                        console.log('❌ Rejection received - stopping workflow');
+                        stopWorkflowAfterRejection();
+                    }
+                }, 500);
+            }
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: chatSessionId,
+                        context: { history: chatHistory.slice(-10) }
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                // Remove typing indicator
+                removeTypingIndicator();
+
+                // Store session ID
+                if (result.session_id) {
+                    chatSessionId = result.session_id;
+                }
+
+                // Format response
+                let formattedMessage = result.message;
+                if (!result.is_html) {
+                    formattedMessage = formatMarkdownToHtml(result.message);
+                }
+
+                // Check if this is a loading/orchestration message
+                const isLoadingMessage = result.is_loading === true || result.type === 'status';
+
+                // Add assistant response with loading flag
+                addMessageToChat('assistant', formattedMessage, true, isLoadingMessage);
+                
+                // Add to history
+                chatHistory.push({ role: 'assistant', content: result.message });
+                
+                // If this is a loading message, show that orchestration has started
+                if (isLoadingMessage) {
+                    console.log('🔄 Orchestration message displayed in chat');
+                } else {
+                    // If not a loading message, this is the final result
+                    console.log('✅ Final result message received');
+                    // Remove loading message if it exists
+                    const loadingMsg = document.getElementById('orchestrationMessage');
+                    if (loadingMsg) {
+                        loadingMsg.id = ''; // Remove ID so it's not targeted later
+                    }
+                }
+
+            } catch (error) {
+                console.error('Chat error:', error);
+                removeTypingIndicator();
+                addMessageToChat('assistant', `Sorry, error: ${error.message}`);
+                showError(`Error: ${error.message}`);
+            }
+
+            // Re-enable send button
+            isProcessing = false;
+            sendBtn.disabled = false;
+            input.focus();
+        }
+    </script>
+</body>
+</html>

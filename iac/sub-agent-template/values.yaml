@@ -1,0 +1,45 @@
+# Default values for a PHTN.AI sub-agent Helm release.
+# One release per sub-agent. The catalog's PHTN-AGENT.json is mounted as config.
+agent:
+  id: ""              # e.g. "accessibility-aria_snapshot-001"
+  product: ""         # e.g. "accessibility"
+  port: 7100          # from PHTN-AGENT.json .network.port
+
+image:
+  repository: phtnai/sub-agent-host
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 1
+    memory: 1Gi
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 7100
+
+probes:
+  liveness:
+    path: /healthz
+  readiness:
+    path: /healthz
+  startup:
+    path: /healthz
+
+env:
+  PHTNAI_PRODUCT: ""       # set per release
+  AGENT_ID: ""             # set per release
+  BFF_URL: "http://phtnai-bff.phtnai.svc.cluster.local"
+
+# Mount the PHTN-AGENT.json manifest as /etc/phtnai/PHTN-AGENT.json
+manifest:
+  enabled: true
+  mountPath: /etc/phtnai/PHTN-AGENT.json
+  configMapKey: PHTN-AGENT.json

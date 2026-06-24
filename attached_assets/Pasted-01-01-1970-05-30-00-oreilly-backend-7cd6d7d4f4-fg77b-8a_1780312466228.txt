@@ -1,0 +1,144 @@
+01/01/1970, 05:30:00
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+===========PLEASE NOTE THAT THERE MAY BE MISSING DATA HERE.===========
+01/06/2026, 16:37:30
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Started server process [1]
+01/06/2026, 16:37:30
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Waiting for application startup.
+01/06/2026, 16:37:31
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Application startup complete.
+01/06/2026, 16:37:31
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+01/06/2026, 16:37:46
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:55748 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:37:51
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:55754 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:37:56
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:47162 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:01
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:47178 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:06
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:33546 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:11
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:33548 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:16
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:46692 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:21
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:46698 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:26
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:47014 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:31
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:47022 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:31
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:47038 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:36
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:53384 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:41
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:53392 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:41
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:53398 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:38:46
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:34194 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/01/1970, 05:30:00
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+===========PLEASE NOTE THAT THERE MAY BE MISSING DATA HERE.===========
+01/06/2026, 16:38:53
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Started server process [1]
+01/06/2026, 16:38:53
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Waiting for application startup.
+01/06/2026, 16:38:53
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Application startup complete.
+01/06/2026, 16:38:53
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+01/06/2026, 16:39:08
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:50580 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:13
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:50588 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:18
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:41648 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:23
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:41650 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:28
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:50164 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:33
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:50178 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:38
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:45454 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:43
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:45470 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:48
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:42938 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:39:51
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: 10.224.0.216:42952 - "GET /oreilly-backend/oreilly-backend/health HTTP/1.1" 404 Not Found
+01/06/2026, 16:40:11
+oreilly-backend-7cd6d7d4f4-fg77b
+8a61d952b5d98c9168d8fa2482b9d140a85284e96434e9d878d3b514e35b73ca
+INFO: Finished server process [1]

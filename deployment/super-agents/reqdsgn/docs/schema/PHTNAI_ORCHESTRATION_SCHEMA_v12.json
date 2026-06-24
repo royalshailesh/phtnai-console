@@ -1,0 +1,3430 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://phtn.ai/schemas/orchestration/v12.0.0",
+  "title": "PHTNAI Multi-Agent Orchestration Schema v12.0",
+  "description": "Comprehensive schema for super-agent and sub-agent orchestration with: Enhanced X-PHTN-Agent-ID header (18 parts with AGENT-TYPE for Elasticsearch filtering), 40 standardized I/O types (added CONTEXT_ENVELOPE, NBA_RESPONSE, KNOWLEDGE_RESULT, CHANNEL_RESPONSE, CUSTOMER_REFERENCE, AGENT_SCRIPT), multimodal content support, enhanced authentication (21 types), LangGraph-based hierarchical patterns, SAGA pattern, Redis/PostgreSQL state management, HITL with webhooks and chat-based approval, artifact lifecycle management (TTL, cleanup), delta/incremental updates (JSON Patch, JSON Merge Patch), cost tracking per content type and channel, comprehensive OTEL instrumentation, Chat/NLP interface support, test scenario configuration, real-time workflow status streaming via SSE, config-driven chat endpoint with governance, intent classification, mock data, response templates, help configuration, ContentEnvelope inline schema validation support, fileProcessing for automated file extraction (ZIP/TAR archives to source arrays), project metadata detection, FILE_REFERENCE_ARRAY content type, and NEW in v12: expanded sub-agent types (AGGREGATOR, RECOMMENDER, RAG, OBSERVER), ASYNC execution pattern, parallelAgents for PARALLEL workflow nodes, channelConfig for multi-channel response formatting, trackByChannel cost tracking, and channelMetrics observability",
+  "version": "12.0.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "workflowId",
+    "orchestrationMetadata",
+    "superAgent",
+    "subAgents",
+    "workflow",
+    "handoffStrategy",
+    "stateManagement"
+  ],
+  "definitions": {
+    "ContentType": {
+      "type": "string",
+      "description": "Standardized content type categories for agent I/O (40 types in 10 categories)",
+      "enum": [
+        "TEXT",
+        "NUMBER",
+        "BOOLEAN",
+        "NULL",
+        "JSON_OBJECT",
+        "JSON_ARRAY",
+        "TABLE",
+        "SCHEMA_INSTANCE",
+        "MARKDOWN",
+        "HTML",
+        "IMAGE",
+        "AUDIO",
+        "VIDEO",
+        "PDF",
+        "EXCEL",
+        "CHART",
+        "CODE",
+        "BINARY_BLOB",
+        "FILE_REFERENCE",
+        "ARTIFACT",
+        "ATTACHMENT",
+        "STREAM_CHUNK",
+        "SSE_EVENT",
+        "DELTA",
+        "ENTITY_REFERENCE",
+        "AGENT_REFERENCE",
+        "RESOURCE_LOCATOR",
+        "URI",
+        "TOOL_CALL",
+        "TOOL_RESULT",
+        "ERROR",
+        "METADATA",
+        "HUMAN_INPUT_REQUEST",
+        "HUMAN_APPROVAL_REQUEST",
+        "FILE_REFERENCE_ARRAY",
+        "CONTEXT_ENVELOPE",
+        "NBA_RESPONSE",
+        "KNOWLEDGE_RESULT",
+        "CHANNEL_RESPONSE",
+        "CUSTOMER_REFERENCE",
+        "AGENT_SCRIPT"
+      ]
+    },
+    "MimeType": {
+      "type": "string",
+      "description": "Standard MIME types for content",
+      "examples": [
+        "application/json",
+        "text/plain",
+        "text/html",
+        "text/markdown",
+        "image/png",
+        "image/jpeg",
+        "image/gif",
+        "image/webp",
+        "image/svg+xml",
+        "audio/mpeg",
+        "audio/wav",
+        "audio/ogg",
+        "video/mp4",
+        "video/webm",
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/octet-stream",
+        "application/x-uri",
+        "text/event-stream"
+      ]
+    },
+    "ContentEncoding": {
+      "type": "string",
+      "description": "Content encoding format",
+      "enum": [
+        "utf-8",
+        "base64",
+        "gzip",
+        "gzip+base64",
+        "deflate",
+        "none"
+      ]
+    },
+    "AgentType": {
+      "type": "string",
+      "description": "Agent type for X-PHTN-Agent-ID header (v8 - position [7]). Used for Elasticsearch/Kibana filtering to distinguish orchestrator logs from worker agent logs.",
+      "enum": [
+        "SUPER-AGENT",
+        "SUB-AGENT"
+      ],
+      "examples": [
+        "SUPER-AGENT - Logs from the orchestrator/super-agent",
+        "SUB-AGENT - Logs from sub-agents invoked by the super-agent"
+      ]
+    },
+    "PhtnAgentIdFormat": {
+      "type": "object",
+      "description": "X-PHTN-Agent-ID header format v8 (18 parts) for distributed tracing and observability",
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "10.0",
+          "description": "Format version"
+        },
+        "format": {
+          "type": "string",
+          "description": "18-part pipe-delimited format",
+          "const": "<TENANT_GROUP>|<TENANT>|<DOMAIN>|<TEAM>|<PROJECT>|<USER>|<AGENT-TYPE>|<SUPER-AGENT-ID>|<SUB-AGENT-ID>|<SUPER-AGENT-INSTANCE-ID>|<SUB-AGENT-INSTANCE-ID>|<APP-NAME>|<ENVIRONMENT>|<CORRELATION-ID>|<TRACE-ID>|<SPAN-ID>|<AGENT_CAPABILITY>|<AGENT_SKILL>"
+        },
+        "positions": {
+          "type": "object",
+          "description": "Position map for each field",
+          "properties": {
+            "1": {
+              "const": "TENANT_GROUP",
+              "description": "Organization/tenant group"
+            },
+            "2": {
+              "const": "TENANT",
+              "description": "Tenant identifier"
+            },
+            "3": {
+              "const": "DOMAIN",
+              "description": "Business domain"
+            },
+            "4": {
+              "const": "TEAM",
+              "description": "Team identifier"
+            },
+            "5": {
+              "const": "PROJECT",
+              "description": "Project identifier"
+            },
+            "6": {
+              "const": "USER",
+              "description": "User/service account"
+            },
+            "7": {
+              "const": "AGENT-TYPE",
+              "description": "SUPER-AGENT or SUB-AGENT (NEW in v8)"
+            },
+            "8": {
+              "const": "SUPER-AGENT-ID",
+              "description": "Super-agent type ID from schema"
+            },
+            "9": {
+              "const": "SUB-AGENT-ID",
+              "description": "Sub-agent type ID (empty for super-agent logs)"
+            },
+            "10": {
+              "const": "SUPER-AGENT-INSTANCE-ID",
+              "description": "Super-agent instance ID from Platform UI"
+            },
+            "11": {
+              "const": "SUB-AGENT-INSTANCE-ID",
+              "description": "Sub-agent instance ID from Platform UI"
+            },
+            "12": {
+              "const": "APP-NAME",
+              "description": "Application name from request header"
+            },
+            "13": {
+              "const": "ENVIRONMENT",
+              "description": "development, qa, production"
+            },
+            "14": {
+              "const": "CORRELATION-ID",
+              "description": "Request correlation ID"
+            },
+            "15": {
+              "const": "TRACE-ID",
+              "description": "OpenTelemetry trace ID"
+            },
+            "16": {
+              "const": "SPAN-ID",
+              "description": "OpenTelemetry span ID"
+            },
+            "17": {
+              "const": "AGENT_CAPABILITY",
+              "description": "Capability being invoked"
+            },
+            "18": {
+              "const": "AGENT_SKILL",
+              "description": "Specific skill being invoked"
+            }
+          }
+        },
+        "elasticsearchQueries": {
+          "type": "object",
+          "description": "Example Elasticsearch queries for filtering by agent type",
+          "properties": {
+            "superAgentLogs": {
+              "const": "phtn_agent_id:*SUPER-AGENT*"
+            },
+            "subAgentLogs": {
+              "const": "phtn_agent_id:*SUB-AGENT*"
+            }
+          }
+        }
+      }
+    },
+    "DeltaFormat": {
+      "type": "string",
+      "description": "Delta/incremental update format (RFC 6902, RFC 7396)",
+      "enum": [
+        "JSON_PATCH",
+        "JSON_MERGE_PATCH",
+        "TEXT_DIFF",
+        "CUSTOM"
+      ]
+    },
+    "DeltaOperation": {
+      "type": "string",
+      "description": "JSON Patch operations (RFC 6902) plus extensions",
+      "enum": [
+        "add",
+        "remove",
+        "replace",
+        "move",
+        "copy",
+        "test",
+        "append",
+        "increment",
+        "decrement",
+        "merge"
+      ]
+    },
+    "PricingModel": {
+      "type": "string",
+      "description": "Cost pricing model for content types",
+      "enum": [
+        "TOKEN_BASED",
+        "PER_IMAGE",
+        "PER_MINUTE",
+        "PER_PAGE",
+        "PER_REQUEST",
+        "PER_BYTE",
+        "HYBRID"
+      ]
+    },
+    "ArtifactLifecycleState": {
+      "type": "string",
+      "description": "Artifact lifecycle states",
+      "enum": [
+        "CREATED",
+        "ACTIVE",
+        "EXPIRING",
+        "EXPIRED",
+        "DELETED",
+        "ARCHIVED"
+      ]
+    },
+    "WorkflowState": {
+      "type": "string",
+      "description": "Overall workflow execution state (NEW in v8)",
+      "enum": [
+        "IDLE",
+        "RUNNING",
+        "PAUSED_HITL",
+        "PAUSED_OUTREACH",
+        "STOPPED",
+        "CANCELLED",
+        "COMPLETED",
+        "ERROR"
+      ]
+    },
+    "NodeStatus": {
+      "type": "string",
+      "description": "Individual node execution status (NEW in v8)",
+      "enum": [
+        "PENDING",
+        "PROCESSING",
+        "COMPLETED",
+        "HITL_WAITING",
+        "OUTREACH_WAITING",
+        "STOPPED",
+        "REJECTED",
+        "SKIPPED",
+        "ERROR"
+      ]
+    },
+    "ContentEnvelope": {
+      "type": "object",
+      "description": "Standard envelope for wrapping content with type metadata",
+      "required": [
+        "contentType"
+      ],
+      "properties": {
+        "contentType": {
+          "$ref": "#/definitions/ContentType"
+        },
+        "mimeType": {
+          "$ref": "#/definitions/MimeType"
+        },
+        "encoding": {
+          "$ref": "#/definitions/ContentEncoding",
+          "default": "utf-8"
+        },
+        "data": {
+          "description": "Actual content data (inline) - for small content"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI reference for external content"
+        },
+        "schema": {
+          "oneOf": [
+            {
+              "type": "string",
+              "description": "URI reference to an external JSON Schema"
+            },
+            {
+              "type": "object",
+              "description": "Inline JSON Schema definition for content validation (NEW in v10)",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "JSON Schema type"
+                },
+                "properties": {
+                  "type": "object",
+                  "description": "Property definitions",
+                  "additionalProperties": {
+                    "type": "object"
+                  }
+                },
+                "required": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Required property names"
+                },
+                "additionalProperties": {
+                  "description": "Additional properties constraint"
+                }
+              }
+            }
+          ],
+          "description": "JSON Schema for content validation \u2014 either a URI string or an inline schema object (Enhanced in v10)"
+        },
+        "validation": {
+          "type": "object",
+          "description": "Content validation settings (NEW in v10)",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true,
+              "description": "Enable schema validation on this content"
+            },
+            "warnOnMismatch": {
+              "type": "boolean",
+              "default": true,
+              "description": "Warn instead of reject on validation failure"
+            }
+          }
+        },
+        "size": {
+          "type": "integer",
+          "description": "Content size in bytes"
+        },
+        "checksum": {
+          "type": "string",
+          "description": "SHA256 checksum for integrity"
+        }
+      }
+    },
+    "DeltaUpdate": {
+      "type": "object",
+      "description": "Delta/incremental update payload (RFC 6902 JSON Patch)",
+      "properties": {
+        "format": {
+          "$ref": "#/definitions/DeltaFormat"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "op",
+              "path"
+            ],
+            "properties": {
+              "op": {
+                "$ref": "#/definitions/DeltaOperation"
+              },
+              "path": {
+                "type": "string",
+                "description": "JSON Pointer path"
+              },
+              "value": {
+                "description": "Value for add/replace/test operations"
+              },
+              "from": {
+                "type": "string",
+                "description": "Source path for move/copy operations"
+              }
+            }
+          }
+        },
+        "baseVersion": {
+          "type": "string",
+          "description": "Version/ETag of the base document"
+        },
+        "targetVersion": {
+          "type": "string",
+          "description": "Expected version after applying delta"
+        }
+      }
+    },
+    "TestScenario": {
+      "type": "object",
+      "description": "Test scenario configuration for workflow testing (NEW in v8)",
+      "required": [
+        "id",
+        "name",
+        "trigger"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique scenario identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable scenario name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Scenario description"
+        },
+        "trigger": {
+          "type": "object",
+          "description": "How to trigger this scenario",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "KEYWORD",
+                "FIELD_VALUE",
+                "CONDITION"
+              ],
+              "description": "Trigger type"
+            },
+            "field": {
+              "type": "string",
+              "description": "Field to check (e.g., supplier_name)"
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Keywords that trigger this scenario"
+            },
+            "condition": {
+              "type": "string",
+              "description": "JMESPath condition expression"
+            }
+          }
+        },
+        "expectedPath": {
+          "type": "string",
+          "description": "Expected workflow path (e.g., 'stop', 'hitl', 'outreach', 'normal')"
+        },
+        "stopAtNode": {
+          "type": "string",
+          "description": "Node ID where workflow should stop (for stop scenarios)"
+        },
+        "pauseAtNode": {
+          "type": "string",
+          "description": "Node ID where workflow should pause (for HITL scenarios)"
+        },
+        "mockData": {
+          "type": "object",
+          "description": "Mock data to inject for this scenario (arbitrary key-value pairs)",
+          "additionalProperties": true
+        }
+      }
+    },
+    "ChatInterfaceConfig": {
+      "type": "object",
+      "description": "Chat/NLP interface configuration with config-driven governance, intent classification, mock data, and response templates (Enhanced in v9)",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Chat API endpoint path",
+          "default": "/api/chat"
+        },
+        "nlpConfig": {
+          "type": "object",
+          "description": "NLP configuration including intent detection, keywords, scoring, and action mapping (Enhanced in v9)",
+          "properties": {
+            "intentDetection": {
+              "type": "string",
+              "enum": [
+                "RULE_BASED",
+                "ML_BASED",
+                "LLM_BASED"
+              ],
+              "default": "RULE_BASED"
+            },
+            "entityExtraction": {
+              "type": "boolean",
+              "default": true
+            },
+            "supportedIntents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "start_assessment",
+                "check_status",
+                "approve",
+                "reject",
+                "help",
+                "document_info"
+              ]
+            },
+            "intentKeywords": {
+              "type": "object",
+              "description": "Map of intent name to array of trigger keywords (NEW in v9)",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "intentScoring": {
+              "type": "object",
+              "description": "Scoring parameters for rule-based intent detection (NEW in v9)",
+              "properties": {
+                "baseScore": {
+                  "type": "number",
+                  "default": 0.5
+                },
+                "matchMultiplier": {
+                  "type": "number",
+                  "default": 0.15
+                },
+                "minConfidenceThreshold": {
+                  "type": "number",
+                  "default": 0.4
+                }
+              }
+            },
+            "actionMapping": {
+              "type": "object",
+              "description": "Map of intent to action configuration (NEW in v9)",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "requires_action": {
+                    "type": "boolean"
+                  },
+                  "target_system": {
+                    "type": "string"
+                  },
+                  "action_type": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "entityPatterns": {
+              "type": "object",
+              "description": "Regex patterns for entity extraction (NEW in v9)",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "string",
+                    "description": "Regex pattern"
+                  },
+                  "minLength": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "governance": {
+          "type": "object",
+          "description": "Governance configuration for toxicity detection, PII masking, and kill switch (NEW in v9)",
+          "properties": {
+            "toxicity": {
+              "type": "object",
+              "properties": {
+                "severeKeywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Keywords that trigger high toxicity score"
+                },
+                "mildKeywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Keywords that trigger moderate toxicity score"
+                },
+                "severeScore": {
+                  "type": "number",
+                  "default": 0.95
+                },
+                "mildScore": {
+                  "type": "number",
+                  "default": 0.6
+                },
+                "threshold": {
+                  "type": "number",
+                  "default": 0.5,
+                  "description": "Score below this is considered safe"
+                },
+                "killSwitchThreshold": {
+                  "type": "number",
+                  "default": 0.9
+                },
+                "maxViolations": {
+                  "type": "integer",
+                  "default": 3
+                }
+              }
+            },
+            "pii": {
+              "type": "object",
+              "description": "PII detection patterns",
+              "additionalProperties": {
+                "type": "string",
+                "description": "Regex pattern for PII type"
+              }
+            },
+            "responses": {
+              "type": "object",
+              "description": "Governance response templates",
+              "properties": {
+                "killSwitch": {
+                  "type": "string",
+                  "description": "Response when kill switch is activated"
+                },
+                "toxicityDeflection": {
+                  "type": "string",
+                  "description": "Response when toxicity is detected but below kill threshold"
+                },
+                "piiWarning": {
+                  "type": "string",
+                  "description": "Warning appended when PII is detected"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "type": "object",
+          "description": "Direct response templates for non-action intents (NEW in v9)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "helpConfig": {
+          "type": "object",
+          "description": "Help system configuration (NEW in v9)",
+          "properties": {
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Keywords that trigger help response"
+            },
+            "content": {
+              "type": "string",
+              "description": "Help response content (supports markdown)"
+            }
+          }
+        },
+        "mockData": {
+          "type": "object",
+          "description": "Mock data for simulated action execution per intent (NEW in v9)",
+          "additionalProperties": {
+            "type": "object",
+            "description": "Mock data object for a specific intent"
+          }
+        },
+        "responseTemplates": {
+          "type": "object",
+          "description": "Response format templates per intent with {placeholder} variables (NEW in v9)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "governanceMode": {
+          "type": "string",
+          "enum": ["LOCAL", "REMOTE"],
+          "default": "LOCAL",
+          "description": "Governance execution mode (NEW in v12)"
+        },
+        "governanceAgentId": {
+          "type": "string",
+          "description": "Sub-agent ID for REMOTE governance (NEW in v12)"
+        },
+        "actionExecutionMode": {
+          "type": "string",
+          "enum": ["LOCAL", "REMOTE"],
+          "default": "LOCAL",
+          "description": "Action execution mode (NEW in v12)"
+        },
+        "actionAgentId": {
+          "type": "string",
+          "description": "Sub-agent ID for REMOTE action execution (NEW in v12)"
+        },
+        "hitlViaChat": {
+          "type": "boolean",
+          "description": "Allow HITL approval/rejection via chat",
+          "default": true
+        },
+        "sessionManagement": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "default": 3600
+            },
+            "maxHistoryLength": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        }
+      }
+    },
+    "RealTimeStatusConfig": {
+      "type": "object",
+      "description": "Real-time workflow status streaming configuration (NEW in v8)",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "sseEndpoint": {
+          "type": "string",
+          "description": "SSE endpoint for status streaming",
+          "default": "/api/orchestration-status/stream"
+        },
+        "agentStatusEndpoint": {
+          "type": "string",
+          "description": "SSE endpoint for agent health status",
+          "default": "/api/agent-status/stream"
+        },
+        "pollingIntervalMs": {
+          "type": "integer",
+          "description": "Polling interval for status updates",
+          "default": 100
+        },
+        "trackNodeStatus": {
+          "type": "boolean",
+          "description": "Track individual node execution status",
+          "default": true
+        },
+        "trackHitlState": {
+          "type": "boolean",
+          "description": "Track HITL pending state",
+          "default": true
+        },
+        "nodeToAgentMapping": {
+          "type": "object",
+          "description": "Map node IDs to agent numbers for UI",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "HitlConfiguration": {
+      "type": "object",
+      "description": "Human-in-the-Loop configuration",
+      "properties": {
+        "hitlType": {
+          "type": "string",
+          "enum": [
+            "human_review",
+            "compliance_approval",
+            "manager_approval"
+          ],
+          "description": "Type of HITL interaction"
+        },
+        "hitlReviewer": {
+          "type": "string",
+          "description": "Name/role of the reviewer (e.g., 'Luca' for review)"
+        },
+        "hitlApprover": {
+          "type": "string",
+          "description": "Name/role of the approver (e.g., 'Sofia' for compliance)"
+        },
+        "approvalMode": {
+          "type": "string",
+          "enum": [
+            "SINGLE",
+            "MULTI",
+            "UNANIMOUS"
+          ],
+          "default": "SINGLE"
+        },
+        "requiredApprovers": {
+          "type": "integer",
+          "default": 1
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "default": 86400
+        },
+        "timeoutAction": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "AUTO_APPROVE",
+            "AUTO_REJECT",
+            "ESCALATE"
+          ],
+          "default": "PENDING"
+        },
+        "demoMode": {
+          "type": "boolean",
+          "description": "Auto-approve in demo mode",
+          "default": false
+        },
+        "webhookEnabled": {
+          "type": "boolean",
+          "description": "Use webhook for approval callback",
+          "default": true
+        },
+        "chatApprovalEnabled": {
+          "type": "boolean",
+          "description": "Allow approval via chat interface (NEW in v8)",
+          "default": true
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Conditions that trigger HITL"
+        }
+      }
+    },
+    "WorkflowNode": {
+      "type": "object",
+      "description": "Workflow node definition",
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique node identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable node name"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "AGENT",
+            "PARALLEL",
+            "HUMAN_IN_THE_LOOP",
+            "DECISION",
+            "END"
+          ],
+          "description": "Node type"
+        },
+        "description": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string",
+          "description": "Reference to sub-agent ID"
+        },
+        "invokedCapability": {
+          "type": "string",
+          "description": "Capability to invoke"
+        },
+        "invokedSkill": {
+          "type": "string",
+          "description": "Specific skill to invoke"
+        },
+        "inputMapping": {
+          "type": "object",
+          "description": "JMESPath mappings for input",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "outputMapping": {
+          "type": "object",
+          "description": "JMESPath mappings for output",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Node timeout in seconds"
+        },
+        "executionPattern": {
+          "type": "string",
+          "enum": [
+            "SEQUENTIAL",
+            "PARALLEL",
+            "MIXED",
+            "ASYNC"
+          ],
+          "description": "Execution pattern: SEQUENTIAL, PARALLEL, MIXED, or ASYNC (fire-and-forget, NEW in v12)"
+        },
+        "parallelSkills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Skills to execute in parallel"
+        },
+        "sequentialSkills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Skills to execute sequentially"
+        },
+        "hitlConfiguration": {
+          "$ref": "#/definitions/HitlConfiguration"
+        },
+        "slaPaused": {
+          "type": "boolean",
+          "description": "Whether SLA is paused at this node"
+        },
+        "parallelAgents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of sub-agent IDs to execute in parallel (for PARALLEL node type, NEW in v12)"
+        },
+        "minSuccessfulAgents": {
+          "type": "integer",
+          "description": "Minimum number of parallel agents that must succeed (for PARALLEL node type, NEW in v12)"
+        },
+        "waitForAll": {
+          "type": "boolean",
+          "description": "Wait for all parallel executions"
+        },
+        "errorHandling": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "enum": [
+                "FAIL_FAST",
+                "PARTIAL_SUCCESS",
+                "RETRY",
+                "SKIP"
+              ]
+            },
+            "minSuccessfulAgents": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "WorkflowEdge": {
+      "type": "object",
+      "description": "Workflow edge definition",
+      "required": [
+        "id",
+        "source",
+        "target",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique edge identifier"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source node ID"
+        },
+        "target": {
+          "type": "string",
+          "description": "Target node ID"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "DIRECT",
+            "CONDITIONAL"
+          ],
+          "description": "Edge type"
+        },
+        "condition": {
+          "type": "string",
+          "description": "JMESPath condition for conditional edges"
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label for the edge"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority for condition evaluation order"
+        }
+      }
+    },
+    "SubAgent": {
+      "type": "object",
+      "description": "Sub-agent configuration",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "endpoint"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "instanceId": {
+          "type": "string"
+        },
+        "phtnAgentId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "TRANSFORMER",
+            "VALIDATOR",
+            "RETRIEVER",
+            "GENERATOR",
+            "HUMAN_IN_THE_LOOP",
+            "AGGREGATOR",
+            "RECOMMENDER",
+            "RAG",
+            "OBSERVER"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "CUSTOM",
+            "OPENAI",
+            "ANTHROPIC",
+            "AZURE_OPENAI",
+            "GOOGLE",
+            "AWS_BEDROCK"
+          ]
+        },
+        "llmConfig": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "maxTokens": {
+              "type": "integer"
+            }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "invokedCapability": {
+          "type": "object",
+          "properties": {
+            "capabilityId": {
+              "type": "string"
+            },
+            "skillId": {
+              "type": "string"
+            }
+          }
+        },
+        "endpoint": {
+          "type": "object",
+          "required": [
+            "type",
+            "url"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "REST_API",
+                "GRPC",
+                "WEBSOCKET",
+                "JSON_RPC"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "HTTP headers"
+            },
+            "timeout": {
+              "type": "integer"
+            }
+          }
+        },
+        "authentication": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "API_KEY",
+                "BEARER_TOKEN",
+                "BASIC",
+                "OAUTH2",
+                "MTLS",
+                "AWS_IAM",
+                "AZURE_AD",
+                "GCP_IAM"
+              ]
+            },
+            "credentialSource": {
+              "type": "string",
+              "enum": [
+                "ENV_VAR",
+                "SECRET_MANAGER",
+                "VAULT",
+                "CONFIG"
+              ]
+            },
+            "credentialPath": {
+              "type": "string"
+            },
+            "headerName": {
+              "type": "string"
+            }
+          }
+        },
+        "inputSchema": {
+          "$ref": "#/definitions/ContentEnvelope"
+        },
+        "outputSchema": {
+          "$ref": "#/definitions/ContentEnvelope"
+        },
+        "configuration": {
+          "type": "object",
+          "properties": {
+            "priority": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "degradationTier": {
+              "type": "integer"
+            },
+            "sequenceOrder": {
+              "type": "integer"
+            },
+            "parallelGroup": {
+              "type": "string"
+            },
+            "aiEnablers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "isHumanInTheLoop": {
+              "type": "boolean"
+            },
+            "hitlConfig": {
+              "$ref": "#/definitions/HitlConfiguration"
+            },
+            "canTriggerStop": {
+              "type": "boolean"
+            },
+            "stopConditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "canTriggerOutreach": {
+              "type": "boolean"
+            }
+          }
+        },
+        "healthCheck": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "endpoint": {
+              "type": "string"
+            },
+            "intervalSeconds": {
+              "type": "integer"
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "FileProcessing": {
+      "type": "object",
+      "description": "Configuration for automated file extraction and preprocessing. Defines how uploaded archives (ZIP, TAR) are extracted into structured source arrays for agent consumption.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether file processing is enabled for this orchestration",
+          "default": false
+        },
+        "extractionRules": {
+          "type": "array",
+          "description": "Rules for extracting files from uploaded archives into structured input fields",
+          "items": {
+            "type": "object",
+            "required": [
+              "inputField",
+              "type",
+              "targetField"
+            ],
+            "properties": {
+              "inputField": {
+                "type": "string",
+                "description": "The input payload field containing the file path (e.g. project_file)"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ZIP_ARCHIVE",
+                  "TAR_ARCHIVE",
+                  "TAR_GZ_ARCHIVE",
+                  "DIRECTORY",
+                  "SINGLE_FILE"
+                ],
+                "description": "The type of file/archive to process"
+              },
+              "targetField": {
+                "type": "string",
+                "description": "The state.input field to populate with extracted content (e.g. smalltalk_sources)"
+              },
+              "fileExtensions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "File extensions to include (e.g. [\".st\", \".cs\"]). Empty means all files."
+              },
+              "excludePatterns": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Glob patterns to exclude (e.g. [\"__MACOSX/**\", \".git/**\"])"
+              },
+              "encoding": {
+                "type": "string",
+                "default": "utf-8",
+                "description": "Character encoding for text file content"
+              },
+              "maxFileSizeMb": {
+                "type": "number",
+                "default": 50,
+                "description": "Maximum individual file size in MB to extract"
+              },
+              "maxTotalSizeMb": {
+                "type": "number",
+                "default": 500,
+                "description": "Maximum total extracted content size in MB"
+              },
+              "outputFormat": {
+                "type": "string",
+                "enum": [
+                  "FILENAME_CONTENT_ARRAY",
+                  "FILE_REFERENCE_ARRAY",
+                  "FLAT_CONTENT"
+                ],
+                "default": "FILENAME_CONTENT_ARRAY",
+                "description": "Output format: FILENAME_CONTENT_ARRAY produces [{filename, content}], FILE_REFERENCE_ARRAY produces [{filename, path}], FLAT_CONTENT concatenates all content"
+              }
+            }
+          }
+        },
+        "projectMetadataExtraction": {
+          "type": "object",
+          "description": "Configuration for extracting project metadata from the archive structure",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false,
+              "description": "Whether to extract project metadata"
+            },
+            "targetField": {
+              "type": "string",
+              "default": "project_metadata",
+              "description": "State field to store extracted metadata"
+            },
+            "detectFrameworks": {
+              "type": "boolean",
+              "default": true,
+              "description": "Detect frameworks from file names and content patterns"
+            },
+            "detectTestSuites": {
+              "type": "boolean",
+              "default": true,
+              "description": "Detect test suites and test file patterns"
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "description": "Schema version",
+      "const": "12.0.0"
+    },
+    "workflowId": {
+      "type": "string",
+      "description": "Unique workflow identifier"
+    },
+    "orchestrationMetadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string"
+        },
+        "domainId": {
+          "type": "string"
+        },
+        "teamId": {
+          "type": "string"
+        }
+      }
+    },
+    "ioTypeRegistry": {
+      "type": "object",
+      "description": "Content type to MIME type mapping (40 types in 10 categories)",
+      "properties": {
+        "primitives": {
+          "type": "object",
+          "description": "Primitive content types (TEXT, NUMBER, BOOLEAN, NULL)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MIME types for this content type"
+          }
+        },
+        "structured": {
+          "type": "object",
+          "description": "Structured content types (JSON_OBJECT, JSON_ARRAY, TABLE, SCHEMA_INSTANCE, CONTEXT_ENVELOPE, NBA_RESPONSE, KNOWLEDGE_RESULT, CHANNEL_RESPONSE)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MIME types for this content type"
+          }
+        },
+        "richContent": {
+          "type": "object",
+          "description": "Rich content types (MARKDOWN, HTML, AUDIO, PDF, IMAGE, VIDEO, EXCEL, CHART, CODE, AGENT_SCRIPT)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MIME types for this content type"
+          }
+        },
+        "binary": {
+          "type": "object",
+          "description": "Binary content types (BINARY_BLOB, FILE_REFERENCE, ARTIFACT, ATTACHMENT)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MIME types for this content type"
+          }
+        },
+        "streaming": {
+          "type": "object",
+          "description": "Streaming content types (STREAM_CHUNK, SSE_EVENT, DELTA)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MIME types for this content type"
+          }
+        },
+        "reference": {
+          "type": "object",
+          "description": "Reference content types (ENTITY_REFERENCE, AGENT_REFERENCE, RESOURCE_LOCATOR, URI, CUSTOMER_REFERENCE)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MIME types for this content type"
+          }
+        },
+        "special": {
+          "type": "object",
+          "description": "Special content types (TOOL_CALL, TOOL_RESULT, ERROR, METADATA, HUMAN_INPUT_REQUEST, HUMAN_APPROVAL_REQUEST)",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "MIME types for this content type"
+          }
+        }
+      }
+    },
+    "superAgent": {
+      "type": "object",
+      "description": "Super-agent (orchestrator) configuration",
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "instanceId": {
+          "type": "string"
+        },
+        "phtnAgentId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "ORCHESTRATOR"
+        },
+        "orchestrationPattern": {
+          "type": "string",
+          "enum": [
+            "SEQUENTIAL",
+            "PARALLEL",
+            "HIERARCHICAL",
+            "MIXED"
+          ]
+        },
+        "runtime": {
+          "type": "object",
+          "description": "Runtime configuration for the super-agent",
+          "properties": {
+            "framework": {
+              "type": "string",
+              "enum": [
+                "LANGGRAPH",
+                "LANGCHAIN",
+                "AUTOGEN",
+                "CREWAI",
+                "CUSTOM"
+              ],
+              "description": "Orchestration framework"
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "PYTHON",
+                "JAVA",
+                "TYPESCRIPT",
+                "GO"
+              ],
+              "description": "Programming language"
+            },
+            "version": {
+              "type": "string",
+              "description": "Language version"
+            },
+            "entrypoint": {
+              "type": "string",
+              "description": "Application entrypoint file"
+            },
+            "dependencies": {
+              "type": "object",
+              "description": "Package dependencies with version constraints",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "authentication": {
+          "type": "object",
+          "description": "Super-agent authentication configuration",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "API_KEY",
+                "BEARER_TOKEN",
+                "BASIC",
+                "OAUTH2",
+                "MTLS",
+                "AWS_IAM",
+                "AZURE_AD",
+                "GCP_IAM"
+              ]
+            },
+            "credentialSource": {
+              "type": "string",
+              "enum": [
+                "ENV_VAR",
+                "SECRET_MANAGER",
+                "VAULT",
+                "CONFIG"
+              ]
+            },
+            "credentialPath": {
+              "type": "string"
+            },
+            "refreshStrategy": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "ON_EXPIRY",
+                "PERIODIC"
+              ],
+              "default": "NONE"
+            }
+          }
+        },
+        "costTracking": {
+          "type": "object",
+          "description": "Super-agent level cost tracking",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "budgetLimits": {
+              "type": "object",
+              "properties": {
+                "maxCostPerRequest": {
+                  "type": "number",
+                  "description": "Max cost per request in USD"
+                },
+                "maxCostPerDay": {
+                  "type": "number",
+                  "description": "Max daily cost in USD"
+                },
+                "maxTokensPerRequest": {
+                  "type": "integer",
+                  "description": "Max tokens per request"
+                },
+                "warningThreshold": {
+                  "type": "number",
+                  "description": "Warning threshold as fraction (0-1)",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "trackByContentType": {
+              "type": "boolean",
+              "default": true
+            },
+            "trackByAgent": {
+              "type": "boolean",
+              "default": true
+            },
+            "trackByChannel": {
+              "type": "boolean",
+              "default": false,
+              "description": "Track costs per channel (NEW in v12)"
+            }
+          }
+        },
+        "artifactConfig": {
+          "type": "object",
+          "description": "Super-agent artifact configuration",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "types": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/ContentType"
+              },
+              "description": "Allowed artifact content types"
+            },
+            "maxCount": {
+              "type": "integer",
+              "description": "Max artifacts per execution"
+            },
+            "maxTotalSize": {
+              "type": "string",
+              "description": "Max total artifact size (e.g., '50MB')"
+            },
+            "storageBackend": {
+              "type": "string",
+              "description": "Storage backend (LOCAL, S3, GCS, AZURE_BLOB)"
+            },
+            "lifecycle": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "defaultTtlSeconds": {
+                  "type": "integer",
+                  "default": 86400
+                },
+                "expiryWarningThreshold": {
+                  "type": "number",
+                  "description": "Fraction of TTL remaining to warn"
+                },
+                "cleanupIntervalSeconds": {
+                  "type": "integer",
+                  "default": 3600
+                },
+                "maxArtifactsPerExecution": {
+                  "type": "integer",
+                  "default": 50
+                },
+                "useRedisRegistry": {
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "description": "Use Redis for artifact registry"
+                }
+              }
+            }
+          }
+        },
+        "configuration": {
+          "type": "object",
+          "description": "Super-agent operational configuration",
+          "properties": {
+            "maxConcurrentSubAgents": {
+              "type": "integer",
+              "description": "Max sub-agents running concurrently"
+            },
+            "timeout": {
+              "type": "integer",
+              "description": "Overall timeout in seconds"
+            },
+            "maxStepsPerRequest": {
+              "type": "integer",
+              "description": "Max workflow steps per request"
+            },
+            "retryPolicy": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "maxRetries": {
+                  "type": "integer",
+                  "default": 3
+                },
+                "backoffStrategy": {
+                  "type": "string",
+                  "enum": [
+                    "FIXED",
+                    "LINEAR",
+                    "EXPONENTIAL"
+                  ],
+                  "default": "EXPONENTIAL"
+                },
+                "initialDelayMs": {
+                  "type": "integer",
+                  "default": 200
+                },
+                "maxDelayMs": {
+                  "type": "integer",
+                  "default": 2000
+                },
+                "retryableErrors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Error types that should trigger retry"
+                }
+              }
+            },
+            "circuitBreaker": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "failureThreshold": {
+                  "type": "integer",
+                  "default": 3
+                },
+                "successThreshold": {
+                  "type": "integer",
+                  "default": 2
+                },
+                "timeoutSeconds": {
+                  "type": "integer",
+                  "default": 30
+                },
+                "halfOpenMaxCalls": {
+                  "type": "integer",
+                  "default": 1
+                }
+              }
+            },
+            "logging": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "DEBUG",
+                    "INFO",
+                    "WARN",
+                    "ERROR"
+                  ],
+                  "default": "INFO"
+                },
+                "structured": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "destination": {
+                  "type": "string",
+                  "enum": [
+                    "STDOUT",
+                    "FILE",
+                    "REMOTE"
+                  ],
+                  "default": "STDOUT"
+                },
+                "includePII": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            },
+            "monitoring": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "metricsEndpoint": {
+                  "type": "string",
+                  "default": "/metrics"
+                },
+                "tracing": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "provider": {
+                      "type": "string",
+                      "enum": [
+                        "OPENTELEMETRY",
+                        "JAEGER",
+                        "ZIPKIN",
+                        "DATADOG"
+                      ],
+                      "default": "OPENTELEMETRY"
+                    },
+                    "samplingRate": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "default": 1.0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "resources": {
+          "type": "object",
+          "description": "Resource allocation for the super-agent",
+          "properties": {
+            "cpu": {
+              "type": "string",
+              "description": "CPU request (e.g., '2000m')"
+            },
+            "memory": {
+              "type": "string",
+              "description": "Memory request (e.g., '4Gi')"
+            },
+            "cpuLimit": {
+              "type": "string",
+              "description": "CPU limit (e.g., '4000m')"
+            },
+            "memoryLimit": {
+              "type": "string",
+              "description": "Memory limit (e.g., '8Gi')"
+            }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "description": "Environment variables for the super-agent",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "subAgents": {
+      "type": "array",
+      "description": "List of sub-agents",
+      "items": {
+        "$ref": "#/definitions/SubAgent"
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "description": "Workflow definition",
+      "required": [
+        "id",
+        "name",
+        "entryPoint",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "entryPoint": {
+          "type": "string"
+        },
+        "exitPoint": {
+          "type": "string"
+        },
+        "globalState": {
+          "type": "object",
+          "description": "Global state variables initialized at workflow start",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkflowNode"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkflowEdge"
+          }
+        }
+      }
+    },
+    "handoffStrategy": {
+      "type": "object",
+      "description": "Agent handoff configuration",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "SEQUENTIAL",
+            "PARALLEL",
+            "MIXED"
+          ]
+        },
+        "dataFlow": {
+          "type": "string",
+          "enum": [
+            "PASSTHROUGH",
+            "ACCUMULATE",
+            "TRANSFORM"
+          ]
+        },
+        "deltaHandling": {
+          "type": "object",
+          "description": "Delta/incremental update handling between agents",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "format": {
+              "$ref": "#/definitions/DeltaFormat"
+            },
+            "maxDeltaSize": {
+              "type": "integer",
+              "description": "Max delta payload size in bytes"
+            },
+            "conflictResolution": {
+              "type": "string",
+              "enum": [
+                "LAST_WRITE_WINS",
+                "MERGE",
+                "REJECT"
+              ],
+              "default": "LAST_WRITE_WINS"
+            }
+          }
+        },
+        "contextPropagation": {
+          "type": "object",
+          "description": "Context propagation between agents",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "propagateHeaders": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "HTTP headers to propagate between agents"
+            },
+            "propagateContext": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Context keys to propagate between agents"
+            }
+          }
+        },
+        "stateSharing": {
+          "type": "object",
+          "description": "Shared state configuration between agents",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "default": 3600,
+              "description": "Shared state TTL"
+            },
+            "shareKeys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "State keys to share between agents"
+            }
+          }
+        },
+        "errorPropagation": {
+          "type": "object",
+          "description": "Error propagation strategy between agents",
+          "properties": {
+            "propagateErrors": {
+              "type": "boolean",
+              "default": true
+            },
+            "stopOnFirstError": {
+              "type": "boolean",
+              "default": false
+            },
+            "enableSagaCompensation": {
+              "type": "boolean",
+              "default": false,
+              "description": "Enable SAGA pattern compensation on failure"
+            },
+            "compensationTimeout": {
+              "type": "integer",
+              "description": "Timeout for compensation actions in seconds"
+            }
+          }
+        }
+      }
+    },
+    "stateManagement": {
+      "type": "object",
+      "description": "State persistence configuration",
+      "properties": {
+        "persistenceStrategy": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "CHECKPOINT",
+            "FULL"
+          ]
+        },
+        "checkpointFrequency": {
+          "type": "string",
+          "enum": [
+            "NEVER",
+            "AFTER_EACH_NODE",
+            "ON_HITL",
+            "ON_ERROR"
+          ]
+        },
+        "storageBackend": {
+          "type": "string",
+          "description": "Storage backend type (MEMORY, REDIS, POSTGRESQL)"
+        },
+        "postgresql": {
+          "type": "object",
+          "description": "PostgreSQL state storage configuration",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "host": {
+              "type": "string",
+              "description": "PostgreSQL host"
+            },
+            "port": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "PostgreSQL port",
+              "default": 5432
+            },
+            "database": {
+              "type": "string",
+              "description": "Database name"
+            },
+            "table": {
+              "type": "string",
+              "description": "Table name for checkpoints"
+            },
+            "user": {
+              "type": "string",
+              "description": "Database user"
+            },
+            "password": {
+              "type": "string",
+              "description": "Database password (use env var reference)"
+            },
+            "sslMode": {
+              "type": "string",
+              "enum": [
+                "disable",
+                "require",
+                "verify-ca",
+                "verify-full"
+              ],
+              "default": "disable"
+            },
+            "poolSize": {
+              "type": "integer",
+              "default": 5,
+              "description": "Connection pool size"
+            }
+          }
+        },
+        "redis": {
+          "type": "object",
+          "description": "Redis state storage configuration",
+          "properties": {
+            "enabled": {
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "default": false
+            },
+            "connectionMode": {
+              "type": "string",
+              "enum": [
+                "STANDALONE",
+                "SENTINEL",
+                "CLUSTER"
+              ],
+              "default": "STANDALONE"
+            },
+            "host": {
+              "type": "string",
+              "description": "Redis host"
+            },
+            "port": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "Redis port",
+              "default": 6379
+            },
+            "password": {
+              "type": "string",
+              "description": "Redis password (use env var reference)"
+            },
+            "database": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "Redis database number",
+              "default": 0
+            },
+            "keyPrefix": {
+              "type": "string",
+              "description": "Key prefix for namespacing",
+              "default": "phtn:workflow:"
+            },
+            "connectionPool": {
+              "type": "object",
+              "properties": {
+                "maxConnections": {
+                  "type": "integer",
+                  "default": 10
+                },
+                "minIdleConnections": {
+                  "type": "integer",
+                  "default": 2
+                },
+                "connectionTimeoutMs": {
+                  "type": "integer",
+                  "default": 3000
+                }
+              }
+            },
+            "sentinel": {
+              "type": "object",
+              "description": "Redis Sentinel configuration",
+              "properties": {
+                "masterName": {
+                  "type": "string"
+                },
+                "sentinelHosts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ttlSeconds": {
+          "type": "integer"
+        },
+        "lifecycleStates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "initialState": {
+          "type": "string"
+        }
+      }
+    },
+    "artifactStorage": {
+      "type": "object",
+      "description": "Artifact storage configuration",
+      "properties": {
+        "backend": {
+          "type": "string",
+          "description": "Storage backend type",
+          "enum": [
+            "LOCAL",
+            "S3",
+            "GCS",
+            "AZURE_BLOB"
+          ]
+        },
+        "local": {
+          "type": "object",
+          "description": "Local storage configuration",
+          "properties": {
+            "basePath": {
+              "type": "string",
+              "description": "Local filesystem path for artifacts"
+            },
+            "baseUrl": {
+              "type": "string",
+              "description": "Base URL for serving artifacts"
+            }
+          }
+        },
+        "s3": {
+          "type": "object",
+          "description": "AWS S3 storage configuration",
+          "properties": {
+            "bucket": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "prefix": {
+              "type": "string"
+            },
+            "endpoint": {
+              "type": "string",
+              "description": "Custom endpoint for S3-compatible storage"
+            }
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "description": "Artifact lifecycle management",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "defaultTtlSeconds": {
+              "type": "integer",
+              "default": 86400
+            },
+            "expiryWarningThreshold": {
+              "type": "number",
+              "description": "Fraction of TTL remaining to warn"
+            },
+            "cleanupIntervalSeconds": {
+              "type": "integer",
+              "default": 3600
+            },
+            "maxArtifactsPerExecution": {
+              "type": "integer",
+              "default": 50
+            },
+            "useRedisRegistry": {
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "description": "Use Redis for artifact registry tracking"
+            }
+          }
+        }
+      }
+    },
+    "costTracking": {
+      "type": "object",
+      "description": "Cost tracking configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "budgetLimits": {
+          "type": "object",
+          "properties": {
+            "maxCostPerRequest": {
+              "type": "number",
+              "description": "Max cost per request in USD"
+            },
+            "maxCostPerDay": {
+              "type": "number",
+              "description": "Max daily cost in USD"
+            },
+            "maxTokensPerRequest": {
+              "type": "integer",
+              "description": "Max tokens per request"
+            },
+            "warningThreshold": {
+              "type": "number",
+              "description": "Warning threshold as fraction (0-1)",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "trackByContentType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Track costs per content type"
+        },
+        "trackByAgent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Track costs per agent"
+        },
+        "trackByChannel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Track costs per channel (NEW in v12)"
+        },
+        "pricingModels": {
+          "type": "object",
+          "description": "Pricing model per content type",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "$ref": "#/definitions/PricingModel"
+              },
+              "costPerUnit": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "description": "Deployment configuration",
+      "properties": {
+        "environment": {
+          "type": "string",
+          "enum": [
+            "development",
+            "qa",
+            "staging",
+            "production"
+          ],
+          "description": "Deployment environment"
+        },
+        "replicas": {
+          "type": "integer",
+          "default": 1,
+          "description": "Number of replicas"
+        },
+        "scaling": {
+          "type": "object",
+          "description": "Auto-scaling configuration",
+          "properties": {
+            "minReplicas": {
+              "type": "integer",
+              "default": 1
+            },
+            "maxReplicas": {
+              "type": "integer",
+              "default": 3
+            },
+            "targetCPUUtilization": {
+              "type": "integer",
+              "description": "Target CPU utilization percentage"
+            },
+            "targetMemoryUtilization": {
+              "type": "integer",
+              "description": "Target memory utilization percentage"
+            }
+          }
+        },
+        "healthChecks": {
+          "type": "object",
+          "description": "Kubernetes-style health check configuration",
+          "properties": {
+            "liveness": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "default": "/health/live"
+                },
+                "initialDelaySeconds": {
+                  "type": "integer",
+                  "default": 5
+                },
+                "periodSeconds": {
+                  "type": "integer",
+                  "default": 10
+                },
+                "timeoutSeconds": {
+                  "type": "integer",
+                  "default": 3
+                },
+                "failureThreshold": {
+                  "type": "integer",
+                  "default": 3
+                }
+              }
+            },
+            "readiness": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "default": "/health/ready"
+                },
+                "initialDelaySeconds": {
+                  "type": "integer",
+                  "default": 3
+                },
+                "periodSeconds": {
+                  "type": "integer",
+                  "default": 5
+                },
+                "timeoutSeconds": {
+                  "type": "integer",
+                  "default": 3
+                },
+                "failureThreshold": {
+                  "type": "integer",
+                  "default": 3
+                }
+              }
+            }
+          }
+        },
+        "containerImage": {
+          "type": "string",
+          "description": "Docker image reference"
+        },
+        "namespace": {
+          "type": "string",
+          "description": "Kubernetes namespace"
+        }
+      }
+    },
+    "observability": {
+      "type": "object",
+      "description": "Observability configuration (OTEL instrumentation, metrics, logging, tracing, alerts)",
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "description": "Metrics collection configuration",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "contentTypeMetrics": {
+              "type": "boolean",
+              "default": true,
+              "description": "Track metrics per content type"
+            },
+            "costMetrics": {
+              "type": "boolean",
+              "default": true,
+              "description": "Track cost metrics"
+            },
+            "artifactMetrics": {
+              "type": "boolean",
+              "default": false,
+              "description": "Track artifact metrics"
+            },
+            "channelMetrics": {
+              "type": "boolean",
+              "default": false,
+              "description": "Track metrics per channel (NEW in v12)"
+            },
+            "customMetrics": {
+              "type": "array",
+              "description": "Custom metric definitions",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Metric name"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "COUNTER",
+                      "GAUGE",
+                      "HISTOGRAM",
+                      "SUMMARY"
+                    ],
+                    "description": "Metric type"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "labels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Metric label names"
+                  },
+                  "buckets": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "Histogram bucket boundaries"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "logging": {
+          "type": "object",
+          "description": "Logging configuration",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "DEBUG",
+                "INFO",
+                "WARN",
+                "ERROR"
+              ],
+              "default": "INFO"
+            },
+            "includeAgentLogs": {
+              "type": "boolean",
+              "default": true
+            },
+            "logContentTypes": {
+              "type": "boolean",
+              "default": true
+            },
+            "logCosts": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "tracing": {
+          "type": "object",
+          "description": "Distributed tracing configuration (OpenTelemetry)",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "samplingRate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 1.0
+            },
+            "contentTypeSpans": {
+              "type": "boolean",
+              "default": true,
+              "description": "Create spans per content type"
+            },
+            "artifactSpans": {
+              "type": "boolean",
+              "default": false,
+              "description": "Create spans for artifact operations"
+            },
+            "costSpans": {
+              "type": "boolean",
+              "default": true,
+              "description": "Create spans for cost tracking"
+            },
+            "exporterEndpoint": {
+              "type": "string",
+              "description": "OTLP exporter endpoint"
+            },
+            "serviceName": {
+              "type": "string",
+              "description": "Service name for tracing"
+            }
+          }
+        },
+        "alerts": {
+          "type": "array",
+          "description": "Alert rule definitions",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "condition",
+              "severity"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Alert rule name"
+              },
+              "condition": {
+                "type": "string",
+                "description": "Alert condition expression"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning",
+                  "critical"
+                ],
+                "description": "Alert severity level"
+              },
+              "channel": {
+                "type": "string",
+                "description": "Notification channel"
+              },
+              "cooldownSeconds": {
+                "type": "integer",
+                "description": "Cooldown between repeated alerts"
+              }
+            }
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "description": "Security configuration",
+      "properties": {
+        "rbac": {
+          "type": "object",
+          "description": "Role-based access control",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "roles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "role",
+                  "permissions"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "description": "Role name"
+                  },
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Permissions granted to this role ('*' for all)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dataProtection": {
+          "type": "object",
+          "description": "Data protection and privacy configuration",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "piiHandling": {
+              "type": "string",
+              "enum": [
+                "MASKED",
+                "ENCRYPTED",
+                "REMOVED",
+                "NONE"
+              ],
+              "default": "MASKED",
+              "description": "How PII is handled in logs and storage"
+            },
+            "noPiiLogging": {
+              "type": "boolean",
+              "default": true,
+              "description": "Prevent PII from appearing in logs"
+            },
+            "encryptionAtRest": {
+              "type": "boolean",
+              "default": false
+            },
+            "encryptionInTransit": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "auditLogging": {
+          "type": "object",
+          "description": "Audit logging configuration",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "retentionDays": {
+              "type": "integer",
+              "default": 365,
+              "description": "Audit log retention in days"
+            },
+            "includePayloads": {
+              "type": "boolean",
+              "default": false,
+              "description": "Include request/response payloads in audit"
+            }
+          }
+        },
+        "rateLimiting": {
+          "type": "object",
+          "description": "Rate limiting configuration",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "maxRequestsPerMinute": {
+              "type": "integer"
+            },
+            "maxRequestsPerHour": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "testScenarios": {
+      "type": "array",
+      "description": "Test scenario configurations (NEW in v8)",
+      "items": {
+        "$ref": "#/definitions/TestScenario"
+      }
+    },
+    "chatInterface": {
+      "type": "object",
+      "description": "Chat/NLP interface configuration with config-driven governance, intent classification, mock data, and response templates (Enhanced in v9)",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Chat API endpoint path",
+          "default": "/api/chat"
+        },
+        "nlpConfig": {
+          "type": "object",
+          "description": "NLP configuration including intent detection, keywords, scoring, and action mapping (Enhanced in v9)",
+          "properties": {
+            "intentDetection": {
+              "type": "string",
+              "enum": [
+                "RULE_BASED",
+                "ML_BASED",
+                "LLM_BASED"
+              ],
+              "default": "RULE_BASED"
+            },
+            "llmConfig": {
+              "type": "object",
+              "description": "LLM configuration for LLM_BASED intent detection (NEW in v9)",
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "enum": [
+                    "ollama",
+                    "openai",
+                    "anthropic",
+                    "azure_openai",
+                    "google"
+                  ],
+                  "description": "LLM provider"
+                },
+                "baseUrl": {
+                  "type": "string",
+                  "description": "LLM API base URL"
+                },
+                "model": {
+                  "type": "string",
+                  "description": "Model name/identifier"
+                },
+                "temperature": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "description": "Sampling temperature"
+                },
+                "maxTokens": {
+                  "type": "integer",
+                  "description": "Max tokens for response"
+                },
+                "timeoutSeconds": {
+                  "type": "integer",
+                  "description": "Request timeout in seconds"
+                },
+                "fallbackToRuleBased": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "Fall back to rule-based if LLM fails"
+                },
+                "systemPrompt": {
+                  "type": "string",
+                  "description": "System prompt for intent classification"
+                }
+              }
+            },
+            "entityExtraction": {
+              "type": "boolean",
+              "default": true
+            },
+            "supportedIntents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "start_assessment",
+                "check_status",
+                "approve",
+                "reject",
+                "help",
+                "document_info"
+              ]
+            },
+            "intentKeywords": {
+              "type": "object",
+              "description": "Map of intent name to array of trigger keywords (NEW in v9)",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "intentScoring": {
+              "type": "object",
+              "description": "Scoring parameters for rule-based intent detection (NEW in v9)",
+              "properties": {
+                "baseScore": {
+                  "type": "number",
+                  "default": 0.5
+                },
+                "matchMultiplier": {
+                  "type": "number",
+                  "default": 0.15
+                },
+                "minConfidenceThreshold": {
+                  "type": "number",
+                  "default": 0.4
+                }
+              }
+            },
+            "actionMapping": {
+              "type": "object",
+              "description": "Map of intent to action configuration (NEW in v9)",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "requires_action": {
+                    "type": "boolean"
+                  },
+                  "target_system": {
+                    "type": "string"
+                  },
+                  "action_type": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "entityPatterns": {
+              "type": "object",
+              "description": "Regex patterns for entity extraction (NEW in v9)",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "pattern": {
+                    "type": "string",
+                    "description": "Regex pattern"
+                  },
+                  "minLength": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "governance": {
+          "type": "object",
+          "description": "Governance configuration for toxicity detection, PII masking, and kill switch (NEW in v9)",
+          "properties": {
+            "toxicity": {
+              "type": "object",
+              "properties": {
+                "severeKeywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Keywords that trigger high toxicity score"
+                },
+                "mildKeywords": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Keywords that trigger moderate toxicity score"
+                },
+                "severeScore": {
+                  "type": "number",
+                  "default": 0.95
+                },
+                "mildScore": {
+                  "type": "number",
+                  "default": 0.6
+                },
+                "threshold": {
+                  "type": "number",
+                  "default": 0.5,
+                  "description": "Score below this is considered safe"
+                },
+                "killSwitchThreshold": {
+                  "type": "number",
+                  "default": 0.9
+                },
+                "maxViolations": {
+                  "type": "integer",
+                  "default": 3
+                }
+              }
+            },
+            "pii": {
+              "type": "object",
+              "description": "PII detection patterns",
+              "additionalProperties": {
+                "type": "string",
+                "description": "Regex pattern for PII type"
+              }
+            },
+            "responses": {
+              "type": "object",
+              "description": "Governance response templates",
+              "properties": {
+                "killSwitch": {
+                  "type": "string",
+                  "description": "Response when kill switch is activated"
+                },
+                "toxicityDeflection": {
+                  "type": "string",
+                  "description": "Response when toxicity is detected but below kill threshold"
+                },
+                "piiWarning": {
+                  "type": "string",
+                  "description": "Warning appended when PII is detected"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "type": "object",
+          "description": "Direct response templates for non-action intents (NEW in v9)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "helpConfig": {
+          "type": "object",
+          "description": "Help system configuration (NEW in v9)",
+          "properties": {
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Keywords that trigger help response"
+            },
+            "content": {
+              "type": "string",
+              "description": "Help response content (supports markdown)"
+            }
+          }
+        },
+        "mockData": {
+          "type": "object",
+          "description": "Mock data for simulated action execution per intent (NEW in v9)",
+          "additionalProperties": {
+            "type": "object",
+            "description": "Mock data object for a specific intent"
+          }
+        },
+        "responseTemplates": {
+          "type": "object",
+          "description": "Response format templates per intent with {placeholder} variables (NEW in v9)",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "governanceMode": {
+          "type": "string",
+          "enum": [
+            "LOCAL",
+            "REMOTE"
+          ],
+          "default": "LOCAL",
+          "description": "Governance execution mode (NEW in v12). LOCAL: keyword/regex-based checks from schema config. REMOTE: delegates to a real governance sub-agent via A2A JSON-RPC."
+        },
+        "governanceAgentId": {
+          "type": "string",
+          "description": "Sub-agent ID for REMOTE governance (must match a subAgents[].id). Required when governanceMode is REMOTE. (NEW in v12)"
+        },
+        "actionExecutionMode": {
+          "type": "string",
+          "enum": [
+            "LOCAL",
+            "REMOTE"
+          ],
+          "default": "LOCAL",
+          "description": "Action execution mode (NEW in v12). LOCAL: uses chatInterface.mockData for simulated responses. REMOTE: delegates to a real action sub-agent via A2A JSON-RPC."
+        },
+        "actionAgentId": {
+          "type": "string",
+          "description": "Sub-agent ID for REMOTE action execution (must match a subAgents[].id). Required when actionExecutionMode is REMOTE. (NEW in v12)"
+        },
+        "hitlViaChat": {
+          "type": "boolean",
+          "description": "Allow HITL approval/rejection via chat",
+          "default": true
+        },
+        "sessionManagement": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "default": 3600
+            },
+            "maxHistoryLength": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        }
+      }
+    },
+    "realTimeStatus": {
+      "type": "object",
+      "description": "Real-time workflow status streaming configuration (NEW in v8)",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "sseEndpoint": {
+          "type": "string",
+          "description": "SSE endpoint for status streaming",
+          "default": "/api/orchestration-status/stream"
+        },
+        "agentStatusEndpoint": {
+          "type": "string",
+          "description": "SSE endpoint for agent health status",
+          "default": "/api/agent-status/stream"
+        },
+        "pollingIntervalMs": {
+          "type": "integer",
+          "description": "Polling interval for status updates",
+          "default": 100
+        },
+        "trackNodeStatus": {
+          "type": "boolean",
+          "description": "Track individual node execution status",
+          "default": true
+        },
+        "trackHitlState": {
+          "type": "boolean",
+          "description": "Track HITL pending state",
+          "default": true
+        },
+        "nodeToAgentMapping": {
+          "type": "object",
+          "description": "Map node IDs to agent numbers for UI",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "slaConfiguration": {
+      "type": "object",
+      "description": "SLA configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "targets": {
+          "type": "object",
+          "description": "SLA target definitions",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "maxLatencyMs": {
+                "type": "integer",
+                "description": "Maximum acceptable latency in milliseconds"
+              },
+              "availability": {
+                "type": "number",
+                "description": "Target availability percentage (e.g., 99.9)",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "maxErrorRate": {
+                "type": "number",
+                "description": "Maximum acceptable error rate (0-1)",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "pauseOnHitl": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pause SLA timer during HITL waits"
+        },
+        "pauseOnOutreach": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pause SLA timer during outreach waits"
+        },
+        "breachAction": {
+          "type": "string",
+          "enum": [
+            "LOG",
+            "ALERT",
+            "ESCALATE",
+            "ABORT"
+          ],
+          "default": "ALERT",
+          "description": "Action to take on SLA breach"
+        }
+      }
+    },
+    "riskConfiguration": {
+      "type": "object",
+      "description": "Risk rating configuration",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "riskLevels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              },
+              "threshold": {
+                "type": "number",
+                "description": "Score threshold for this level"
+              },
+              "action": {
+                "type": "string",
+                "description": "Action to take at this risk level"
+              }
+            }
+          }
+        },
+        "factors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Risk factor name"
+              },
+              "weight": {
+                "type": "number",
+                "description": "Weight in risk calculation"
+              },
+              "condition": {
+                "type": "string",
+                "description": "JMESPath condition"
+              }
+            }
+          }
+        }
+      }
+    },
+    "latencyTargets": {
+      "type": "object",
+      "description": "End-to-end latency targets for pipeline stages",
+      "additionalProperties": {
+        "type": "string",
+        "description": "Latency target (e.g., '100ms', '500ms')"
+      }
+    },
+    "channelConfig": {
+      "type": "object",
+      "description": "Per-channel configuration for multi-channel response formatting, latency targets, and feature flags (NEW in v12)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "responseFormat": {
+            "type": "string",
+            "description": "Response format for this channel (e.g., 'html_json', 'compact_json', 'tts_script', 'agent_script', 'json')"
+          },
+          "latencyTarget": {
+            "type": "string",
+            "description": "Latency target for this channel (e.g., '500ms', '200ms')"
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Feature flags enabled for this channel (e.g., 'interactive_widgets', 'push_notifications', 'dtmf_options')"
+          },
+          "maxResponseLength": {
+            "type": "integer",
+            "description": "Maximum response length in characters for this channel"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether this channel is enabled"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "labels": {
+          "type": "object",
+          "description": "Key-value labels for categorization and filtering",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "annotations": {
+          "type": "object",
+          "description": "Key-value annotations for additional context",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "documentation": {
+          "type": "object",
+          "description": "Documentation references",
+          "properties": {
+            "readme": {
+              "type": "string",
+              "description": "Inline README content (supports markdown)"
+            },
+            "architectureUrl": {
+              "type": "string",
+              "format": "uri",
+              "description": "Link to architecture documentation"
+            },
+            "apiDocsUrl": {
+              "type": "string",
+              "format": "uri",
+              "description": "Link to API documentation"
+            },
+            "runbookUrl": {
+              "type": "string",
+              "format": "uri",
+              "description": "Link to operational runbook"
+            }
+          }
+        }
+      }
+    },
+    "fileProcessing": {
+      "$ref": "#/definitions/FileProcessing",
+      "description": "Optional file processing configuration for extracting uploaded archives into structured agent inputs"
+    }
+  }
+}

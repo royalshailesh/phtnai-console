@@ -1,0 +1,275 @@
+@startuml KYS_LangGraph_State_Machine
+
+skinparam backgroundColor #FEFEFE
+skinparam roundcorner 10
+
+skinparam state {
+  BackgroundColor #E3F2FD
+}
+
+title **KYS LangGraph State Machine**\n**Conditional Routing & Human-in-the-Loop**
+
+[*] --> RequestReceived : New KYS Request
+
+state "Request Received" as RequestReceived #C8E6C9 {
+  state "Initialize KYS State" as Init
+  state "Set Request Type\n(Onboarding/Review)" as SetType
+  state "Set Request Source\n(CREW/Sourcing Hub)" as SetSource
+  Init --> SetType
+  SetType --> SetSource
+}
+
+RequestReceived --> Stream1
+
+state "Stream 1: Work Allocation" as Stream1 #E3F2FD {
+  state "Extract Request" as S1_1
+  state "Consolidate to CT" as S1_2
+  state "Assign Analyst" as S1_3
+  S1_1 --> S1_2
+  S1_2 --> S1_3
+}
+
+Stream1 --> Stream2
+
+state "Stream 2: Preliminary Checks" as Stream2 #E3F2FD {
+  state "Check Company ID" as S2_1
+  state "Compare with Registry" as S2_2
+  state "Info Match?" as S2_D1 #FFF9C4
+  state "Check Status" as S2_3
+  state "Status OK?" as S2_D2 #FFF9C4
+  state "Duplication Check" as S2_4
+  state "Duplicate?" as S2_D3 #FFF9C4
+  state "Determine DD Level" as S2_5
+  
+  S2_1 --> S2_2
+  S2_2 --> S2_D1
+  S2_D1 --> S2_3 : Match
+  S2_D1 --> OutreachRequired : Mismatch
+  S2_3 --> S2_D2
+  S2_D2 --> S2_4 : Active
+  S2_D2 --> StopKYS : Inactive/Liquidated
+  S2_4 --> S2_D3
+  S2_D3 --> S2_5 : No Duplicate
+  S2_D3 --> StopKYS : Duplicate Found
+}
+
+state "Outreach Required" as OutreachRequired #FFF9C4
+
+Stream2 --> Stream3 : Pass
+
+state "Stream 3: Data Collection" as Stream3 #FFF3E0 {
+  state "Determine Supplier Type" as S3_1
+  state "French/Non-French?" as S3_D1 #FFF9C4
+  
+  state "French Path" as FrenchPath {
+    state "Query Infogreffe" as FR_1
+    state "Query Ellipro/Provigis" as FR_2
+    state "Query Power BI" as FR_3
+    state "Check Stock Exchange" as FR_4
+    state "EDD: Collect UBO (INPI)" as FR_5
+    FR_1 --> FR_2
+    FR_2 --> FR_3
+    FR_3 --> FR_4
+    FR_4 --> FR_5 : EDD Only
+  }
+  
+  state "Non-French Path" as NonFrenchPath {
+    state "Check CRIO Matrix" as NF_1
+    state "Request via DDU/Manual" as NF_2
+    state "Query Power BI" as NF_3
+    state "Stock Exchange Check" as NF_4
+    state "EDD: Collect UBO (D&B)" as NF_5
+    NF_1 --> NF_2
+    NF_2 --> NF_3
+    NF_3 --> NF_4
+    NF_4 --> NF_5 : EDD Only
+  }
+  
+  state "Data Complete?" as S3_D2 #FFF9C4
+  
+  S3_1 --> S3_D1
+  S3_D1 --> FrenchPath : French
+  S3_D1 --> NonFrenchPath : Non-French
+  FrenchPath --> S3_D2
+  NonFrenchPath --> S3_D2
+}
+
+Stream3 --> DataComplete : Complete
+Stream3 --> OutreachRequired : Incomplete
+
+state "Stream 4: Outreach" as Stream4 #FCE4EC {
+  state "Generate Outreach" as S4_1
+  state "Send Request" as S4_2
+  state "Monitor Response" as S4_3
+  state "Response Type?" as S4_D1 #FFF9C4
+  state "Follow-up Sequence" as S4_4
+  state "Max Follow-ups?" as S4_D2 #FFF9C4
+  state "Check Active Contract" as S4_5
+  state "Contract Active?" as S4_D3 #FFF9C4
+  
+  S4_1 --> S4_2
+  S4_2 --> S4_3
+  S4_3 --> S4_D1
+  S4_D1 --> ResumeCollection : Complete
+  S4_D1 --> S4_1 : Incomplete
+  S4_D1 --> S4_4 : No Response
+  S4_4 --> S4_D2
+  S4_D2 --> S4_5 : Yes
+  S4_D2 --> S4_4 : No (Wait 7 days)
+  S4_5 --> S4_D3
+  S4_D3 --> S4_4 : Yes (Final Follow-up)
+  S4_D3 --> CancelKYS : No
+}
+
+OutreachRequired --> Stream4
+
+state "Resume Collection" as ResumeCollection #FFF9C4
+state "Data Complete" as DataComplete #FFF9C4
+state "Cancel KYS" as CancelKYS #FFCDD2
+
+ResumeCollection --> Stream3 : Resume
+DataComplete --> Stream5
+
+state "Stream 5: Document Analysis" as Stream5 #F3E5F5 {
+  state "Parse Documents" as S5_1
+  state "Identify Activity Risk\n(NAF Codes)" as S5_2
+  state "Calculate Dependency Rate" as S5_3
+  state "Analyze Legal Form" as S5_4
+  state "Identify LRs" as S5_5
+  state "LR is Entity?" as S5_D1 #FFF9C4
+  state "EDD Required?" as S5_D2 #FFF9C4
+  state "Check Parent Detention" as S5_6
+  state "Parent >50%?" as S5_D3 #FFF9C4
+  state "Check Parent Listing" as S5_7
+  state "Parent Listed?" as S5_D4 #FFF9C4
+  state "Analyze UBO" as S5_8
+  
+  S5_1 --> S5_2
+  S5_2 --> S5_3
+  S5_3 --> S5_4
+  S5_4 --> S5_5
+  S5_5 --> S5_D1
+  S5_D1 --> S5_5 : Yes (Repeat)
+  S5_D1 --> S5_D2 : No (Individuals Found)
+  S5_D2 --> S5_6 : EDD
+  S5_D2 --> AnalysisComplete : SDD
+  S5_6 --> S5_D3
+  S5_D3 --> S5_7 : Yes
+  S5_D3 --> AnalysisComplete : No
+  S5_7 --> S5_D4
+  S5_D4 --> AnalysisComplete : Yes
+  S5_D4 --> S5_8 : No
+  S5_8 --> AnalysisComplete
+}
+
+state "Analysis Complete" as AnalysisComplete #FFF9C4
+AnalysisComplete --> Stream6
+
+state "Stream 6: Screening" as Stream6 #FFEBEE {
+  state "CSR Exclusion Check" as S6_1
+  state "CSR Excluded?" as S6_D1 #FFF9C4
+  state "Ask Requester" as S6_2
+  state "Continue?" as S6_D2 #FFF9C4
+  state "Sanctions Screening (SRM)" as S6_3
+  state "Sanctions Hit?" as S6_D3 #FFF9C4
+  state "EDD/PEP Required?" as S6_D4 #FFF9C4
+  state "PEP Screening" as S6_4
+  state "NN Required?" as S6_D5 #FFF9C4
+  state "Negative News Screening" as S6_5
+  state "Materiality Decision" as S6_6
+  state "E&S Screening" as S6_7
+  
+  S6_1 --> S6_D1
+  S6_D1 --> S6_2 : Excluded
+  S6_D1 --> S6_3 : Not Excluded
+  S6_2 --> S6_D2
+  S6_D2 --> S6_3 : Continue
+  S6_D2 --> StopKYS : Stop
+  S6_3 --> S6_D3
+  S6_D3 --> HumanReview : Hit Found
+  S6_D3 --> S6_D4 : No Hit
+  S6_D4 --> S6_4 : Yes
+  S6_D4 --> S6_D5 : No
+  S6_4 --> S6_D5
+  S6_D5 --> S6_5 : Yes
+  S6_D5 --> S6_7 : No
+  S6_5 --> S6_6
+  S6_6 --> S6_7
+}
+
+state "Human Review" as HumanReview #E1BEE7
+
+HumanReview --> Stream6 : Resolved
+Stream6 --> Stream7
+
+state "Stream 7: Risk Calculation" as Stream7 #E8EAF6 {
+  state "Download SRSM Template" as S7_1
+  state "Input Data Points" as S7_2
+  state "Calculate Risk Score" as S7_3
+  state "Update Sourcing Hub" as S7_4
+  state "Upload Proofs & SRSM" as S7_5
+  state "CREW Request?" as S7_D1 #FFF9C4
+  state "Update CREW Status" as S7_6
+  state "Send Notification" as S7_7
+  
+  S7_1 --> S7_2
+  S7_2 --> S7_3
+  S7_3 --> S7_4
+  S7_4 --> S7_5
+  S7_5 --> S7_D1
+  S7_D1 --> S7_6 : Yes
+  S7_D1 --> S7_7 : No (SH only)
+  S7_6 --> S7_7
+}
+
+Stream7 --> KYSComplete
+
+state "KYS Complete" as KYSComplete #A5D6A7
+state "STOP KYS" as StopKYS #FFCDD2
+
+KYSComplete --> [*]
+StopKYS --> [*]
+CancelKYS --> [*]
+
+note right of Stream2
+  **Checkpoints:**
+  - After each decision node
+  - Before external API calls
+  - On human escalation
+end note
+
+note right of Stream4
+  **Timeout Config:**
+  - Follow-up interval: 7 days
+  - Max follow-ups: 4
+  - Total timeout: 28 days
+end note
+
+note right of Stream6
+  **Screening Priority:**
+  1. CSR Exclusion (7 min)
+  2. Sanctions (22 min)
+  3. PEP (27 min) - EDD only
+  4. NN (34 min) - if required
+  5. E&S (30 min)
+end note
+
+note left of HumanReview
+  **Human-in-the-Loop:**
+  - Complex mitigation
+  - Sanctions escalation
+  - Materiality decisions
+  - Inconsistency resolution
+end note
+
+legend right
+  |= State Type |= Color |= Description |
+  | Stream | Blue | Process Stream |
+  | Decision | Yellow | Routing Decision |
+  | Stop | Red | Process Termination |
+  | Human | Purple | Human Review Required |
+  | Start | Green | Entry Point |
+  | End | Green | Successful Completion |
+endlegend
+
+@enduml

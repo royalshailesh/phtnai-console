@@ -1,0 +1,209 @@
+@startuml KYS_Agent_Architecture
+
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle rectangle
+skinparam roundcorner 15
+
+title **KYS Multi-Agent Hierarchical Architecture**\n**LangGraph-based Orchestration**
+
+package "KYS Super Agent (Orchestrator)" as SuperAgent #E8EAF6 {
+  component "State Manager" as StateManager
+  component "Stream Router" as Router
+  component "Decision Engine" as DecisionEngine
+  component "Error Handler" as ErrorHandler
+  component "Human Escalation\nManager" as HumanEscalation
+  component "Audit Logger" as AuditLogger
+  
+  StateManager --> Router
+  Router --> DecisionEngine
+  DecisionEngine --> ErrorHandler
+  ErrorHandler --> HumanEscalation
+  StateManager --> AuditLogger
+}
+
+package "Sub-Agents" as SubAgents {
+  
+  package "Stream 1" #E8F5E9 {
+    component "Work Allocation\nAgent" as S1Agent
+    
+    component "CREW Monitor" as S1T1 #C8E6C9
+    component "Sourcing Hub API" as S1T2 #C8E6C9
+    component "SharePoint Upload" as S1T3 #C8E6C9
+    component "Analyst Matcher" as S1T4 #C8E6C9
+    
+    S1Agent --> S1T1
+    S1Agent --> S1T2
+    S1Agent --> S1T3
+    S1Agent --> S1T4
+  }
+  
+  package "Stream 2" #E3F2FD {
+    component "Preliminary Checks\nAgent" as S2Agent
+    
+    component "Registry Lookup" as S2T1 #BBDEFB
+    component "Data Comparator" as S2T2 #BBDEFB
+    component "Duplication Checker" as S2T3 #BBDEFB
+    component "DD Level Decider" as S2T4 #BBDEFB
+    
+    S2Agent --> S2T1
+    S2Agent --> S2T2
+    S2Agent --> S2T3
+    S2Agent --> S2T4
+  }
+  
+  package "Stream 3" #FFF3E0 {
+    component "Data Collection\nAgent" as S3Agent
+    
+    component "Infogreffe API" as S3T1 #FFE0B2
+    component "Ellipro API" as S3T2 #FFE0B2
+    component "Provigis API" as S3T3 #FFE0B2
+    component "D&B API" as S3T4 #FFE0B2
+    component "INPI API" as S3T5 #FFE0B2
+    component "Power BI Connector" as S3T6 #FFE0B2
+    
+    S3Agent --> S3T1
+    S3Agent --> S3T2
+    S3Agent --> S3T3
+    S3Agent --> S3T4
+    S3Agent --> S3T5
+    S3Agent --> S3T6
+  }
+  
+  package "Stream 4" #FCE4EC {
+    component "Outreach\nAgent" as S4Agent
+    
+    component "Outreach Generator" as S4T1 #F8BBD0
+    component "Email Sender" as S4T2 #F8BBD0
+    component "Response Monitor" as S4T3 #F8BBD0
+    component "Follow-up Scheduler" as S4T4 #F8BBD0
+    
+    S4Agent --> S4T1
+    S4Agent --> S4T2
+    S4Agent --> S4T3
+    S4Agent --> S4T4
+  }
+  
+  package "Stream 5" #F3E5F5 {
+    component "Document Analysis\nAgent" as S5Agent
+    
+    component "Document Parser\n(LLM)" as S5T1 #E1BEE7
+    component "NAF Code Analyzer" as S5T2 #E1BEE7
+    component "Dependency Calculator" as S5T3 #E1BEE7
+    component "LR Identifier\n(LLM)" as S5T4 #E1BEE7
+    component "UBO Analyzer\n(LLM)" as S5T5 #E1BEE7
+    component "Ownership Tracer" as S5T6 #E1BEE7
+    
+    S5Agent --> S5T1
+    S5Agent --> S5T2
+    S5Agent --> S5T3
+    S5Agent --> S5T4
+    S5Agent --> S5T5
+    S5Agent --> S5T6
+  }
+  
+  package "Stream 6" #FFEBEE {
+    component "Screening &\nMitigation Agent" as S6Agent
+    
+    component "CSR Exclusion\nChecker" as S6T1 #FFCDD2
+    component "SRM Connector" as S6T2 #FFCDD2
+    component "Dow Jones PEP" as S6T3 #FFCDD2
+    component "Dow Jones NN" as S6T4 #FFCDD2
+    component "Dow Jones E&S" as S6T5 #FFCDD2
+    component "Hit Analyzer\n(LLM)" as S6T6 #FFCDD2
+    component "False Positive\nFilter (ML)" as S6T7 #FFCDD2
+    
+    S6Agent --> S6T1
+    S6Agent --> S6T2
+    S6Agent --> S6T3
+    S6Agent --> S6T4
+    S6Agent --> S6T5
+    S6Agent --> S6T6
+    S6Agent --> S6T7
+  }
+  
+  package "Stream 7" #E8EAF6 {
+    component "Risk Calculation\nAgent" as S7Agent
+    
+    component "SRSM Calculator" as S7T1 #C5CAE9
+    component "Sourcing Hub\nUpdater" as S7T2 #C5CAE9
+    component "Document Packager" as S7T3 #C5CAE9
+    component "CREW Status\nUpdater" as S7T4 #C5CAE9
+    component "Notification Sender" as S7T5 #C5CAE9
+    
+    S7Agent --> S7T1
+    S7Agent --> S7T2
+    S7Agent --> S7T3
+    S7Agent --> S7T4
+    S7Agent --> S7T5
+  }
+}
+
+Router -[#2196F3,bold]-> S1Agent : Route
+Router -[#2196F3,bold]-> S2Agent : Route
+Router -[#2196F3,bold]-> S3Agent : Route
+Router -[#2196F3,bold]-> S4Agent : Route
+Router -[#2196F3,bold]-> S5Agent : Route
+Router -[#2196F3,bold]-> S6Agent : Route
+Router -[#2196F3,bold]-> S7Agent : Route
+
+S1Agent -[#4CAF50,dashed]-> S2Agent : State
+S2Agent -[#4CAF50,dashed]-> S3Agent : State
+S2Agent -[#FF9800,dashed]-> S4Agent : Outreach Trigger
+S3Agent -[#4CAF50,dashed]-> S5Agent : State
+S3Agent -[#FF9800,dashed]-> S4Agent : Outreach Trigger
+S4Agent -[#FF9800,dashed]-> S3Agent : Resume
+S5Agent -[#4CAF50,dashed]-> S6Agent : State
+S6Agent -[#4CAF50,dashed]-> S7Agent : State
+
+package "External Systems" as External #ECEFF1 {
+  database "CREW" as CREW
+  database "Sourcing Hub" as SH
+  database "SharePoint" as SharePoint
+  cloud "Registry APIs" as Registry
+  cloud "Dow Jones" as DowJones
+  cloud "SRM" as SRM
+  cloud "Power BI" as PowerBI
+}
+
+S1T1 --> CREW
+S1T2 --> SH
+S1T3 --> SharePoint
+S2T1 --> Registry
+S3T1 --> Registry
+S3T4 --> Registry
+S3T6 --> PowerBI
+S4T2 --> CREW
+S6T2 --> SRM
+S6T3 --> DowJones
+S6T4 --> DowJones
+S6T5 --> DowJones
+S7T2 --> SH
+S7T4 --> CREW
+
+package "Shared Infrastructure" as Infra #FFF9C4 {
+  database "PostgreSQL\n(State Store)" as Postgres
+  component "Redis\n(Cache)" as Redis
+  component "Kafka\n(Event Stream)" as Kafka
+  component "LangSmith\n(Observability)" as LangSmith
+}
+
+StateManager --> Postgres
+StateManager --> Redis
+AuditLogger --> Kafka
+SuperAgent --> LangSmith
+
+legend right
+  |= Component |= Purpose |
+  | Super Agent | Orchestration & State |
+  | Sub-Agents | Stream-specific logic |
+  | Tools | External integrations |
+  | LLM Tools | AI-powered extraction |
+  | ML Tools | ML-based classification |
+  
+  |= Arrow |= Meaning |
+  | Blue Solid | Routing |
+  | Green Dashed | State Flow |
+  | Orange Dashed | Outreach Loop |
+endlegend
+
+@enduml

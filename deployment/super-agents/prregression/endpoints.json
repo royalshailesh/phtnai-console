@@ -1,0 +1,12 @@
+{
+  "prregression-code_graph_builder-001": "http://oreilly-prregression-code-graph-builder:8080",
+  "code_graph_builder_agent": "http://oreilly-prregression-code-graph-builder:8080",
+  "prregression-feature_graph_builder-001": "http://oreilly-prregression-feature-graph-builder:8080",
+  "feature_graph_builder_agent": "http://oreilly-prregression-feature-graph-builder:8080",
+  "prregression-pr_diff_analyzer-001": "http://oreilly-prregression-pr-diff-analyzer:8080",
+  "pr_diff_analyzer_agent": "http://oreilly-prregression-pr-diff-analyzer:8080",
+  "prregression-regression_selector-001": "http://oreilly-prregression-regression-selector:8080",
+  "regression_selector_agent": "http://oreilly-prregression-regression-selector:8080",
+  "prregression-test_bank_builder-001": "http://oreilly-prregression-test-bank-builder:8080",
+  "test_bank_builder_agent": "http://oreilly-prregression-test-bank-builder:8080"
+}

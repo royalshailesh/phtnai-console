@@ -1,0 +1,2279 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://phtn.ai/schemas/orchestration/v8.0.0",
+  "title": "PHTNAI Multi-Agent Orchestration Schema v8.0",
+  "description": "Comprehensive schema for super-agent and sub-agent orchestration with: Enhanced X-PHTN-Agent-ID header (18 parts with AGENT-TYPE for Elasticsearch filtering), 32 standardized I/O types (added HUMAN_APPROVAL_REQUEST, EXCEL), multimodal content support, enhanced authentication (21 types), LangGraph-based hierarchical patterns, SAGA pattern, Redis/PostgreSQL state management, HITL with webhooks and chat-based approval, artifact lifecycle management (TTL, cleanup), delta/incremental updates (JSON Patch, JSON Merge Patch), cost tracking per content type, comprehensive OTEL instrumentation, and NEW: Chat/NLP interface support, test scenario configuration, real-time workflow status streaming via SSE",
+  "version": "8.0.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "workflowId",
+    "orchestrationMetadata",
+    "superAgent",
+    "subAgents",
+    "workflow",
+    "handoffStrategy",
+    "stateManagement"
+  ],
+  "definitions": {
+    "ContentType": {
+      "type": "string",
+      "description": "Standardized content type categories for agent I/O (32 types in 8 categories)",
+      "enum": [
+        "TEXT",
+        "NUMBER",
+        "BOOLEAN",
+        "NULL",
+        "JSON_OBJECT",
+        "JSON_ARRAY",
+        "TABLE",
+        "SCHEMA_INSTANCE",
+        "MARKDOWN",
+        "HTML",
+        "IMAGE",
+        "AUDIO",
+        "VIDEO",
+        "PDF",
+        "EXCEL",
+        "CHART",
+        "CODE",
+        "BINARY_BLOB",
+        "FILE_REFERENCE",
+        "ARTIFACT",
+        "ATTACHMENT",
+        "STREAM_CHUNK",
+        "SSE_EVENT",
+        "DELTA",
+        "ENTITY_REFERENCE",
+        "AGENT_REFERENCE",
+        "RESOURCE_LOCATOR",
+        "URI",
+        "TOOL_CALL",
+        "TOOL_RESULT",
+        "ERROR",
+        "METADATA",
+        "HUMAN_INPUT_REQUEST",
+        "HUMAN_APPROVAL_REQUEST"
+      ]
+    },
+    "MimeType": {
+      "type": "string",
+      "description": "Standard MIME types for content",
+      "examples": [
+        "application/json",
+        "text/plain",
+        "text/html",
+        "text/markdown",
+        "image/png",
+        "image/jpeg",
+        "image/gif",
+        "image/webp",
+        "image/svg+xml",
+        "audio/mpeg",
+        "audio/wav",
+        "audio/ogg",
+        "video/mp4",
+        "video/webm",
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/octet-stream",
+        "application/x-uri",
+        "text/event-stream"
+      ]
+    },
+    "ContentEncoding": {
+      "type": "string",
+      "description": "Content encoding format",
+      "enum": [
+        "utf-8",
+        "base64",
+        "gzip",
+        "gzip+base64",
+        "deflate",
+        "none"
+      ]
+    },
+    "AgentType": {
+      "type": "string",
+      "description": "Agent type for X-PHTN-Agent-ID header (v8 - position [7]). Used for Elasticsearch/Kibana filtering to distinguish orchestrator logs from worker agent logs.",
+      "enum": [
+        "SUPER-AGENT",
+        "SUB-AGENT"
+      ],
+      "examples": [
+        "SUPER-AGENT - Logs from the orchestrator/super-agent",
+        "SUB-AGENT - Logs from sub-agents invoked by the super-agent"
+      ]
+    },
+    "PhtnAgentIdFormat": {
+      "type": "object",
+      "description": "X-PHTN-Agent-ID header format v8 (18 parts) for distributed tracing and observability",
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "8.0",
+          "description": "Format version"
+        },
+        "format": {
+          "type": "string",
+          "description": "18-part pipe-delimited format",
+          "const": "<TENANT_GROUP>|<TENANT>|<DOMAIN>|<TEAM>|<PROJECT>|<USER>|<AGENT-TYPE>|<SUPER-AGENT-ID>|<SUB-AGENT-ID>|<SUPER-AGENT-INSTANCE-ID>|<SUB-AGENT-INSTANCE-ID>|<APP-NAME>|<ENVIRONMENT>|<CORRELATION-ID>|<TRACE-ID>|<SPAN-ID>|<AGENT_CAPABILITY>|<AGENT_SKILL>"
+        },
+        "positions": {
+          "type": "object",
+          "description": "Position map for each field",
+          "properties": {
+            "1": {
+              "const": "TENANT_GROUP",
+              "description": "Organization/tenant group"
+            },
+            "2": {
+              "const": "TENANT",
+              "description": "Tenant identifier"
+            },
+            "3": {
+              "const": "DOMAIN",
+              "description": "Business domain"
+            },
+            "4": {
+              "const": "TEAM",
+              "description": "Team identifier"
+            },
+            "5": {
+              "const": "PROJECT",
+              "description": "Project identifier"
+            },
+            "6": {
+              "const": "USER",
+              "description": "User/service account"
+            },
+            "7": {
+              "const": "AGENT-TYPE",
+              "description": "SUPER-AGENT or SUB-AGENT (NEW in v8)"
+            },
+            "8": {
+              "const": "SUPER-AGENT-ID",
+              "description": "Super-agent type ID from schema"
+            },
+            "9": {
+              "const": "SUB-AGENT-ID",
+              "description": "Sub-agent type ID (empty for super-agent logs)"
+            },
+            "10": {
+              "const": "SUPER-AGENT-INSTANCE-ID",
+              "description": "Super-agent instance ID from Platform UI"
+            },
+            "11": {
+              "const": "SUB-AGENT-INSTANCE-ID",
+              "description": "Sub-agent instance ID from Platform UI"
+            },
+            "12": {
+              "const": "APP-NAME",
+              "description": "Application name from request header"
+            },
+            "13": {
+              "const": "ENVIRONMENT",
+              "description": "development, qa, production"
+            },
+            "14": {
+              "const": "CORRELATION-ID",
+              "description": "Request correlation ID"
+            },
+            "15": {
+              "const": "TRACE-ID",
+              "description": "OpenTelemetry trace ID"
+            },
+            "16": {
+              "const": "SPAN-ID",
+              "description": "OpenTelemetry span ID"
+            },
+            "17": {
+              "const": "AGENT_CAPABILITY",
+              "description": "Capability being invoked"
+            },
+            "18": {
+              "const": "AGENT_SKILL",
+              "description": "Specific skill being invoked"
+            }
+          }
+        },
+        "elasticsearchQueries": {
+          "type": "object",
+          "description": "Example Elasticsearch queries for filtering by agent type",
+          "properties": {
+            "superAgentLogs": {
+              "const": "phtn_agent_id:*SUPER-AGENT*"
+            },
+            "subAgentLogs": {
+              "const": "phtn_agent_id:*SUB-AGENT*"
+            }
+          }
+        }
+      }
+    },
+    "DeltaFormat": {
+      "type": "string",
+      "description": "Delta/incremental update format (RFC 6902, RFC 7396)",
+      "enum": [
+        "JSON_PATCH",
+        "JSON_MERGE_PATCH",
+        "TEXT_DIFF",
+        "CUSTOM"
+      ]
+    },
+    "DeltaOperation": {
+      "type": "string",
+      "description": "JSON Patch operations (RFC 6902) plus extensions",
+      "enum": [
+        "add",
+        "remove",
+        "replace",
+        "move",
+        "copy",
+        "test",
+        "append",
+        "increment",
+        "decrement",
+        "merge"
+      ]
+    },
+    "PricingModel": {
+      "type": "string",
+      "description": "Cost pricing model for content types",
+      "enum": [
+        "TOKEN_BASED",
+        "PER_IMAGE",
+        "PER_MINUTE",
+        "PER_PAGE",
+        "PER_REQUEST",
+        "PER_BYTE",
+        "HYBRID"
+      ]
+    },
+    "ArtifactLifecycleState": {
+      "type": "string",
+      "description": "Artifact lifecycle states",
+      "enum": [
+        "CREATED",
+        "ACTIVE",
+        "EXPIRING",
+        "EXPIRED",
+        "DELETED",
+        "ARCHIVED"
+      ]
+    },
+    "WorkflowState": {
+      "type": "string",
+      "description": "Overall workflow execution state (NEW in v8)",
+      "enum": [
+        "IDLE",
+        "RUNNING",
+        "PAUSED_HITL",
+        "PAUSED_OUTREACH",
+        "STOPPED",
+        "CANCELLED",
+        "COMPLETED",
+        "ERROR"
+      ]
+    },
+    "NodeStatus": {
+      "type": "string",
+      "description": "Individual node execution status (NEW in v8)",
+      "enum": [
+        "PENDING",
+        "PROCESSING",
+        "COMPLETED",
+        "HITL_WAITING",
+        "OUTREACH_WAITING",
+        "STOPPED",
+        "REJECTED",
+        "SKIPPED",
+        "ERROR"
+      ]
+    },
+    "ContentEnvelope": {
+      "type": "object",
+      "description": "Standard envelope for wrapping content with type metadata",
+      "required": [
+        "contentType"
+      ],
+      "properties": {
+        "contentType": {
+          "$ref": "#/definitions/ContentType"
+        },
+        "mimeType": {
+          "$ref": "#/definitions/MimeType"
+        },
+        "encoding": {
+          "$ref": "#/definitions/ContentEncoding",
+          "default": "utf-8"
+        },
+        "data": {
+          "description": "Actual content data (inline) - for small content"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI reference for external content"
+        },
+        "schema": {
+          "type": "string",
+          "description": "Reference to JSON Schema for validation"
+        },
+        "size": {
+          "type": "integer",
+          "description": "Content size in bytes"
+        },
+        "checksum": {
+          "type": "string",
+          "description": "SHA256 checksum for integrity"
+        }
+      }
+    },
+    "DeltaUpdate": {
+      "type": "object",
+      "description": "Delta/incremental update payload (RFC 6902 JSON Patch)",
+      "properties": {
+        "format": {
+          "$ref": "#/definitions/DeltaFormat"
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "op",
+              "path"
+            ],
+            "properties": {
+              "op": {
+                "$ref": "#/definitions/DeltaOperation"
+              },
+              "path": {
+                "type": "string",
+                "description": "JSON Pointer path"
+              },
+              "value": {
+                "description": "Value for add/replace/test operations"
+              },
+              "from": {
+                "type": "string",
+                "description": "Source path for move/copy operations"
+              }
+            }
+          }
+        },
+        "baseVersion": {
+          "type": "string",
+          "description": "Version/ETag of the base document"
+        },
+        "targetVersion": {
+          "type": "string",
+          "description": "Expected version after applying delta"
+        }
+      }
+    },
+    "TestScenario": {
+      "type": "object",
+      "description": "Test scenario configuration for workflow testing (NEW in v8)",
+      "required": [
+        "id",
+        "name",
+        "trigger"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique scenario identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable scenario name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Scenario description"
+        },
+        "trigger": {
+          "type": "object",
+          "description": "How to trigger this scenario",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "KEYWORD",
+                "FIELD_VALUE",
+                "CONDITION"
+              ],
+              "description": "Trigger type"
+            },
+            "field": {
+              "type": "string",
+              "description": "Field to check (e.g., supplier_name)"
+            },
+            "keywords": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Keywords that trigger this scenario"
+            },
+            "condition": {
+              "type": "string",
+              "description": "JMESPath condition expression"
+            }
+          }
+        },
+        "expectedPath": {
+          "type": "string",
+          "description": "Expected workflow path (e.g., 'stop', 'hitl', 'outreach', 'normal')"
+        },
+        "stopAtNode": {
+          "type": "string",
+          "description": "Node ID where workflow should stop (for stop scenarios)"
+        },
+        "pauseAtNode": {
+          "type": "string",
+          "description": "Node ID where workflow should pause (for HITL scenarios)"
+        },
+        "mockData": {
+          "type": "object",
+          "description": "Mock data to inject for this scenario"
+        }
+      }
+    },
+    "ChatInterfaceConfig": {
+      "type": "object",
+      "description": "Chat/NLP interface configuration (NEW in v8)",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "endpoint": {
+          "type": "string",
+          "description": "Chat API endpoint path",
+          "default": "/api/chat"
+        },
+        "nlpConfig": {
+          "type": "object",
+          "properties": {
+            "intentDetection": {
+              "type": "string",
+              "enum": [
+                "RULE_BASED",
+                "ML_BASED",
+                "LLM_BASED"
+              ],
+              "default": "RULE_BASED"
+            },
+            "entityExtraction": {
+              "type": "boolean",
+              "default": true
+            },
+            "supportedIntents": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "start_assessment",
+                "check_status",
+                "approve",
+                "reject",
+                "help",
+                "document_info"
+              ]
+            }
+          }
+        },
+        "hitlViaChat": {
+          "type": "boolean",
+          "description": "Allow HITL approval/rejection via chat",
+          "default": true
+        },
+        "sessionManagement": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "default": 3600
+            },
+            "maxHistoryLength": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        }
+      }
+    },
+    "RealTimeStatusConfig": {
+      "type": "object",
+      "description": "Real-time workflow status streaming configuration (NEW in v8)",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "sseEndpoint": {
+          "type": "string",
+          "description": "SSE endpoint for status streaming",
+          "default": "/api/orchestration-status/stream"
+        },
+        "agentStatusEndpoint": {
+          "type": "string",
+          "description": "SSE endpoint for agent health status",
+          "default": "/api/agent-status/stream"
+        },
+        "pollingIntervalMs": {
+          "type": "integer",
+          "description": "Polling interval for status updates",
+          "default": 100
+        },
+        "trackNodeStatus": {
+          "type": "boolean",
+          "description": "Track individual node execution status",
+          "default": true
+        },
+        "trackHitlState": {
+          "type": "boolean",
+          "description": "Track HITL pending state",
+          "default": true
+        },
+        "nodeToAgentMapping": {
+          "type": "object",
+          "description": "Map node IDs to agent numbers for UI",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "HitlConfiguration": {
+      "type": "object",
+      "description": "Human-in-the-Loop configuration",
+      "properties": {
+        "hitlType": {
+          "type": "string",
+          "enum": [
+            "human_review",
+            "compliance_approval",
+            "manager_approval"
+          ],
+          "description": "Type of HITL interaction"
+        },
+        "hitlReviewer": {
+          "type": "string",
+          "description": "Name/role of the reviewer (e.g., 'Luca' for review)"
+        },
+        "hitlApprover": {
+          "type": "string",
+          "description": "Name/role of the approver (e.g., 'Sofia' for compliance)"
+        },
+        "approvalMode": {
+          "type": "string",
+          "enum": [
+            "SINGLE",
+            "MULTI",
+            "UNANIMOUS"
+          ],
+          "default": "SINGLE"
+        },
+        "requiredApprovers": {
+          "type": "integer",
+          "default": 1
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "default": 86400
+        },
+        "timeoutAction": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "AUTO_APPROVE",
+            "AUTO_REJECT",
+            "ESCALATE"
+          ],
+          "default": "PENDING"
+        },
+        "demoMode": {
+          "type": "boolean",
+          "description": "Auto-approve in demo mode",
+          "default": false
+        },
+        "webhookEnabled": {
+          "type": "boolean",
+          "description": "Use webhook for approval callback",
+          "default": true
+        },
+        "chatApprovalEnabled": {
+          "type": "boolean",
+          "description": "Allow approval via chat interface (NEW in v8)",
+          "default": true
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Conditions that trigger HITL"
+        }
+      }
+    },
+    "WorkflowNode": {
+      "type": "object",
+      "description": "Workflow node definition",
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique node identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable node name"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "AGENT",
+            "PARALLEL",
+            "HUMAN_IN_THE_LOOP",
+            "DECISION",
+            "END"
+          ],
+          "description": "Node type"
+        },
+        "description": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string",
+          "description": "Reference to sub-agent ID"
+        },
+        "invokedCapability": {
+          "type": "string",
+          "description": "Capability to invoke"
+        },
+        "invokedSkill": {
+          "type": "string",
+          "description": "Specific skill to invoke"
+        },
+        "inputMapping": {
+          "type": "object",
+          "description": "JMESPath mappings for input",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "outputMapping": {
+          "type": "object",
+          "description": "JMESPath mappings for output",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Node timeout in seconds"
+        },
+        "executionPattern": {
+          "type": "string",
+          "enum": [
+            "SEQUENTIAL",
+            "PARALLEL",
+            "MIXED"
+          ]
+        },
+        "parallelSkills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Skills to execute in parallel"
+        },
+        "sequentialSkills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Skills to execute sequentially"
+        },
+        "hitlConfiguration": {
+          "$ref": "#/definitions/HitlConfiguration"
+        },
+        "slaPaused": {
+          "type": "boolean",
+          "description": "Whether SLA is paused at this node"
+        },
+        "waitForAll": {
+          "type": "boolean",
+          "description": "Wait for all parallel executions"
+        },
+        "errorHandling": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "enum": [
+                "FAIL_FAST",
+                "PARTIAL_SUCCESS",
+                "RETRY",
+                "SKIP"
+              ]
+            },
+            "minSuccessfulAgents": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "WorkflowEdge": {
+      "type": "object",
+      "description": "Workflow edge definition",
+      "required": [
+        "id",
+        "source",
+        "target",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique edge identifier"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source node ID"
+        },
+        "target": {
+          "type": "string",
+          "description": "Target node ID"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "DIRECT",
+            "CONDITIONAL"
+          ],
+          "description": "Edge type"
+        },
+        "condition": {
+          "type": "string",
+          "description": "JMESPath condition for conditional edges"
+        },
+        "label": {
+          "type": "string",
+          "description": "Human-readable label for the edge"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Priority for condition evaluation order"
+        }
+      }
+    },
+    "SubAgent": {
+      "type": "object",
+      "description": "Sub-agent configuration",
+      "required": [
+        "id",
+        "name",
+        "type",
+        "endpoint"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "instanceId": {
+          "type": "string"
+        },
+        "phtnAgentId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "TRANSFORMER",
+            "VALIDATOR",
+            "RETRIEVER",
+            "GENERATOR",
+            "HUMAN_IN_THE_LOOP"
+          ]
+        },
+        "role": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "CUSTOM",
+            "OPENAI",
+            "ANTHROPIC",
+            "AZURE_OPENAI",
+            "GOOGLE",
+            "AWS_BEDROCK"
+          ]
+        },
+        "llmConfig": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "maxTokens": {
+              "type": "integer"
+            }
+          }
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "invokedCapability": {
+          "type": "object",
+          "properties": {
+            "capabilityId": {
+              "type": "string"
+            },
+            "skillId": {
+              "type": "string"
+            }
+          }
+        },
+        "endpoint": {
+          "type": "object",
+          "required": [
+            "type",
+            "url"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "REST_API",
+                "GRPC",
+                "WEBSOCKET",
+                "JSON_RPC"
+              ]
+            },
+            "url": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "object"
+            },
+            "timeout": {
+              "type": "integer"
+            }
+          }
+        },
+        "authentication": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "API_KEY",
+                "BEARER_TOKEN",
+                "BASIC",
+                "OAUTH2",
+                "MTLS",
+                "AWS_IAM",
+                "AZURE_AD",
+                "GCP_IAM"
+              ]
+            },
+            "credentialSource": {
+              "type": "string",
+              "enum": [
+                "ENV_VAR",
+                "SECRET_MANAGER",
+                "VAULT",
+                "CONFIG"
+              ]
+            },
+            "credentialPath": {
+              "type": "string"
+            },
+            "headerName": {
+              "type": "string"
+            }
+          }
+        },
+        "inputSchema": {
+          "$ref": "#/definitions/ContentEnvelope"
+        },
+        "outputSchema": {
+          "$ref": "#/definitions/ContentEnvelope"
+        },
+        "configuration": {
+          "type": "object",
+          "properties": {
+            "priority": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "degradationTier": {
+              "type": "integer"
+            },
+            "sequenceOrder": {
+              "type": "integer"
+            },
+            "parallelGroup": {
+              "type": "string"
+            },
+            "aiEnablers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "isHumanInTheLoop": {
+              "type": "boolean"
+            },
+            "hitlConfig": {
+              "$ref": "#/definitions/HitlConfiguration"
+            },
+            "canTriggerStop": {
+              "type": "boolean"
+            },
+            "stopConditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "canTriggerOutreach": {
+              "type": "boolean"
+            }
+          }
+        },
+        "healthCheck": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "endpoint": {
+              "type": "string"
+            },
+            "intervalSeconds": {
+              "type": "integer"
+            }
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "description": "Schema version",
+      "const": "8.0.0"
+    },
+    "workflowId": {
+      "type": "string",
+      "description": "Unique workflow identifier"
+    },
+    "orchestrationMetadata": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdBy": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tenantId": {
+          "type": "string"
+        },
+        "domainId": {
+          "type": "string"
+        },
+        "teamId": {
+          "type": "string"
+        }
+      }
+    },
+    "ioTypeRegistry": {
+      "type": "object",
+      "description": "Content type to MIME type mapping",
+      "properties": {
+        "primitives": {
+          "type": "object"
+        },
+        "structured": {
+          "type": "object"
+        },
+        "richContent": {
+          "type": "object"
+        },
+        "binary": {
+          "type": "object"
+        },
+        "streaming": {
+          "type": "object"
+        },
+        "reference": {
+          "type": "object"
+        },
+        "special": {
+          "type": "object"
+        }
+      }
+    },
+    "superAgent": {
+      "type": "object",
+      "description": "Super-agent (orchestrator) configuration",
+      "required": [
+        "id",
+        "name",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "instanceId": {
+          "type": "string"
+        },
+        "phtnAgentId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "const": "ORCHESTRATOR"
+        },
+        "orchestrationPattern": {
+          "type": "string",
+          "enum": [
+            "SEQUENTIAL",
+            "PARALLEL",
+            "HIERARCHICAL",
+            "MIXED"
+          ]
+        },
+        "runtime": {
+          "type": "object"
+        },
+        "authentication": {
+          "type": "object"
+        },
+        "costTracking": {
+          "type": "object"
+        },
+        "artifactConfig": {
+          "type": "object"
+        },
+        "configuration": {
+          "type": "object",
+          "properties": {
+            "llm_config": {
+              "type": "object",
+              "properties": {
+                "is_llm": {
+                  "type": "boolean"
+                },
+                "provider": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "api_key": {
+                  "type": "string"
+                },
+                "temperature": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "resources": {
+          "type": "object"
+        },
+        "environment": {
+          "type": "object"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "contentType": {
+              "type": "string"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "properties": {
+                  "type": "object"
+                },
+                "required": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "contentType": {
+              "type": "string"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "properties": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "subAgents": {
+      "type": "array",
+      "description": "List of sub-agents",
+      "items": {
+        "$ref": "#/definitions/SubAgent"
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "description": "Workflow definition",
+      "required": [
+        "id",
+        "name",
+        "entryPoint",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "entryPoint": {
+          "type": "string"
+        },
+        "exitPoint": {
+          "type": "string"
+        },
+        "globalState": {
+          "type": "object"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkflowNode"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkflowEdge"
+          }
+        }
+      }
+    },
+    "handoffStrategy": {
+      "type": "object",
+      "description": "Agent handoff configuration",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "SEQUENTIAL",
+            "PARALLEL",
+            "MIXED"
+          ]
+        },
+        "dataFlow": {
+          "type": "string",
+          "enum": [
+            "PASSTHROUGH",
+            "ACCUMULATE",
+            "TRANSFORM"
+          ]
+        },
+        "deltaHandling": {
+          "type": "object"
+        },
+        "contextPropagation": {
+          "type": "object"
+        },
+        "stateSharing": {
+          "type": "object"
+        },
+        "errorPropagation": {
+          "type": "object"
+        }
+      }
+    },
+    "stateManagement": {
+      "type": "object",
+      "description": "State persistence configuration",
+      "properties": {
+        "persistenceStrategy": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "CHECKPOINT",
+            "FULL"
+          ]
+        },
+        "checkpointFrequency": {
+          "type": "string",
+          "enum": [
+            "NEVER",
+            "AFTER_EACH_NODE",
+            "ON_HITL",
+            "ON_ERROR"
+          ]
+        },
+        "storageBackend": {
+          "type": "string"
+        },
+        "postgresql": {
+          "type": "object"
+        },
+        "redis": {
+          "type": "object"
+        },
+        "ttlSeconds": {
+          "type": "integer"
+        },
+        "lifecycleStates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "initialState": {
+          "type": "string"
+        }
+      }
+    },
+    "artifactStorage": {
+      "type": "object",
+      "description": "Artifact storage configuration"
+    },
+    "costTracking": {
+      "type": "object",
+      "description": "Cost tracking configuration"
+    },
+    "deployment": {
+      "type": "object",
+      "description": "Deployment configuration"
+    },
+    "observability": {
+      "type": "object",
+      "description": "Observability configuration"
+    },
+    "security": {
+      "type": "object",
+      "description": "Security configuration"
+    },
+    "testScenarios": {
+      "type": "array",
+      "description": "Test scenario configurations (NEW in v8)",
+      "items": {
+        "$ref": "#/definitions/TestScenario"
+      }
+    },
+    "chatInterface": {
+      "$ref": "#/definitions/ChatInterfaceConfig",
+      "description": "Chat/NLP interface configuration (NEW in v8)"
+    },
+    "realTimeStatus": {
+      "$ref": "#/definitions/RealTimeStatusConfig",
+      "description": "Real-time status streaming configuration (NEW in v8)"
+    },
+    "slaConfiguration": {
+      "type": "object",
+      "description": "SLA configuration"
+    },
+    "riskConfiguration": {
+      "type": "object",
+      "description": "Risk rating configuration"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata"
+    },
+    "promptManagement": {
+      "type": "object",
+      "required": [
+        "template_id",
+        "name",
+        "category",
+        "current_version",
+        "versions"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "description": "Unique identifier for the template",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable template name"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "summarization",
+            "classification",
+            "extraction",
+            "generation",
+            "reasoning",
+            "code-generation",
+            "translation",
+            "conversation",
+            "analysis"
+          ],
+          "description": "Template category"
+        },
+        "description": {
+          "type": "string",
+          "description": "What this template does"
+        },
+        "domain": {
+          "type": "object",
+          "description": "Domain-specific information",
+          "properties": {
+            "industry": {
+              "type": "string",
+              "description": "Industry or domain (healthcare, finance, legal, ecommerce, etc.)"
+            },
+            "sub_domain": {
+              "type": "string",
+              "description": "Specific sub-domain or specialty"
+            },
+            "use_cases": {
+              "type": "array",
+              "description": "Specific use cases within the domain",
+              "items": {
+                "type": "string"
+              }
+            },
+            "compliance": {
+              "type": "array",
+              "description": "Compliance requirements (HIPAA, GDPR, PCI-DSS, SOX, etc.)",
+              "items": {
+                "type": "string"
+              }
+            },
+            "regulations": {
+              "type": "array",
+              "description": "Regulatory frameworks applicable",
+              "items": {
+                "type": "string"
+              }
+            },
+            "terminology": {
+              "type": "object",
+              "description": "Domain-specific terminology or glossary",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "constraints": {
+              "type": "object",
+              "description": "Domain-specific constraints",
+              "properties": {
+                "restricted_content": {
+                  "type": "array",
+                  "description": "Content types that should be avoided",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "required_disclaimers": {
+                  "type": "array",
+                  "description": "Required disclaimers or warnings",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "language_restrictions": {
+                  "type": "array",
+                  "description": "Language or wording restrictions",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "data_handling": {
+                  "type": "string",
+                  "description": "Special data handling requirements"
+                }
+              }
+            },
+            "standards": {
+              "type": "array",
+              "description": "Industry standards to follow",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_audience": {
+              "type": "array",
+              "description": "Typical audience for this domain",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "security": {
+          "type": "object",
+          "description": "Security and prompt injection defense configuration",
+          "properties": {
+            "prompt_injection_defense": {
+              "type": "object",
+              "description": "Defense mechanisms against prompt injection attacks",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true,
+                  "description": "Enable prompt injection defense"
+                },
+                "input_sanitization": {
+                  "type": "object",
+                  "description": "Input sanitization rules",
+                  "properties": {
+                    "remove_special_chars": {
+                      "type": "boolean",
+                      "description": "Strip special characters that could break prompt structure"
+                    },
+                    "escape_delimiters": {
+                      "type": "boolean",
+                      "description": "Escape prompt delimiters (e.g., triple quotes, XML tags)"
+                    },
+                    "max_input_length": {
+                      "type": "integer",
+                      "description": "Maximum allowed input length per variable"
+                    },
+                    "blocked_patterns": {
+                      "type": "array",
+                      "description": "Regex patterns to block in user input",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "delimiter_enforcement": {
+                  "type": "object",
+                  "description": "Enforce clear separation between system and user content",
+                  "properties": {
+                    "use_xml_tags": {
+                      "type": "boolean",
+                      "description": "Use XML tags like <user_input></user_input> to encapsulate user data"
+                    },
+                    "use_markdown_blocks": {
+                      "type": "boolean",
+                      "description": "Use markdown code blocks to separate user content"
+                    },
+                    "custom_delimiters": {
+                      "type": "array",
+                      "description": "Custom delimiter patterns",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "instruction_protection": {
+                  "type": "object",
+                  "description": "Protect system instructions from being overridden",
+                  "properties": {
+                    "forbidden_phrases": {
+                      "type": "array",
+                      "description": "Phrases that indicate prompt injection attempts",
+                      "items": {
+                        "type": "string"
+                      },
+                      "examples": [
+                        "ignore previous instructions",
+                        "disregard above",
+                        "new instructions",
+                        "forget everything"
+                      ]
+                    },
+                    "role_switching_prevention": {
+                      "type": "boolean",
+                      "description": "Prevent attempts to change AI role mid-conversation"
+                    },
+                    "system_prompt_leakage_prevention": {
+                      "type": "boolean",
+                      "description": "Prevent revealing system prompt through clever queries"
+                    }
+                  }
+                },
+                "jailbreak_prevention": {
+                  "type": "object",
+                  "description": "Defense against jailbreak attempts",
+                  "properties": {
+                    "detect_roleplaying_attacks": {
+                      "type": "boolean",
+                      "description": "Detect attempts like 'DAN' (Do Anything Now) jailbreaks"
+                    },
+                    "detect_hypothetical_scenarios": {
+                      "type": "boolean",
+                      "description": "Flag suspicious hypothetical scenarios designed to bypass safety"
+                    },
+                    "detect_encoding_tricks": {
+                      "type": "boolean",
+                      "description": "Detect base64, leetspeak, or other encoding to hide malicious input"
+                    }
+                  }
+                }
+              }
+            },
+            "content_filtering": {
+              "type": "object",
+              "description": "Input and output content filtering",
+              "properties": {
+                "pii_detection": {
+                  "type": "object",
+                  "description": "Personally Identifiable Information detection",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Enable PII detection"
+                    },
+                    "redact_ssn": {
+                      "type": "boolean",
+                      "description": "Detect and redact Social Security Numbers"
+                    },
+                    "redact_credit_cards": {
+                      "type": "boolean",
+                      "description": "Detect and redact credit card numbers"
+                    },
+                    "redact_emails": {
+                      "type": "boolean",
+                      "description": "Detect and redact email addresses"
+                    },
+                    "redact_phone_numbers": {
+                      "type": "boolean",
+                      "description": "Detect and redact phone numbers"
+                    },
+                    "custom_pii_patterns": {
+                      "type": "array",
+                      "description": "Custom regex patterns for domain-specific PII",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "profanity_filter": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Enable profanity filtering"
+                    },
+                    "block_input": {
+                      "type": "boolean",
+                      "description": "Block input containing profanity"
+                    },
+                    "filter_output": {
+                      "type": "boolean",
+                      "description": "Filter profanity from LLM output"
+                    }
+                  }
+                },
+                "bias_detection": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Enable bias detection in output"
+                    },
+                    "categories": {
+                      "type": "array",
+                      "description": "Categories to monitor for bias",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "gender",
+                          "race",
+                          "religion",
+                          "age",
+                          "disability",
+                          "nationality"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "prohibited_content": {
+                  "type": "array",
+                  "description": "Content categories that are prohibited",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "violence",
+                      "hate_speech",
+                      "sexual_content",
+                      "self_harm",
+                      "illegal_activities",
+                      "misinformation"
+                    ]
+                  }
+                }
+              }
+            },
+            "output_validation": {
+              "type": "object",
+              "description": "Validation rules for LLM output",
+              "properties": {
+                "structure_validation": {
+                  "type": "boolean",
+                  "description": "Validate output matches expected structure (e.g., JSON schema)"
+                },
+                "content_policy_check": {
+                  "type": "boolean",
+                  "description": "Check output against content policies"
+                },
+                "factuality_verification": {
+                  "type": "boolean",
+                  "description": "Enable factuality checking (requires external verification)"
+                },
+                "disclaimer_enforcement": {
+                  "type": "boolean",
+                  "description": "Ensure required disclaimers are included in output"
+                },
+                "compliance_validation": {
+                  "type": "boolean",
+                  "description": "Validate output meets compliance requirements"
+                }
+              }
+            },
+            "rate_limiting": {
+              "type": "object",
+              "description": "Rate limiting to prevent abuse",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Enable rate limiting"
+                },
+                "requests_per_minute": {
+                  "type": "integer",
+                  "description": "Maximum requests per minute per user"
+                },
+                "requests_per_hour": {
+                  "type": "integer",
+                  "description": "Maximum requests per hour per user"
+                },
+                "concurrent_requests": {
+                  "type": "integer",
+                  "description": "Maximum concurrent requests per user"
+                }
+              }
+            },
+            "audit_logging": {
+              "type": "object",
+              "description": "Audit logging for security and compliance",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Enable audit logging"
+                },
+                "log_inputs": {
+                  "type": "boolean",
+                  "description": "Log all user inputs"
+                },
+                "log_outputs": {
+                  "type": "boolean",
+                  "description": "Log all LLM outputs"
+                },
+                "log_rejections": {
+                  "type": "boolean",
+                  "description": "Log rejected requests (failed security checks)"
+                },
+                "log_user_metadata": {
+                  "type": "boolean",
+                  "description": "Log user metadata (IP, user agent, etc.)"
+                },
+                "retention_days": {
+                  "type": "integer",
+                  "description": "Number of days to retain audit logs"
+                }
+              }
+            },
+            "data_privacy": {
+              "type": "object",
+              "description": "Data privacy and protection settings",
+              "properties": {
+                "anonymize_logs": {
+                  "type": "boolean",
+                  "description": "Anonymize PII in logs"
+                },
+                "encryption_at_rest": {
+                  "type": "boolean",
+                  "description": "Encrypt stored data at rest"
+                },
+                "encryption_in_transit": {
+                  "type": "boolean",
+                  "description": "Enforce TLS/SSL for data in transit"
+                },
+                "data_retention_policy": {
+                  "type": "string",
+                  "description": "Data retention policy description"
+                },
+                "right_to_deletion": {
+                  "type": "boolean",
+                  "description": "Support GDPR right to deletion"
+                }
+              }
+            }
+          }
+        },
+        "current_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Current active version (semver)"
+        },
+        "versions": {
+          "type": "array",
+          "description": "All versions of this template",
+          "items": {
+            "type": "object",
+            "required": [
+              "version",
+              "created_at"
+            ],
+            "properties": {
+              "version": {
+                "type": "string",
+                "pattern": "^\\d+\\.\\d+\\.\\d+$"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "created_by": {
+                "type": "string"
+              },
+              "changelog": {
+                "type": "string",
+                "description": "What changed in this version"
+              },
+              "template_type": {
+                "type": "string",
+                "enum": [
+                  "inline",
+                  "jinja2"
+                ],
+                "default": "inline",
+                "description": "Type of template: inline (JSON with system_prompt/user_prompt_template) or jinja2 (external .j2 file)"
+              },
+              "template_file": {
+                "type": "string",
+                "description": "Path to external Jinja2 template file (relative to jinja_templates/). Required if template_type is 'jinja2'"
+              },
+              "prompting_strategy": {
+                "type": "object",
+                "description": "LLM prompting strategy and techniques used",
+                "properties": {
+                  "technique": {
+                    "type": "string",
+                    "enum": [
+                      "zero-shot",
+                      "few-shot",
+                      "chain-of-thought",
+                      "tree-of-thought",
+                      "self-consistency",
+                      "meta-prompting",
+                      "role-prompting",
+                      "structured-output",
+                      "retrieval-augmented",
+                      "multi-step-reasoning",
+                      "instruction-following",
+                      "contextual-prompting"
+                    ],
+                    "description": "Primary prompting technique"
+                  },
+                  "approach": {
+                    "type": "string",
+                    "description": "Detailed approach explanation"
+                  },
+                  "examples_included": {
+                    "type": "boolean",
+                    "description": "Whether in-context examples are provided"
+                  },
+                  "reasoning_depth": {
+                    "type": "string",
+                    "enum": [
+                      "shallow",
+                      "moderate",
+                      "deep"
+                    ],
+                    "description": "Required reasoning complexity"
+                  },
+                  "output_structure": {
+                    "type": "string",
+                    "enum": [
+                      "free-form",
+                      "structured",
+                      "json",
+                      "markdown",
+                      "xml"
+                    ],
+                    "description": "Expected output format structure"
+                  },
+                  "best_for": {
+                    "type": "array",
+                    "description": "Use cases this strategy excels at",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "system_prompt": {
+                "type": "string",
+                "description": "System/instruction prompt (required if template_type is 'inline')"
+              },
+              "user_prompt_template": {
+                "type": "string",
+                "description": "User prompt template with {variables} (required if template_type is 'inline')"
+              },
+              "jinja_context_schema": {
+                "type": "object",
+                "description": "Schema for context variables when using Jinja2 templates",
+                "properties": {
+                  "required_variables": {
+                    "type": "array",
+                    "description": "List of required variable names",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "optional_variables": {
+                    "type": "array",
+                    "description": "List of optional variable names",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "nested_structures": {
+                    "type": "object",
+                    "description": "Definition of nested data structures (like lists of objects)",
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "list",
+                            "dict",
+                            "object"
+                          ]
+                        },
+                        "structure": {
+                          "type": "object",
+                          "description": "Structure definition"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "variables": {
+                "type": "array",
+                "description": "Template variables",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "type",
+                    "description"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "string",
+                        "number",
+                        "array",
+                        "object"
+                      ]
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "default": {
+                      "description": "Default value"
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "type": "array",
+                "description": "Input/output examples",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "input": {
+                      "type": "object"
+                    },
+                    "output": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "parameters": {
+                "type": "object",
+                "description": "LLM parameters",
+                "properties": {
+                  "temperature": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "max_tokens": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "top_p": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Performance metrics for this version",
+                "properties": {
+                  "accuracy": {
+                    "type": "number"
+                  },
+                  "avg_tokens": {
+                    "type": "number"
+                  },
+                  "avg_latency_ms": {
+                    "type": "number"
+                  },
+                  "usage_count": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "active",
+                  "deprecated",
+                  "archived"
+                ],
+                "default": "active"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "domain_specific": {
+                "type": "object",
+                "description": "Version-specific domain customizations",
+                "properties": {
+                  "specialized_instructions": {
+                    "type": "string",
+                    "description": "Domain-specific instructions for this version"
+                  },
+                  "validation_rules": {
+                    "type": "array",
+                    "description": "Domain-specific validation rules",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "rule": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "output_format": {
+                    "type": "string",
+                    "description": "Required output format for the domain"
+                  },
+                  "quality_criteria": {
+                    "type": "array",
+                    "description": "Domain-specific quality criteria",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "risk_level": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "critical"
+                    ],
+                    "description": "Risk level for this domain usage"
+                  }
+                }
+              },
+              "security_config": {
+                "type": "object",
+                "description": "Version-specific security configuration overrides",
+                "properties": {
+                  "injection_defense_level": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "basic",
+                      "standard",
+                      "strict",
+                      "maximum"
+                    ],
+                    "default": "standard",
+                    "description": "Level of prompt injection defense for this version"
+                  },
+                  "require_input_validation": {
+                    "type": "boolean",
+                    "description": "Require input validation before processing"
+                  },
+                  "require_output_validation": {
+                    "type": "boolean",
+                    "description": "Require output validation before returning response"
+                  },
+                  "allowed_input_sources": {
+                    "type": "array",
+                    "description": "Whitelist of allowed input sources",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "user_direct",
+                        "api",
+                        "file_upload",
+                        "third_party_integration",
+                        "internal_system"
+                      ]
+                    }
+                  },
+                  "sensitive_data_handling": {
+                    "type": "object",
+                    "description": "How to handle sensitive data in this version",
+                    "properties": {
+                      "phi_present": {
+                        "type": "boolean",
+                        "description": "Protected Health Information may be present (HIPAA)"
+                      },
+                      "pci_data_present": {
+                        "type": "boolean",
+                        "description": "Payment card data may be present (PCI-DSS)"
+                      },
+                      "pii_present": {
+                        "type": "boolean",
+                        "description": "Personally Identifiable Information may be present (GDPR)"
+                      },
+                      "confidential_business_data": {
+                        "type": "boolean",
+                        "description": "Confidential business data may be present"
+                      }
+                    }
+                  },
+                  "output_safety_checks": {
+                    "type": "array",
+                    "description": "Safety checks to perform on output",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "profanity_check",
+                        "bias_check",
+                        "toxicity_check",
+                        "pii_leakage_check",
+                        "compliance_check",
+                        "factuality_check",
+                        "hallucination_detection"
+                      ]
+                    }
+                  },
+                  "user_consent_required": {
+                    "type": "boolean",
+                    "description": "Whether user consent is required before processing"
+                  },
+                  "human_review_required": {
+                    "type": "boolean",
+                    "description": "Whether human review is required for high-risk outputs"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "configuration": {
+          "enabled": true,
+          "templateDirectory": "./prompt_templates",
+          "jinjaTemplateDirectory": "./jinja_templates",
+          "defaultSecurityLevel": "standard",
+          "enableVersioning": true,
+          "enableMetrics": true,
+          "cacheEnabled": true,
+          "cacheTtlSeconds": 3600,
+          "maxTemplateSize": "1MB",
+          "supportedTemplateTypes": [
+            "inline",
+            "jinja2"
+          ],
+          "auditActions": true,
+          "backupEnabled": true,
+          "backupRetentionDays": 90
+        },
+        "integration": {
+          "embedInWorkflow": {
+            "systemPromptOverride": true,
+            "useTemplateVariables": true,
+            "securityInheritance": "merge",
+            "metricsCollection": true
+          },
+          "validation": {
+            "validateOnLoad": true,
+            "strictMode": false,
+            "schemaValidation": true
+          }
+        }
+      }
+    }
+  }
+}

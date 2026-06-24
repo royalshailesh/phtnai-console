@@ -1,0 +1,100 @@
+{
+  "agent_id": "site_crawler_agent",
+  "name": "Site Crawler",
+  "description": "Discovers same-origin URLs from a seed via breadth-first crawl, producing the page list consumed by the per-URL accessibility auditor.",
+  "version": "1.0.0",
+  "owner": "phtnai-accessibility-team",
+  "tenant": "phtnai",
+  "status": "production",
+  "category": "ACCESSIBILITY_AUDIT",
+  "tags": [
+    "accessibility",
+    "crawler",
+    "discovery"
+  ],
+  "metadata": {
+    "product": "accessibility",
+    "pipeline_stage": 1,
+    "uses_llm": false
+  },
+  "network": {
+    "endpoint": "http://0.0.0.0:7103",
+    "port": 7103,
+    "host": "0.0.0.0"
+  },
+  "domain": "domain_accessibility",
+  "capabilities": [
+    "site.crawl"
+  ],
+  "skills": [
+    {
+      "skill_id": "site.crawl",
+      "name": "Crawl same-origin URLs",
+      "description": "BFS from a seed URL, returning the discovered page list (capped by max_pages/max_depth).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "max_pages": {
+            "type": "integer",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 50
+          },
+          "max_depth": {
+            "type": "integer",
+            "default": 2,
+            "minimum": 0,
+            "maximum": 4
+          },
+          "same_origin": {
+            "type": "boolean",
+            "default": true
+          },
+          "crawl_timeout_ms": {
+            "type": "integer",
+            "default": 15000
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "base_url": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "discovered": {
+            "type": "integer"
+          },
+          "visited": {
+            "type": "integer"
+          },
+          "skipped_count": {
+            "type": "integer"
+          }
+        }
+      },
+      "owner_agent_id": "site_crawler_agent"
+    }
+  ],
+  "mcp": {
+    "server": {
+      "port": 7103
+    }
+  }
+}

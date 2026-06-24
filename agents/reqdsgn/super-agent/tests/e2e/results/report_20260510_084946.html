@@ -1,0 +1,4019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PHTN.AI Test Report</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#0f1419; color:#e8eaed; padding:2rem; }
+        .container { max-width:1400px; margin:0 auto; }
+        h1 { font-size:1.6rem; margin-bottom:0.5rem; background:linear-gradient(135deg,#00d4aa,#7c3aed); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .subtitle { color:#9aa0a6; margin-bottom:2rem; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-bottom:2rem; }
+        .card { background:#1a2332; border:1px solid #2d3748; border-radius:12px; padding:1.2rem; text-align:center; }
+        .card-value { font-size:1.8rem; font-weight:700; color:#00d4aa; }
+        .card-value.fail { color:#f87171; }
+        .card-value.warn { color:#fbbf24; }
+        .card-label { font-size:0.75rem; color:#9aa0a6; text-transform:uppercase; margin-top:0.25rem; }
+        table { width:100%; border-collapse:collapse; background:#1a2332; border-radius:12px; overflow:hidden; }
+        th,td { padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #2d3748; font-size:0.85rem; }
+        th { color:#9aa0a6; text-transform:uppercase; font-size:0.7rem; }
+        .details { font-size:0.75rem; color:#9aa0a6; max-width:400px; }
+        footer { text-align:center; margin-top:2rem; color:#6b7280; font-size:0.7rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>PHTN.AI Super-Agent Test Report</h1>
+    <p class="subtitle">Generated: 2026-05-10T13:49:46.480786+00:00 | Schema-driven test execution</p>
+    <div class="grid">
+        <div class="card"><div class="card-value">6</div><div class="card-label">Total</div></div>
+        <div class="card"><div class="card-value">6</div><div class="card-label">Passed</div></div>
+        <div class="card"><div class="card-value fail">0</div><div class="card-label">Failed</div></div>
+        <div class="card"><div class="card-value warn">0</div><div class="card-label">Errors</div></div>
+        <div class="card"><div class="card-value">100%</div><div class="card-label">Pass Rate</div></div>
+    </div>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Status</th><th>Duration</th><th>Assertions</th><th>Details</th></tr>
+        <tr>
+            <td>TC-SA-001</td>
+            <td>Health Check - Super Agent Running</td>
+            <td style="color:#34d399;font-weight:600">PASSED</td>
+            <td>11ms</td>
+            <td>3/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10003; status == online (got: online)<br>&#10003; SLA: latency 11ms <= 1000ms</td>
+        </tr><tr>
+            <td>TC-SA-002</td>
+            <td>Full Orchestration - Parallel Sequential Flow</td>
+            <td style="color:#34d399;font-weight:600">PASSED</td>
+            <td>242ms</td>
+            <td>4/4</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10003; status == success (got: success)<br>&#10003; result.output exists: True<br>&#10003; SLA: latency 242ms <= 30000ms</td>
+        </tr><tr>
+            <td>TC-SA-003</td>
+            <td>Sub-Agent Health Verification</td>
+            <td style="color:#34d399;font-weight:600">PASSED</td>
+            <td>2ms</td>
+            <td>3/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10003; name is not null: True (got: str)<br>&#10003; SLA: latency 2ms <= 5000ms</td>
+        </tr><tr>
+            <td>TC-SA-004</td>
+            <td>Orchestration Timeout Handling</td>
+            <td style="color:#34d399;font-weight:600">PASSED</td>
+            <td>237ms</td>
+            <td>3/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10003; status in ['success', 'partial'] (got: success)<br>&#10003; SLA: latency 237ms <= 35000ms</td>
+        </tr><tr>
+            <td>TC-SA-005</td>
+            <td>Load Test - 100 Concurrent Requests</td>
+            <td style="color:#34d399;font-weight:600">PASSED</td>
+            <td>238ms</td>
+            <td>3/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10003; status == success (got: success)<br>&#10003; SLA: latency 238ms <= 60000ms</td>
+        </tr><tr>
+            <td>TC-SA-006</td>
+            <td>Dashboard Accessibility</td>
+            <td style="color:#34d399;font-weight:600">PASSED</td>
+            <td>6ms</td>
+            <td>3/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10003; _raw contains 'PHTN' (got: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHTN Agent Management Platform - Data Pipeline Orchestration</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme Colors */
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f3f4f6;
+            --bg-hover: #e5e7eb;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-tertiary: #9ca3af;
+            --border-primary: #e5e7eb;
+            --border-secondary: #d1d5db;
+            --accent-primary: #d4a574;
+            --accent-hover: #c19660;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --info: #3b82f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        /* PHTN Header - Compact */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-primary);
+            padding: 0.5rem 1.5rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo i {
+            margin-right: 0.4rem;
+            font-size: 1.4rem;
+            color: var(--accent-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            font-size: 0.8rem;
+            border: 1px solid var(--border-primary);
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.connected { background: #10b981; }
+        .status-dot.disconnected { background: #ef4444; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .persona-dropdown {
+            display: none; /* Hidden per user request */
+        }
+
+        /* Main Container - Compact */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 50px);
+        }
+
+        /* Dashboard Content Area - Reduced Padding */
+        .dashboard-container {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            overflow-y: auto;
+            background: var(--bg-primary);
+        }
+
+        .dashboard-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dashboard-title i {
+            color: var(--accent-primary);
+            font-size: 1.2rem;
+        }
+
+        /* Section Cards - Compact */
+        .section {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-primary);
+        }
+
+        .section h2 {
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Metrics Grid - Compact */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .metric-card {
+            background: var(--bg-tertiary);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-primary);
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .metric-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .metric-value.green { color: #10b981; }
+        .metric-value.blue { color: #3b82f6; }
+
+        /* Trigger Panel - Compact */
+        .trigger-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .trigger-button {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(212, 165, 116, 0.3);
+        }
+
+        .trigger-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(212, 165, 116, 0.4);
+        }
+
+        .trigger-button:disabled {
+            background: var(--bg-hover);
+            color: var(--text-tertiary);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .activity-indicator {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            padding: 0.35rem 0.75rem;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            border: 1px solid var(--border-primary);
+        }
+
+        .progress-indicator {
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-primary);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .progress-indicator.active {
+            background: linear-gradient(90deg, #d4a574 0%, #c19660 100%);
+            color: #ffffff;
+            font-weight: 600;
+            border-color: #d4a574;
+        }
+
+        /* Two Panel Layout - Compact */
+        .two-panel-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1200px) {
+            .two-panel-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border-primary);
+            padding: 1rem;
+            min-height: 400px;
+        }
+
+        .panel-header {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Orchestration View (Left Panel) - Compact */
+        .orchestration-view {
+            display: flex;
+            gap: 0;
+            align-items: stretch;
+            justify-content: center;
+            min-height: 350px;
+            padding: 1rem;
+        }
+
+        .super-agent-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .sub-agents-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            justify-content: flex-start;
+            padding-top: 1rem;
+        }
+
+        .connection-line {
+            width: 60px;
+            height: 3px;
+            background: #505050;
+            position: relative;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .connection-line.active {
+            background: #d4a574;
+            box-shadow: 0 0 10px rgba(212, 165, 116, 0.6);
+        }
+
+        .connection-line::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid #505050;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .connection-line.processing {
+            background: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+        }
+
+        .connection-line.processing::after {
+            border-left-color: #fbbf24;
+        }
+
+        .connection-line.completed {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        .connection-line.completed::after {
+            border-left-color: #10b981;
+        }
+
+        .connection-line.active::after {
+            border-left-color: #d4a574;
+        }
+
+        .agent-with-connection {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* Connection Tree Structure */
+        .connection-tree {
+            display: flex;
+            align-items: stretch;
+            position: relative;
+            align-self: stretch;
+            margin: 0 15px;
+        }
+
+        .trunk-line {
+            width: 50px;
+            height: 3px;
+            background: #505050;
+            transition: all 0.3s ease;
+            position: relative;
+            align-self: center;
+        }
+
+        .trunk-line::after {
+            content: '';
+            position: absolute;
+            right: -1px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 7px solid #505050;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .trunk-line.processing {
+            background: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+        }
+
+        .trunk-line.processing::after {
+            border-left-color: #fbbf24;
+        }
+
+        .trunk-line.completed {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        .trunk-line.completed::after {
+            border-left-color: #10b981;
+        }
+
+        .spine-container {
+            position: relative;
+            width: 3px;
+            flex: 1;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .spine-line {
+            position: absolute;
+            left: 0;
+            top: 10%;
+            width: 3px;
+            height: 80%;
+            background: #505050;
+            transition: all 0.3s ease;
+        }
+
+        .spine-line.processing {
+            background: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+        }
+
+        .spine-line.completed {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        .branch-line {
+            position: absolute;
+            left: 3px;
+            width: 50px;
+            height: 3px;
+            background: #505050;
+            transition: all 0.3s ease;
+        }
+
+        .branch-line::after {
+            content: '';
+            position: absolute;
+            right: -1px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 7px solid #505050;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .branch-line.processing {
+            background: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+        }
+
+        .branch-line.processing::after {
+            border-left-color: #fbbf24;
+        }
+
+        .branch-line.completed {
+            background: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        .branch-line.completed::after {
+            border-left-color: #10b981;
+        }
+
+        /* Agent Groups */
+        .agent-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .agent-group.sequential-group {
+            margin-top: 2rem;
+        }
+
+        .group-label {
+            color: #808080;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Flow Diagram */
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: #1a1a1a;
+            border-radius: 12px;
+            border: 1px solid #404040;
+        }
+
+        .flow-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .flow-node {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-secondary);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            min-width: 120px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 0.85rem;
+        }
+
+        .flow-node.idle {
+            background: var(--bg-secondary);
+            border-color: var(--border-secondary);
+            color: var(--text-secondary);
+        }
+
+        .flow-node.processing {
+            background: #fbbf24 !important;
+            color: #000 !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.8) !important;
+            animation: processing-pulse 0.8s ease-in-out infinite;
+        }
+
+        .flow-node.completed {
+            background: #10b981 !important;
+            color: white !important;
+            border-color: #059669 !important;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.4);
+        }
+
+        .flow-node.error {
+            background: #ef4444 !important;
+            color: white !important;
+            border-color: #dc2626 !important;
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.4);
+        }
+
+        .flow-node.blocked {
+            background: #f97316 !important;
+            color: white !important;
+            border-color: #ea580c !important;
+            box-shadow: 0 4px 6px rgba(249, 115, 22, 0.4);
+        }
+
+        @keyframes processing-pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(251, 191, 36, 1);
+            }
+        }
+
+        /* Connection Line Color Transitions */
+        .connection-line {
+            background: #505050;
+            transition: all 0.3s ease;
+        }
+
+        .connection-line.processing {
+            background: #fbbf24;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+        }
+
+        .connection-line.completed {
+            background: #10b981;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .step-label {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d4a574;
+            color: #1a1a1a;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* LLM Model Badge - Purple bubble on top-left */
+        .llm-badge {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+            color: #ffffff;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(168, 85, 247, 0.4);
+            z-index: 10;
+        }
+
+        .llm-badge::before {
+            content: '🧠';
+            margin-right: 3px;
+            font-size: 0.55rem;
+        }
+
+        .flow-arrow {
+            font-size: 2rem;
+            color: #606060;
+        }
+
+        /* Live Execution Status (Right Panel) */
+        .execution-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .execution-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.65rem;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            border-left: 3px solid var(--border-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .execution-step.pending {
+            border-left-color: var(--border-secondary);
+            background: var(--bg-secondary);
+        }
+
+        .execution-step.active {
+            border-left-color: var(--warning);
+            background: #fffbeb;
+            animation: slideInLeft 0.3s ease-out;
+        }
+
+        .execution-step.completed {
+            border-left-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .execution-step.error {
+            border-left-color: var(--error);
+            background: #fef2f2;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .step-icon.pending {
+            background: #505050;
+            color: #a0a0a0;
+        }
+
+        .step-icon.active {
+            background: #fbbf24;
+            color: #1a1a1a;
+            animation: pulse-icon 1s ease-in-out infinite;
+        }
+
+        .step-icon.completed {
+            background: #10b981;
+            color: white;
+        }
+
+        .step-icon.error {
+            background: #ef4444;
+            color: white;
+        }
+
+        .step-icon.blocked {
+            background: #f97316;
+            color: white;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #e5e5e5;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .step-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-top: 0.5rem;
+        }
+
+        .no-execution {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-tertiary);
+            font-style: italic;
+        }
+
+        /* Agent Grid */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .agent-card {
+            background: var(--bg-secondary);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 2px solid var(--border-primary);
+            transition: all 0.3s;
+        }
+
+        .agent-card.healthy {
+            border-color: var(--success);
+            background: #f0fdf4;
+        }
+
+        .agent-card.error {
+            border-color: var(--warning);
+            background: #fffbeb;
+        }
+
+        .agent-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .agent-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.healthy {
+            background: #10b981;
+            color: white;
+        }
+
+        .status-badge.error {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .agent-info {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.35rem;
+        }
+
+        /* Error Log */
+        .error-log {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .error-entry {
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background: #2a2a2a;
+            border-left: 3px solid #ef4444;
+            border-radius: 4px;
+            color: #fca5a5;
+        }
+
+        .no-errors {
+            color: #10b981;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #2a2a2a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #505050;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #606060;
+        }
+
+        .orch-svg {
+            position: absolute !important;
+            pointer-events: none;
+            left: 0; top: 0; width: 100%; height: 100%; z-index: 5;
+        }
+
+        /* Pending Approvals Styles */
+        .pending-badge {
+            background: #f59e0b;
+            color: #1a1a1a;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        .approval-card {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid var(--warning);
+            border-radius: 8px;
+            padding: 0.85rem;
+            margin-bottom: 0.75rem;
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: var(--warning); box-shadow: 0 0 10px rgba(245, 158, 11, 0.3); }
+            50% { border-color: #fbbf24; box-shadow: 0 0 20px rgba(245, 158, 11, 0.5); }
+        }
+
+        .approval-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .approval-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fbbf24;
+        }
+
+        .approval-timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f59e0b;
+            font-size: 0.9rem;
+        }
+
+        .approval-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .approval-detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .approval-detail-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .approval-detail-value {
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .approval-detail-value.price {
+            font-size: 1.25rem;
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        .approval-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-approve {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-approve:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-reject {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-reject:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-approve:disabled, .btn-reject:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .approval-comment {
+            width: 100%;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .approval-comment::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .no-approvals {
+            text-align: center;
+            padding: 2rem;
+            color: #606060;
+            font-style: italic;
+        }
+
+        /* ============================================
+           ASK AI CHAT UI STYLES
+           ============================================ */
+        
+        /* Ask AI Button in Header */
+        .ask-ai-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #d4a574 0%, #c19660 100%);
+            color: #1a1a1a;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(212, 165, 116, 0.3);
+        }
+
+        .ask-ai-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+        }
+
+        .ask-ai-btn i {
+            font-size: 1rem;
+        }
+
+        /* Chat Side Panel */
+        .chat-side-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            border-left: 1px solid var(--border-primary);
+            transition: right 0.3s ease;
+        }
+
+        .chat-side-panel.active {
+            right: 0;
+        }
+
+        /* Chat Toggle Button */
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4a574 0%, #c19660 100%);
+            color: #1a1a1a;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 165, 116, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(212, 165, 116, 0.5);
+        }
+
+        .chat-toggle-btn.active {
+            right: 470px;
+        }
+
+        /* Dashboard adjustment when chat is open */
+        .dashboard-container.chat-open {
+            margin-right: 450px;
+            transition: margin-right 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Chat Header */
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-primary);
+        }
+
+        .chat-header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chat-header-title .ai-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #d4a574 0%, #c19660 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .chat-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .chat-close-btn:hover {
+            color: var(--text-primary);
+        }
+
+        /* Chat Messages Container */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--bg-primary);
+        }
+
+        /* Message Bubbles */
+        .chat-message {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 90%;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .chat-message.assistant {
+            align-self: flex-start;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.875rem;
+        }
+
+        .message-avatar.user {
+            background: var(--accent-primary);
+            color: #ffffff;
+        }
+
+        .message-avatar.assistant {
+            background: linear-gradient(135deg, #d4a574 0%, #c19660 100%);
+            color: #ffffff;
+        }
+
+        .message-content {
+            background: var(--bg-tertiary);
+            padding: 0.875rem 1rem;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .chat-message.user .message-content {
+            background: var(--accent-primary);
+            color: #ffffff;
+            border-radius: 12px 12px 4px 12px;
+        }
+
+        .chat-message.assistant .message-content {
+            background: var(--bg-tertiary);
+            border-radius: 12px 12px 12px 4px;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--text-tertiary);
+            margin-top: 0.25rem;
+        }
+
+        .chat-message.user .message-time {
+            text-align: right;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.5rem;
+        }
+
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: #606060;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: 0s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+
+        /* Suggested Prompts - Fixed at bottom */
+        .suggested-prompts {
+            padding: 0.75rem 1.25rem;
+            border-top: 1px solid var(--border-primary);
+            background: var(--bg-secondary);
+            flex-shrink: 0;
+        }
+
+        .suggested-prompts-title {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .suggested-prompts-title i {
+            color: var(--accent-primary);
+        }
+
+        .prompt-chips {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .prompt-chip {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            color: var(--text-secondary);
+            padding: 0.625rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .prompt-chip:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        /* Chat Input Area - Fixed at bottom */
+        .chat-input-area {
+            display: flex;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-primary);
+            flex-shrink: 0;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            resize: none;
+            min-height: 44px;
+            max-height: 120px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .chat-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .chat-send-btn {
+            background: linear-gradient(135deg, #d4a574 0%, #c19660 100%);
+            color: #1a1a1a;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* HITL Action Buttons in Chat */
+        .hitl-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .hitl-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .hitl-btn.approve {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .hitl-btn.reject {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .hitl-btn.info {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-primary);
+        }
+
+        .hitl-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* KYS Assessment Card in Chat */
+        .kys-assessment-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .kys-assessment-card .field {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            font-size: 0.8rem;
+        }
+
+        .kys-assessment-card .field-label {
+            color: #808080;
+        }
+
+        .kys-assessment-card .field-value {
+            color: #e5e5e5;
+            font-weight: 500;
+        }
+
+        /* Status Badge in Chat */
+        .chat-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .chat-status-badge.success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .chat-status-badge.warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .chat-status-badge.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .chat-status-badge.info {
+            background: rgba(99, 102, 241, 0.2);
+            color: #6366f1;
+        }
+    </style>
+</head>
+<body>
+    <!-- PHTN Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>PHTN.ai</span>
+            </div>
+            <div class="header-actions">
+                <div class="connection-status">
+                    <span class="status-dot disconnected" id="connectionDot"></span>
+                    <span id="connectionText">Connecting...</span>
+                </div>
+                <select class="persona-dropdown">
+                    <option>KYS Analyst</option>
+                    <option>Compliance Officer</option>
+                    <option>Risk Manager</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChatPanel()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Ask AI Chat Side Panel -->
+    <div class="chat-side-panel" id="chatSidePanel">
+        <div class="chat-header">
+            <div class="chat-header-title">
+                <div class="ai-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                <span>Ask AI Assistant</span>
+            </div>
+            <button class="chat-close-btn" onclick="toggleChatPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will appear here -->
+            </div>
+            
+            <div class="suggested-prompts" id="suggestedPrompts">
+                <div class="suggested-prompts-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Suggested prompts:
+                </div>
+                <div class="prompt-chips">
+                    <div class="prompt-chip" onclick="useSuggestedPrompt('Need to book the ticket Los Angeles to New York for next Monday')">
+                        Need to book the ticket Los Angeles to New York for next Monday
+                    </div>
+                    <div class="prompt-chip" onclick="useSuggestedPrompt('Return date for the above ticket should be 3 days after the departure date')">
+                        Return date for the above ticket should be 3 days after the departure date
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-area">
+                <textarea 
+                    class="chat-input" 
+                    id="chatInput" 
+                    placeholder="Type your request..."
+                    onkeydown="handleChatKeydown(event)"
+                    rows="1"
+                ></textarea>
+                <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Dashboard Content Area -->
+        <div class="dashboard-container">
+            <div class="dashboard-title">
+                <i class="fas fa-project-diagram"></i>
+                Super Agent Framework Monitor
+            </div>
+
+            <!-- Metrics Section -->
+            <div class="section">
+                <h2>📊 System Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Healthy Agents</div>
+                        <div class="metric-value green" id="healthyCount">0/4</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">System Health</div>
+                        <div class="metric-value" id="healthPercent">0%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Avg Latency</div>
+                        <div class="metric-value blue" id="avgLatency">0ms</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trigger Panel -->
+            <div class="section">
+                <div class="trigger-panel">
+                    <button class="trigger-button" id="triggerButton" onclick="triggerSuperAgent()">
+                        ▶️ Start Orchestration
+                    </button>
+                    <div class="activity-indicator" id="activityIndicator">
+                        Ready for orchestration
+                    </div>
+                </div>
+                <div class="progress-indicator" id="progressIndicator">
+                    Waiting for trigger...
+                </div>
+            </div>
+
+            <!-- Input/Output Panel -->
+            <div class="two-panel-container" style="margin-bottom: 0.75rem;">
+                <!-- Input Panel -->
+                <div class="panel" style="min-height: auto; padding: 0.75rem;">
+                    <div class="panel-header" style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-cogs" id="inputPanelIcon"></i>
+                        <span id="inputPanelTitle">Orchestration Request</span>
+                    </div>
+                    <textarea id="orchestrationInput"
+                        placeholder="Enter request details as JSON..."
+                        style="width: 100%; height: 120px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 6px; color: #1f2937; padding: 0.5rem; font-family: 'Courier New', monospace; font-size: 0.8rem; resize: vertical;">{
+  "query": "sample_data",
+  "source": "api_v1"
+}</textarea>
+                </div>
+                <!-- Output Panel -->
+                <div class="panel" style="min-height: auto; padding: 0.75rem;">
+                    <div class="panel-header" style="margin-bottom: 0.5rem;">
+                        <i class="fas fa-terminal" id="outputPanelIcon"></i>
+                        <span id="outputPanelTitle">Orchestration Response</span>
+                    </div>
+                    <textarea id="orchestrationOutput"
+                        placeholder="📋 Response will appear here...
+
+This will include:
+• Supplier verification status
+• Due diligence level (SDD/EDD)
+• Document analysis results
+• Screening outcomes
+• Risk assessment score
+• Compliance decision"
+                        readonly
+                        style="width: 100%; height: 120px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; color: #059669; padding: 0.5rem; font-family: 'Courier New', monospace; font-size: 0.8rem; resize: vertical;"></textarea>
+                </div>
+            </div>
+
+            <!-- Two Panel Layout -->
+            <div class="two-panel-container">
+                <!-- Left Panel: Orchestration View -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <i class="fas fa-project-diagram"></i>
+                        Orchestration View
+                    </div>
+                    <div class="orchestration-view">
+                        <div class="orchestration-container" style="display: flex; align-items: center; justify-content: center; position: relative; min-height: 450px; width: 100%;">
+                            <!-- Connection Lines Canvas (SVG) - Lines drawn by JavaScript -->
+                            <svg class="connection-lines" id="connectionLines" style="position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></svg>
+
+                            <!-- Super Agent on the Left - Name loaded dynamically from schema -->
+                            <div class="super-agent-container" style="z-index: 10;">
+                                <div class="flow-node idle" id="orch-super" data-step="1" style="min-width: 160px;">
+                                    <span class="step-label">1</span>
+                                    <strong id="super-agent-name">Loading...</strong><br>
+                                    <small>Port 5001</small><br>
+                                    <small id="orch-status-super">Idle</small>
+                                </div>
+                            </div>
+
+                            <!-- Sub-Agents on the Right - Dynamically populated from config -->
+                            <div class="sub-agents-container" id="subAgentsContainer" style="display: flex; flex-direction: column; gap: 0.75rem; margin-left: 8rem; z-index: 10;">
+                                <!-- Sub-agents will be dynamically rendered here -->
+                                <small style="color: #808080; font-size: 0.75rem;">Loading agents...</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Live Execution Status -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <i class="fas fa-tasks"></i>
+                        Live Execution Status
+                    </div>
+                    <div class="execution-timeline" id="executionTimeline">
+                        <div class="no-execution">
+                            No active booking. Click "Book Travel" to start orchestration.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Status Grid -->
+            <div class="section">
+                <h2>🤖 Agent Status</h2>
+                <div class="agent-grid" id="agentGrid">
+                    <!-- Agent cards will be injected here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Pending Approvals Section (HITL) -->
+            <div class="section" id="pendingApprovalsSection" style="display: none;">
+                <h2>⏳ Pending Approvals <span id="pendingCount" class="pending-badge">0</span></h2>
+                <div id="pendingApprovalsContainer">
+                    <div class="no-approvals" style="text-align: center; padding: 1.5rem; color: #808080;">
+                        No pending approvals
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Log Section -->
+            <div class="section">
+                <h2>⚠️ Error Log</h2>
+                <div class="error-log" id="errorLog">
+                    <div class="no-errors">No errors - all systems operational</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const agents = {};
+        const errors = [];
+        let eventSource = null;
+        let orchestrationEventSource = null;
+        let orchestrationActive = false;
+
+        // Dynamic agent mappings - loaded from /api/orchestration/config
+        let agentMapping = {};
+        let idToNameMap = {};
+        let nameToIdMap = {};
+        let orchNodeMap = {};
+        let agentDisplayNames = {};
+        let configLoaded = false;
+
+        // Load orchestration config from API and build dynamic mappings
+        async function loadOrchestrationConfig() {
+            try {
+                const response = await fetch('/api/orchestration/config');
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.config) {
+                    const config = data.config;
+                    
+                    // Build super agent mapping
+                    const superAgent = config.super_agent;
+                    if (superAgent) {
+                        // Handle both legacy (string) and schema-driven (object) formats
+                        let superAgentId, superAgentName;
+                        
+                        if (typeof superAgent === 'string') {
+                            superAgentName = superAgent;
+                            superAgentId = 'super-agent';
+                        } else {
+                            superAgentId = superAgent.phtn_agent_id || 'super-agent';
+                            superAgentName = superAgent.name;
+                        }
+                        
+                        const superPort = 5001;
+                        
+                        if (!superAgentName) return;
+                        
+                        // Format the display name from schema (e.g., "travel_booking_orchestrator" -> "Travel Booking Orchestrator")
+                        const superAgentDisplayName = formatAgentName(superAgentName);
+                        
+                        // Add both ID and name mappings
+                        agentMapping[superAgentId] = { name: superAgentDisplayName, port: superPort, flowId: 'orch-super' };
+                        agentMapping[superAgentName] = { name: superAgentDisplayName, port: superPort, flowId: 'orch-super' };
+                        
+                        idToNameMap[superAgentId] = superAgentName;
+                        nameToIdMap[superAgentName] = superAgentId;
+                        
+                        orchNodeMap[superAgentId] = 'orch-super';
+                        orchNodeMap[superAgentName] = 'orch-super';
+                        
+                        agentDisplayNames[superAgentName] = superAgentDisplayName;
+                        
+                        // Update the Super Agent node in the orchestration view with the actual name from schema
+                        const superAgentNameEl = document.getElementById('super-agent-name');
+                        if (superAgentNameEl) {
+                            superAgentNameEl.textContent = superAgentDisplayName;
+                        }
+                        
+                        // Store the orchestration type for UI updates
+                        const agentNameLower = (superAgentName || '').toLowerCase();
+                        window.currentOrchestration = {
+                            name: superAgentDisplayName,
+                            rawName: superAgentName,
+                            isTravelBooking: agentNameLower.includes('travel'),
+                            isKYS: agentNameLower.includes('kys') || 
+                                   agentNameLower.includes('supplier') ||
+                                   agentNameLower.includes('know_your'),
+                            isDataPipeline: agentNameLower.includes('data') || 
+                                           agentNameLower.includes('fetcher') ||
+                                           agentNameLower.includes('hitl')
+                        };
+                        
+                        // Update button text based on orchestration type
+                        const triggerButton = document.getElementById('triggerButton');
+                        if (triggerButton) {
+                            if (window.currentOrchestration.isTravelBooking) {
+                                triggerButton.innerHTML = '✈️ Book Travel';
+                            } else if (window.currentOrchestration.isKYS) {
+                                triggerButton.innerHTML = '🔍 Start KYS Assessment';
+                            } else if (window.currentOrchestration.isDataPipeline) {
+                                triggerButton.innerHTML = '🚀 Process Data';
+                            } else {
+                                triggerButton.innerHTML = '▶️ Start Orchestration';
+                            }
+                        }
+                        
+                        // Update input panel header
+                        const inputPanelHeader = document.querySelector('.input-panel .panel-header');
+                        if (inputPanelHeader) {
+                            if (window.currentOrchestration.isTravelBooking) {
+                                inputPanelHeader.innerHTML = '<i class="fas fa-plane"></i> Travel Booking Request';
+                            } else if (window.currentOrchestration.isKYS) {
+                                inputPanelHeader.innerHTML = '<i class="fas fa-building"></i> Supplier Assessment Request';
+                            } else if (window.currentOrchestration.isDataPipeline) {
+                                inputPanelHeader.innerHTML = '<i class="fas fa-database"></i> Data Processing Request';
+                            } else {
+                                inputPanelHeader.innerHTML = '<i class="fas fa-cogs"></i> Orchestration Input';
+                            }
+                        }
+                        
+                        // Update output panel header
+                        const outputPanelHeader = document.querySelector('.output-panel .panel-header');
+                        if (outputPanelHeader) {
+                            if (window.currentOrchestration.isTravelBooking) {
+                                outputPanelHeader.innerHTML = '<i class="fas fa-receipt"></i> Booking Response';
+                            } else if (window.currentOrchestration.isKYS) {
+                                outputPanelHeader.innerHTML = '<i class="fas fa-clipboard-check"></i> KYS Assessment Result';
+                            } else if (window.currentOrchestration.isDataPipeline) {
+                                outputPanelHeader.innerHTML = '<i class="fas fa-check-circle"></i> Processing Result';
+                            } else {
+                                outputPanelHeader.innerHTML = '<i class="fas fa-terminal"></i> Orchestration Output';
+                            }
+                        }
+                        
+                        // Update input textarea with appropriate template
+                        const inputTextarea = document.getElementById('orchestrationInput');
+                        if (inputTextarea) {
+                            if (window.currentOrchestration.isTravelBooking) {
+                                inputTextarea.value = `{
+    "origin": "JFK",
+    "destination": "LAX",
+    "departure_date": "2026-02-15",
+    "return_date": "2026-02-20",
+    "passengers": 1,
+    "traveler": {
+        "name": "John Doe",
+        "email": "john.doe@company.com",
+        "level": "manager"
+    },
+    "preferences": {
+        "class": "business",
+        "hotel_stars": 4
+    }
+}`;
+                            } else if (window.currentOrchestration.isKYS) {
+                                inputTextarea.value = `{
+    "supplier_id": "SUP-2026-001234",
+    "supplier_name": "Acme Technologies Ltd",
+    "country": "France",
+    "category": "IT Services",
+    "annual_spend": 500000,
+    "requester": {
+        "name": "Marie Dupont",
+        "email": "marie.dupont@socgen.com",
+        "department": "Procurement"
+    },
+    "assessment_type": "NEW",
+    "priority": "HIGH",
+    "notes": "New strategic supplier for cloud infrastructure"
+}`;
+                            } else if (window.currentOrchestration.isDataPipeline) {
+                                inputTextarea.value = `{
+    "query": "sales_data_2026",
+    "source": "api_v1",
+    "priority": "high",
+    "approval_reason": "Quarterly report data processing"
+}`;
+                            } else {
+                                inputTextarea.value = `{
+    "input": "Your orchestration input here"
+}`;
+                            }
+                        }
+                        
+                        // Update no-execution placeholder text
+                        const noExecPlaceholder = document.querySelector('.no-execution');
+                        if (noExecPlaceholder) {
+                            if (window.currentOrchestration.isTravelBooking) {
+                                noExecPlaceholder.textContent = 'No active booking. Click "Book Travel" to start orchestration.';
+                            } else if (window.currentOrchestration.isKYS) {
+                                noExecPlaceholder.textContent = 'No active assessment. Click "Start KYS Assessment" to begin supplier due diligence.';
+                            } else if (window.currentOrchestration.isDataPipeline) {
+                                noExecPlaceholder.textContent = 'No active processing. Click "Process Data" to start orchestration.';
+                            } else {
+                                noExecPlaceholder.textContent = 'No active execution. Click "Start Orchestration" to begin.';
+                            }
+                        }
+                    }
+                    
+                    // Build sub-agent mappings
+                    if (config.sub_agents && Array.isArray(config.sub_agents)) {
+                        config.sub_agents.forEach((agent, index) => {
+                            // Handle both legacy (string) and schema-driven (object) formats
+                            let agentId, agentName, port;
+                            
+                            if (typeof agent === 'string') {
+                                // Legacy format: agent is just a name string
+                                agentName = agent;
+                                agentId = `agent-${index}`;
+                                port = 5002 + index;
+                            } else {
+                                // Schema-driven format: agent is an object
+                                agentId = agent.endpoint ? agent.endpoint.replace('http://localhost:', '').replace('/rpc', '') : `agent-${index}`;
+                                agentName = agent.name;
+                                port = parseInt(agent.endpoint?.match(/:(\d+)/)?.[1]) || (5002 + index);
+                            }
+                            
+                            const displayName = formatAgentName(agentName);
+                            const flowId = `orch-${agentName.replace(/_agent$/, '').replace(/_/g, '-')}`;
+                            
+                            // Add both ID and name mappings
+                            agentMapping[agentId] = { name: displayName, port: port, flowId: flowId };
+                            agentMapping[agentName] = { name: displayName, port: port, flowId: flowId };
+                            
+                            idToNameMap[agentId] = agentName;
+                            nameToIdMap[agentName] = agentId;
+                            
+                            orchNodeMap[agentId] = flowId;
+                            orchNodeMap[agentName] = flowId;
+                            
+                            agentDisplayNames[agentName] = displayName;
+                        });
+                    }
+                    
+                    // Also add notification/HITL agent if present in config
+                    if (config.notification_agent) {
+                        const notifName = (typeof config.notification_agent === 'string') ? config.notification_agent : config.notification_agent.name;
+                        if (notifName) {
+                            const subCount = (config.sub_agents || []).length;
+                            const notifPort = 5002 + subCount;
+                            const notifDisplay = formatAgentName(notifName);
+                            const notifFlowId = `orch-${notifName.replace(/_agent$/, '').replace(/_/g, '-')}`;
+                            const notifId = `agent-${subCount}`;
+                            agentMapping[notifId] = { name: notifDisplay, port: notifPort, flowId: notifFlowId };
+                            agentMapping[notifName] = { name: notifDisplay, port: notifPort, flowId: notifFlowId };
+                            idToNameMap[notifId] = notifName;
+                            nameToIdMap[notifName] = notifId;
+                            orchNodeMap[notifId] = notifFlowId;
+                            orchNodeMap[notifName] = notifFlowId;
+                            agentDisplayNames[notifName] = notifDisplay;
+                            
+                            // Append to sub_agents so renderOrchestrationView includes it
+                            if (!config.sub_agents) config.sub_agents = [];
+                            config.sub_agents.push(notifName);
+                        }
+                    }
+                    
+                    // Render the orchestration view dynamically
+                    renderOrchestrationView(config);
+                    
+                    configLoaded = true;
+                }
+            } catch (error) {
+                // Fallback to empty mappings - SSE will still work for agents it receives
+            }
+        }
+        
+        // Dynamically render the orchestration view based on config
+        function renderOrchestrationView(config) {
+            const container = document.getElementById('subAgentsContainer');
+            if (!container) return;
+            
+            const subAgents = config.sub_agents || [];
+            const pattern = config.super_agent?.pattern || 'SEQUENTIAL';
+            
+            // Define which agents use LLM and their model
+            const llmAgents = {
+                // Travel agents
+                'flight_search_agent': 'GPT-4o-mini',
+                'policy_validator_agent': 'GPT-4o',
+                'traveler_approval_agent': 'GPT-4o-mini',
+                'itinerary_agent': 'GPT-4o-mini',
+                // KYS agents
+                'preliminary_checks_agent': 'GPT-4o-mini',
+                'data_collection_agent': 'GPT-4o-mini',
+                'outreach_agent': 'GPT-4o-mini',
+                'document_analysis_agent': 'GPT-4o',
+                'screening_agent': 'GPT-4o',
+                'risk_calculation_agent': 'GPT-4o',
+                'reporting_agent': 'GPT-4o-mini'
+            };
+            
+            // Group agents by execution pattern (for visual separation)
+            let html = '';
+            let currentGroup = null;
+            
+            subAgents.forEach((agent, index) => {
+                // Handle both legacy (string) and schema-driven (object) formats
+                const agentName = (typeof agent === 'string') ? agent : agent.name;
+                if (!agentName) return;
+                const displayName = formatAgentName(agentName);
+                const port = (typeof agent === 'string') ? (5002 + index) : (agent.endpoint?.match(/:(\d+)/)?.[1] || (5002 + index));
+                const stepNumber = index + 2; // Super agent is step 1
+                const nodeId = `orch-${agentName.replace(/_agent$/, '').replace(/_/g, '-')}`;
+                
+                // Add flow ID to mapping
+                orchNodeMap[agentName] = nodeId;
+                
+                // Determine execution group (PARALLEL, SEQUENTIAL, HITL)
+                const agentType = (typeof agent === 'string') ? 'WORKER' : (agent.type || 'WORKER');
+                let group = 'SEQUENTIAL';
+                if (pattern === 'PARALLEL' || pattern === 'DAG' || (pattern === 'MIXED' && index < subAgents.length - 1)) {
+                    group = 'PARALLEL';
+                }
+                if (agentType === 'HUMAN_IN_THE_LOOP') {
+                    group = 'HUMAN APPROVAL';
+                }
+                
+                // Add group header if changed
+                if (group !== currentGroup) {
+                    html += `<small style="color: #808080; font-size: 0.75rem; font-weight: 600; ${currentGroup ? 'margin-top: 1rem;' : ''}">${group}</small>`;
+                    currentGroup = group;
+                }
+                
+                // Get icon based on agent type
+                const icon = getAgentIcon(agentType);
+                
+                // Check if this agent uses LLM
+                const llmModel = llmAgents[agentName];
+                const llmBadge = llmModel ? `<span class="llm-badge">${llmModel}</span>` : '';
+                
+                html += `
+                    <div class="flow-node idle" id="${nodeId}" data-step="${stepNumber}" style="min-width: 150px;">
+                        ${llmBadge}
+                        <span class="step-label">${stepNumber}</span>
+                        <strong>${icon} ${displayName.replace(' Agent', '')}</strong><br>
+                        <small>Port ${port}</small><br>
+                        <small id="orch-status-${nodeId.replace('orch-', '')}">Idle</small>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html || '<small style="color: #808080;">No sub-agents configured</small>';
+            
+            // Redraw connection lines after rendering
+            setTimeout(drawConnectionLines, 100);
+        }
+        
+        // Get icon for agent type
+        function getAgentIcon(type) {
+            const icons = {
+                'RETRIEVER': '📥',
+                'VALIDATOR': '✓',
+                'TRANSFORMER': '⚙️',
+                'HUMAN_IN_THE_LOOP': '👤',
+                'ANALYZER': '🔍',
+                'GENERATOR': '✨',
+                'ORCHESTRATOR': '🎯',
+                // KYS-specific types
+                'CHECKER': '✅',
+                'COLLECTOR': '📋',
+                'COMMUNICATOR': '📧',
+                'SCREENER': '🛡️',
+                'CALCULATOR': '🧮',
+                'REPORTER': '📊'
+            };
+            return icons[type] || '🔹';
+        }
+        
+        // Format agent name for display (e.g., data_fetcher_agent -> Data Fetcher Agent)
+        function formatAgentName(name) {
+            if (!name) return 'Unknown Agent';
+            return name
+                .replace(/_/g, ' ')
+                .replace(/\b\w/g, c => c.toUpperCase())
+                .replace(/ Agent$/, ' Agent');
+        }
+
+               function connectSSE() {
+                   eventSource = new EventSource('/api/agent-status/stream');
+                   eventSource.addEventListener('agent_status', (event) => {
+                       const data = JSON.parse(event.data);
+                       const convertedData = {};
+                       Object.entries(data).forEach(([agentId, agentData]) => {
+                           // Resolve mapping: try ID first, then agent name from SSE data
+                           let mapping = agentMapping[agentId];
+                           const agentName = agentData.name;
+                           if (!mapping && agentName) {
+                               mapping = agentMapping[agentName];
+                           }
+                           
+                           // Auto-add if still not found
+                           if (!mapping) {
+                               const displayName = formatAgentName(agentName || agentId);
+                               const port = agentData.port || 5001;
+                               const flowId = (agentName || agentId).includes('super') || (agentName || agentId).includes('orchestrator') 
+                                   ? 'orch-super' 
+                                   : `orch-${(agentName || agentId).replace(/_agent$/, '').replace(/_/g, '-')}`;
+                               mapping = { name: displayName, port: port, flowId: flowId };
+                               agentMapping[agentId] = mapping;
+                               orchNodeMap[agentId] = flowId;
+                               agentDisplayNames[agentId] = displayName;
+                           }
+                           
+                           // Also register the SSE ID in the mapping for future lookups
+                           if (!agentMapping[agentId]) {
+                               agentMapping[agentId] = mapping;
+                           }
+                           orchNodeMap[agentId] = mapping.flowId;
+                           if (agentName) orchNodeMap[agentName] = mapping.flowId;
+                           
+                           const resolvedKey = agentName || agentId;
+                           convertedData[resolvedKey] = {
+                               name: mapping.name,
+                               port: agentData.port,
+                               status: agentData.status === 'healthy' ? 'up' : 'down',
+                               latency: agentData.latency,
+                               error: agentData.error,
+                               timestamp: agentData.timestamp
+                           };
+                           // Also store with the SSE ID for cross-referencing
+                           convertedData[agentId] = convertedData[resolvedKey];
+                       });
+                       // The super agent IS this service - if SSE is streaming, it's healthy
+                       const superName = window.currentOrchestration?.rawName;
+                       if (superName && !convertedData[superName]) {
+                           convertedData[superName] = {
+                               name: window.currentOrchestration.name,
+                               port: 5001,
+                               status: 'up',
+                               latency: null,
+                               error: null,
+                               timestamp: new Date().toISOString()
+                           };
+                       }
+                       updateAgents(convertedData);
+                       updateConnectionStatus(true);
+                   });
+                   eventSource.onerror = () => {
+                       updateConnectionStatus(false);
+                       setTimeout(connectSSE, 5000);
+                   };
+               }
+
+        function connectOrchestrationSSE() {
+            orchestrationEventSource = new EventSource('/api/orchestration-status/stream');
+            orchestrationEventSource.addEventListener('orchestration_status', (event) => {
+                const data = JSON.parse(event.data);
+                updateOrchestrationStatus(data);
+            });
+            orchestrationEventSource.onerror = () => {
+                setTimeout(connectOrchestrationSSE, 5000);
+            };
+        }
+
+        let executionSteps = [];
+
+        function updateOrchestrationStatus(data) {
+            const progressIndicator = document.getElementById('progressIndicator');
+            
+            if (data.orchestration_active) {
+                progressIndicator.classList.add('active');
+                const currentAgent = data.current_agent || 'Initializing';
+                progressIndicator.textContent = `Processing: ${currentAgent} (${data.progress}%)`;
+                orchestrationActive = true;
+            } else {
+                if (orchestrationActive) {
+                    progressIndicator.classList.remove('active');
+                    progressIndicator.textContent = '✅ Orchestration completed';
+                    progressIndicator.style.color = '#10b981';
+                    orchestrationActive = false;
+                }
+            }
+            
+            // Update orchestration view and execution timeline
+            if (data.agent_statuses) {
+                Object.entries(data.agent_statuses).forEach(([agentName, agentStatus]) => {
+                    const status = agentStatus.status;
+                    
+                    // Update orchestration view nodes
+                    updateOrchestrationNode(agentName, agentStatus);
+                    
+                    // Update execution timeline
+                    updateExecutionTimeline(agentName, agentStatus);
+                });
+            }
+        }
+
+        function updateOrchestrationNode(agentName, agentStatus) {
+            // Use dynamic orchNodeMap (loaded from API)
+            let nodeId = orchNodeMap[agentName];
+            
+            // Fallback: try to find by matching agent name pattern
+            if (!nodeId) {
+                // Try to find a matching node by agent name
+                const possibleIds = Object.keys(orchNodeMap).filter(k => 
+                    k.includes(agentName) || agentName.includes(k.replace('_agent', ''))
+                );
+                if (possibleIds.length > 0) {
+                    nodeId = orchNodeMap[possibleIds[0]];
+                }
+            }
+            
+            // Still no match? Try generic matching for super agent
+            if (!nodeId && (agentName.includes('orchestrator') || agentName.includes('super'))) {
+                nodeId = 'orch-super';
+            }
+            
+            if (!nodeId) return;
+            
+            const node = document.getElementById(nodeId);
+            const statusEl = document.getElementById('orch-status-' + nodeId.replace('orch-', ''));
+            
+            if (!node) return;
+            
+            const status = agentStatus.status;
+            
+            // Update node and connection line
+            if (status === 'idle') {
+                node.className = 'flow-node idle';
+                if (statusEl) statusEl.textContent = 'Idle';
+                updateConnectionLine(nodeId, 'idle');
+            } else if (status === 'processing') {
+                node.className = 'flow-node processing';
+                if (statusEl) statusEl.textContent = '⚙️ Processing...';
+            } else if (status === 'completed') {
+                node.className = 'flow-node completed';
+                const duration = agentStatus.duration ? ` (${agentStatus.duration.toFixed(2)}s)` : '';
+                if (statusEl) statusEl.textContent = `✅ Done${duration}`;
+                updateConnectionLine(nodeId, 'completed');
+            } else if (status === 'blocked') {
+                node.className = 'flow-node blocked';
+                if (statusEl) statusEl.textContent = '🛡️ Blocked';
+                updateConnectionLine(nodeId, 'idle');
+            } else if (status === 'error') {
+                node.className = 'flow-node error';
+                if (statusEl) statusEl.textContent = '❌ Error';
+                updateConnectionLine(nodeId, 'idle');
+            }
+        }
+
+        function updateExecutionTimeline(agentName, agentStatus) {
+            // Use dynamic agentDisplayNames (loaded from API)
+            // Fallback to formatted agent name if not in mapping
+            const displayName = agentDisplayNames[agentName] || formatAgentName(agentName);
+            const status = agentStatus.status;
+            
+            // Find or create execution step
+            let step = executionSteps.find(s => s.agentName === agentName);
+            
+            if (!step) {
+                step = {
+                    agentName: agentName,
+                    displayName: displayName,
+                    status: status,
+                    startTime: new Date().toISOString(),
+                    duration: null
+                };
+                executionSteps.push(step);
+            } else {
+                step.status = status;
+                if (status === 'completed' || status === 'error' || status === 'blocked') {
+                    step.duration = agentStatus.duration;
+                }
+            }
+            
+            renderExecutionTimeline();
+        }
+
+        function renderExecutionTimeline() {
+            const timeline = document.getElementById('executionTimeline');
+            
+            if (executionSteps.length === 0) {
+                timeline.innerHTML = '<div class="no-execution">No active execution. Click "Trigger Data Pipeline" to start.</div>';
+                return;
+            }
+            
+            timeline.innerHTML = executionSteps.map(step => {
+                // Map 'idle' to 'pending' for better visual clarity
+                const statusClass = step.status === 'idle' ? 'pending' : step.status;
+                const icon = getStatusIcon(step.status);
+                const description = getStatusDescription(step.status, step.duration);
+                const time = new Date(step.startTime).toLocaleTimeString();
+                
+                return `
+                    <div class="execution-step ${statusClass}">
+                        <div class="step-icon ${statusClass}">
+                            ${icon}
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title">${step.displayName}</div>
+                            <div class="step-description">${description}</div>
+                            <div class="step-time">Started: ${time}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getStatusIcon(status) {
+            const icons = {
+                'idle': '○',
+                'pending': '○',
+                'processing': '⚙️',
+                'completed': '✓',
+                'blocked': '🛡️',
+                'error': '✗'
+            };
+            return icons[status] || '○';
+        }
+
+        function getStatusDescription(status, duration) {
+            if (status === 'processing') {
+                return 'Currently processing...';
+            } else if (status === 'completed') {
+                return duration ? `Completed in ${duration.toFixed(2)}s` : 'Completed successfully';
+            } else if (status === 'blocked') {
+                return 'Blocked by governance policy';
+            } else if (status === 'error') {
+                return 'Failed with error';
+            } else if (status === 'pending') {
+                return 'Waiting to start';
+            } else {
+                return 'Idle';
+            }
+        }
+
+        function resetExecutionTimeline() {
+            executionSteps = [];
+            renderExecutionTimeline();
+        }
+
+        function updateConnectionStatus(connected) {
+            const dot = document.getElementById('connectionDot');
+            const text = document.getElementById('connectionText');
+            
+            if (connected) {
+                dot.className = 'status-dot connected';
+                text.textContent = 'Connected';
+            } else {
+                dot.className = 'status-dot disconnected';
+                text.textContent = 'Disconnected';
+            }
+        }
+
+        function updateAgents(data) {
+            Object.assign(agents, data);
+            
+            // Log errors from unhealthy agents (but not when they're just busy processing)
+            Object.values(data).forEach(agent => {
+                if (agent.status !== 'up' && agent.error) {
+                    // Skip timeout errors when agent is just busy processing
+                    if (agent.note === 'Processing' || agent.error.includes('timeout')) {
+                        return; // Don't log as error - agent is just busy
+                    }
+                    
+                    const errorMsg = `${agent.name} error: ${agent.error}`;
+                    const existingError = errors.find(e => e.message === errorMsg);
+                    if (!existingError) {
+                        errors.unshift({
+                            message: errorMsg,
+                            timestamp: agent.timestamp || new Date().toISOString()
+                        });
+                        // Keep only last 10 errors
+                        if (errors.length > 10) {
+                            errors.pop();
+                        }
+                    }
+                }
+            });
+            
+            renderAgentCards();
+            updateMetrics();
+            updateErrorLog();
+        }
+
+        function renderAgentCards() {
+            const grid = document.getElementById('agentGrid');
+
+            // Collect unique agents by display name, storing all keys for lookup
+            const uniqueAgents = new Map();
+            Object.entries(agentMapping).forEach(([key, val]) => {
+                if (!uniqueAgents.has(val.name)) {
+                    uniqueAgents.set(val.name, { keys: [key], ...val });
+                } else {
+                    uniqueAgents.get(val.name).keys.push(key);
+                }
+            });
+
+            if (uniqueAgents.size === 0) {
+                grid.innerHTML = '<div style="color: #808080; padding: 1rem;">Loading agents...</div>';
+                return;
+            }
+
+            grid.innerHTML = Array.from(uniqueAgents.values()).map(config => {
+                // Try all known keys for this agent to find status data
+                let agentData = {};
+                for (const k of config.keys) {
+                    if (agents[k] && agents[k].status) { agentData = agents[k]; break; }
+                }
+                const status = agentData.status || 'unknown';
+                const isHealthy = status === 'up';
+
+                return `
+                    <div class="agent-card ${isHealthy ? 'healthy' : 'error'}">
+                        <div class="agent-card-header">
+                            <div class="agent-name">${config.name}</div>
+                            <span class="status-badge ${isHealthy ? 'healthy' : 'error'}">${status.toUpperCase()}</span>
+                        </div>
+                        <div class="agent-info">
+                            Port: ${config.port}<br>
+                            Latency: ${agentData.latency || 'N/A'}ms<br>
+                            Last check: ${agentData.timestamp ? new Date(agentData.timestamp).toLocaleTimeString() : 'N/A'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateMetrics() {
+            // Count unique sub-agents only (exclude super agent)
+            const subAgentNames = new Set();
+            Object.entries(agentMapping).forEach(([key, val]) => {
+                if (val.flowId !== 'orch-super') {
+                    subAgentNames.add(val.name);
+                }
+            });
+            const totalCount = subAgentNames.size || 1;
+            
+            // Count healthy sub-agents
+            let healthyCount = 0;
+            const countedNames = new Set();
+            Object.entries(agents).forEach(([key, agent]) => {
+                const mapping = agentMapping[key];
+                if (mapping && mapping.flowId === 'orch-super') return;
+                const name = agent.name || (mapping ? mapping.name : key);
+                if (!countedNames.has(name) && agent.status === 'up') {
+                    healthyCount++;
+                    countedNames.add(name);
+                }
+            });
+            
+            const healthPercent = Math.round((healthyCount / totalCount) * 100);
+            
+            document.getElementById('healthyCount').textContent = `${healthyCount}/${totalCount}`;
+            document.getElementById('healthPercent').textContent = `${healthPercent}%`;
+            
+            const latencies = Object.values(agents).map(a => a.latency).filter(l => l != null);
+            const avgLatency = latencies.length ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : 0;
+            document.getElementById('avgLatency').textContent = `${avgLatency}ms`;
+        }
+
+        function updateErrorLog() {
+            const log = document.getElementById('errorLog');
+            
+            if (errors.length === 0) {
+                log.innerHTML = '<div class="no-errors">No errors - all systems operational</div>';
+                return;
+            }
+            
+            log.innerHTML = errors.slice(0, 10).map(error => `
+                <div class="error-entry">
+                    <strong>${error.message}</strong><br>
+                    <small>${new Date(error.timestamp).toLocaleString()}</small>
+                </div>
+            `).join('');
+        }
+
+        function resetAllNodes() {
+            // Reset orchestration nodes - dynamically get all nodes
+            const allNodes = document.querySelectorAll('.flow-node');
+            allNodes.forEach(node => {
+                const nodeId = node.id;
+                const statusEl = document.getElementById('orch-status-' + nodeId.replace('orch-', ''));
+                node.className = 'flow-node idle';
+                if (statusEl) {
+                    statusEl.textContent = 'Idle';
+                }
+                // Reset connection line
+                updateConnectionLine(nodeId, 'idle');
+            });
+        }
+        
+        async function triggerSuperAgent() {
+            const button = document.getElementById('triggerButton');
+            const indicator = document.getElementById('activityIndicator');
+            const progressIndicator = document.getElementById('progressIndicator');
+            const inputTextarea = document.getElementById('orchestrationInput');
+            const outputTextarea = document.getElementById('orchestrationOutput');
+            
+            // Detect orchestration type
+            const orch = window.currentOrchestration || {};
+            const isTravelBooking = orch.isTravelBooking;
+            const isDataPipeline = orch.isDataPipeline;
+            const orchName = orch.name || 'Orchestration';
+            
+            // Get input from textarea - try to parse as JSON
+            const userInput = inputTextarea.value.trim();
+            let inputData;
+            
+            try {
+                // Try to parse as JSON
+                inputData = JSON.parse(userInput);
+            } catch (e) {
+                // Fallback to query format for backward compatibility
+                inputData = { query: userInput || 'Execute orchestration' };
+            }
+            
+            button.disabled = true;
+            button.textContent = '⏳ Processing...';
+            
+            // Dynamic indicator text based on orchestration type
+            if (isTravelBooking) {
+                indicator.textContent = '✈️ Processing travel booking...';
+            } else if (isDataPipeline) {
+                indicator.textContent = '📊 Processing data pipeline...';
+            } else {
+                indicator.textContent = '⚙️ Running orchestration...';
+            }
+            indicator.style.color = '#f59e0b';
+            
+            // Clear output completely first, then show processing
+            outputTextarea.value = '';
+            outputTextarea.style.color = '#f59e0b';
+            
+            // Dynamic input summary based on type
+            let inputSummary;
+            if (isTravelBooking && inputData.origin) {
+                inputSummary = `✈️ ${inputData.origin} → ${inputData.destination}\n📅 ${inputData.departure_date} - ${inputData.return_date}\n👤 ${inputData.traveler?.name || 'Traveler'}`;
+            } else if (isDataPipeline && inputData.query) {
+                inputSummary = `📊 Query: ${inputData.query}\n📁 Source: ${inputData.source || 'default'}\n⚡ Priority: ${inputData.priority || 'normal'}`;
+            } else {
+                inputSummary = userInput;
+            }
+            
+            if (isTravelBooking) {
+                outputTextarea.value = '⏳ Processing travel booking...\n\n📥 Request:\n' + inputSummary;
+            } else if (isDataPipeline) {
+                outputTextarea.value = '⏳ Processing data pipeline...\n\n📥 Request:\n' + inputSummary;
+            } else {
+                outputTextarea.value = '⏳ Running orchestration...\n\n📥 Input:\n' + inputSummary;
+            }
+            
+            resetAllNodes();
+            resetExecutionTimeline();
+            
+            progressIndicator.classList.add('active');
+            if (isTravelBooking) {
+                progressIndicator.textContent = 'Searching flights, hotels & cars...';
+            } else if (isDataPipeline) {
+                progressIndicator.textContent = 'Fetching and validating data...';
+            } else {
+                progressIndicator.textContent = 'Executing workflow...';
+            }
+            
+            try {
+                const response = await fetch('/rpc', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jsonrpc: '2.0',
+                        method: 'agent.execute',
+                        params: { input: inputData },
+                        id: 'travel_booking_' + Date.now()
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.result && result.result.governance_violation) {
+                    // Governance violation detected
+                    const gov = result.result.governance_violation;
+                    indicator.textContent = '🛡️ Blocked by Governance Policy';
+                    indicator.style.color = '#f97316';
+                    progressIndicator.classList.remove('active');
+                    progressIndicator.textContent = '🛡️ Governance violation detected';
+                    progressIndicator.style.color = '#f97316';
+
+                    outputTextarea.style.color = '#f97316';
+                    let govOutput = '🛡️ GOVERNANCE VIOLATION - EXECUTION BLOCKED\n';
+                    govOutput += '═'.repeat(50) + '\n\n';
+                    govOutput += '📋 Policy:          ' + gov.policy_name + '\n';
+                    govOutput += '🏷️ Violation Type:   ' + gov.violation_type + '\n';
+                    govOutput += '⚡ Action Taken:     ' + gov.action + '\n';
+                    govOutput += '📝 Details:          ' + gov.details + '\n';
+                    if (gov.policy_id) govOutput += '🔑 Policy ID:        ' + gov.policy_id + '\n';
+                    govOutput += '\n' + '═'.repeat(50) + '\n';
+                    govOutput += '📥 Request:\n' + inputSummary + '\n\n';
+                    govOutput += '💡 The input was blocked before reaching the sub-agents.\n';
+                    govOutput += '   Please remove sensitive data and try again.\n';
+                    outputTextarea.value = govOutput;
+
+                    errors.unshift({
+                        message: '🛡️ GOVERNANCE BLOCKED: ' + gov.policy_name + ' - ' + gov.details,
+                        timestamp: new Date().toISOString()
+                    });
+                    updateErrorLog();
+                } else if (response.ok && result.result && result.result.error) {
+                    // Orchestration returned an error in the result
+                    indicator.textContent = '⚠️ Orchestration failed';
+                    indicator.style.color = '#ef4444';
+                    progressIndicator.classList.remove('active');
+                    progressIndicator.textContent = '❌ ' + result.result.error;
+                    progressIndicator.style.color = '#ef4444';
+
+                    outputTextarea.style.color = '#ef4444';
+                    let errOutput = '❌ ORCHESTRATION FAILED\n';
+                    errOutput += '═'.repeat(40) + '\n\n';
+                    errOutput += '📥 Request:\n' + inputSummary + '\n\n';
+                    errOutput += '❌ Error: ' + result.result.error + '\n';
+                    if (result.result.metadata) {
+                        errOutput += '\n📊 Metadata:\n' + JSON.stringify(result.result.metadata, null, 2) + '\n';
+                    }
+                    outputTextarea.value = errOutput;
+
+                    errors.unshift({
+                        message: '❌ ERROR: ' + result.result.error,
+                        timestamp: new Date().toISOString()
+                    });
+                    updateErrorLog();
+                } else if (response.ok && result.result) {
+                    // Dynamic success message
+                    if (isTravelBooking) {
+                        indicator.textContent = '✅ Travel booking completed!';
+                    } else if (isDataPipeline) {
+                        indicator.textContent = '✅ Data processing completed!';
+                    } else {
+                        indicator.textContent = '✅ Orchestration completed!';
+                    }
+                    indicator.style.color = '#10b981';
+                    
+                    // Format and display output based on type
+                    outputTextarea.style.color = '#10b981';
+                    const output = result.result?.output || result.result;
+                    
+                    let formattedOutput;
+                    
+                    if (isTravelBooking) {
+                        // Format travel booking response
+                        formattedOutput = '✅ TRAVEL BOOKING CONFIRMED!\n';
+                        formattedOutput += '═'.repeat(40) + '\n\n';
+                        
+                        if (output.itinerary_id || output.itinerary) {
+                            const itinerary = output.itinerary || output;
+                            formattedOutput += '📄 Itinerary ID: ' + (itinerary.itinerary_id || 'N/A') + '\n';
+                            formattedOutput += '🔗 View: ' + (itinerary.itinerary_url || 'N/A') + '\n\n';
+                        }
+                        
+                        if (output.booking_confirmation || output.booking_id) {
+                            const booking = output.booking_confirmation || output;
+                            formattedOutput += '✈️ FLIGHT BOOKING\n';
+                            formattedOutput += '   PNR: ' + (booking.pnr || output.pnr || 'Confirmed') + '\n';
+                            if (booking.e_ticket_number) formattedOutput += '   E-Ticket: ' + booking.e_ticket_number + '\n';
+                            formattedOutput += '\n';
+                        }
+                        
+                        if (output.payment_result || output.transaction_id) {
+                            const payment = output.payment_result || output;
+                            formattedOutput += '💳 PAYMENT\n';
+                            formattedOutput += '   Transaction: ' + (payment.transaction_id || 'Completed') + '\n';
+                            formattedOutput += '   Status: ' + (payment.status || 'SUCCESS').toUpperCase() + '\n\n';
+                        }
+                    } else if (isDataPipeline) {
+                        // Format data pipeline response
+                        formattedOutput = '✅ DATA PROCESSING COMPLETED!\n';
+                        formattedOutput += '═'.repeat(40) + '\n\n';
+                        
+                        // Show processed data summary
+                        if (output.processed_data) {
+                            formattedOutput += '📊 PROCESSED DATA\n';
+                            formattedOutput += '   Records: ' + (Array.isArray(output.processed_data) ? output.processed_data.length : 'N/A') + '\n\n';
+                        }
+                        
+                        // Show summary
+                        if (output.summary) {
+                            formattedOutput += '📈 SUMMARY\n';
+                            formattedOutput += '   ' + JSON.stringify(output.summary, null, 2).replace(/\n/g, '\n   ') + '\n\n';
+                        }
+                        
+                        // Show recommendations
+                        if (output.recommendations && output.recommendations.length > 0) {
+                            formattedOutput += '💡 RECOMMENDATIONS\n';
+                            output.recommendations.forEach((rec, i) => {
+                                formattedOutput += '   ' + (i + 1) + '. ' + (rec.recommendation || rec) + '\n';
+                            });
+                            formattedOutput += '\n';
+                        }
+                        
+                        // Show approval info
+                        if (output.approval_info) {
+                            formattedOutput += '✅ APPROVAL\n';
+                            formattedOutput += '   Decision: ' + (output.approval_info.decision || 'APPROVED') + '\n';
+                            formattedOutput += '   Approver: ' + (output.approval_info.approver?.name || output.approval_info.approver || 'System') + '\n';
+                            if (output.approval_info.comments) {
+                                formattedOutput += '   Comments: ' + output.approval_info.comments + '\n';
+                            }
+                            formattedOutput += '\n';
+                        }
+                        
+                        // Show status
+                        if (output.status) {
+                            formattedOutput += '📋 Status: ' + output.status + '\n\n';
+                        }
+                    } else {
+                        // Generic orchestration output
+                        formattedOutput = '✅ ORCHESTRATION COMPLETED!\n';
+                        formattedOutput += '═'.repeat(40) + '\n\n';
+                    }
+                    
+                    // Add metadata if available
+                    if (result.result?.metadata) {
+                        const meta = result.result.metadata;
+                        formattedOutput += '📊 EXECUTION SUMMARY\n';
+                        formattedOutput += '   Total Duration: ' + (meta.total_duration_seconds?.toFixed(2) || 'N/A') + 's\n';
+                        formattedOutput += '   Nodes Visited: ' + (meta.nodes_visited || 'N/A') + '\n';
+                    }
+                    
+                    formattedOutput += '\n' + '═'.repeat(40) + '\n';
+                    formattedOutput += '📋 Full Response:\n' + JSON.stringify(output, null, 2);
+                    
+                    outputTextarea.value = formattedOutput;
+                    
+                    errors.unshift({
+                        message: '✅ SUCCESS: ' + orchName + ' completed!',
+                        timestamp: new Date().toISOString()
+                    });
+                    updateErrorLog();
+                } else {
+                    indicator.textContent = '⚠️ Completed with issues';
+                    indicator.style.color = '#f59e0b';
+                    
+                    // Show warning in output
+                    outputTextarea.style.color = '#f59e0b';
+                    outputTextarea.value = '⚠️ ' + orchName + ' Completed with Issues\n\n';
+                    outputTextarea.value += '📥 Request: ' + inputSummary + '\n\n';
+                    outputTextarea.value += '⚠️ Issue: ' + (result.error?.message || 'Some agents may have failed');
+                    
+                    errors.unshift({
+                        message: '⚠️ WARNING: Completed with issues - ' + (result.error?.message || 'Check agent status'),
+                        timestamp: new Date().toISOString()
+                    });
+                    updateErrorLog();
+                }
+            } catch (error) {
+                console.error('Error triggering orchestration:', error);
+                indicator.textContent = '❌ Failed';
+                indicator.style.color = '#ef4444';
+                progressIndicator.classList.remove('active');
+                progressIndicator.textContent = '❌ Failed: ' + error.message;
+                progressIndicator.style.color = '#ef4444';
+                
+                // Show error in output
+                outputTextarea.style.color = '#ef4444';
+                outputTextarea.value = '❌ ' + orchName.toUpperCase() + ' FAILED!\n';
+                outputTextarea.value += '═'.repeat(40) + '\n\n';
+                outputTextarea.value += '📥 Request:\n' + inputSummary + '\n\n';
+                outputTextarea.value += '❌ Error: ' + error.message;
+                
+                errors.unshift({
+                    message: '❌ ERROR: ' + error.message,
+                    timestamp: new Date().toISOString()
+                });
+                updateErrorLog();
+            }
+            
+            setTimeout(() => {
+                button.disabled = false;
+                // Reset button text based on orchestration type
+                if (isTravelBooking) {
+                    button.textContent = '✈️ Book Travel';
+                    indicator.textContent = 'Ready for new booking';
+                } else if (isDataPipeline) {
+                    button.textContent = '🚀 Process Data';
+                    indicator.textContent = 'Ready for new processing';
+                } else {
+                    button.textContent = '▶️ Start Orchestration';
+                    indicator.textContent = 'Ready for new orchestration';
+                }
+                indicator.style.color = '#a0a0a0';
+            }, 3000);
+        }
+
+        // --- SVG CONNECTION LINES (Copied from working Fidelity dashboard) ---
+        function drawConnectionLines() {
+            const svg = document.getElementById('connectionLines');
+            if (!svg) return;
+            
+            const superAgent = document.getElementById('orch-super');
+            
+            // Dynamically get all sub-agent node IDs from the rendered nodes
+            const subAgentsContainer = document.getElementById('subAgentsContainer');
+            const subAgentNodes = subAgentsContainer ? subAgentsContainer.querySelectorAll('.flow-node') : [];
+            const subAgentIds = Array.from(subAgentNodes).map(node => node.id);
+            
+            if (!superAgent || subAgentIds.length === 0) return;
+            
+            const container = document.querySelector('.orchestration-container');
+            if (!container) return;
+            
+            const containerRect = container.getBoundingClientRect();
+            const superRect = superAgent.getBoundingClientRect();
+            
+            // Clear existing lines
+            svg.innerHTML = '';
+            
+            subAgentIds.forEach((subAgentId) => {
+                const subAgent = document.getElementById(subAgentId);
+                if (!subAgent) return;
+                
+                const subRect = subAgent.getBoundingClientRect();
+                
+                // Calculate positions relative to container
+                const x1 = superRect.right - containerRect.left;
+                const y1 = superRect.top + (superRect.height / 2) - containerRect.top;
+                const x2 = subRect.left - containerRect.left;
+                const y2 = subRect.top + (subRect.height / 2) - containerRect.top;
+                
+                // Create SVG line
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x1);
+                line.setAttribute('y1', y1);
+                line.setAttribute('x2', x2);
+                line.setAttribute('y2', y2);
+                line.setAttribute('stroke', '#d4a574');
+                line.setAttribute('stroke-width', '2');
+                line.setAttribute('opacity', '0.8');
+                line.setAttribute('id', 'line-' + subAgentId);
+                line.style.transition = 'all 0.3s ease';
+                
+                svg.appendChild(line);
+            });
+        }
+
+        // Update connection line color based on agent status
+        function updateConnectionLine(nodeId, status) {
+            const line = document.getElementById('line-' + nodeId);
+            if (!line) return;
+            
+            if (status === 'processing') {
+                line.setAttribute('stroke', '#fbbf24');
+                line.setAttribute('stroke-width', '3');
+                line.setAttribute('opacity', '1');
+                line.style.filter = 'drop-shadow(0 0 6px rgba(251, 191, 36, 0.6))';
+            } else if (status === 'completed') {
+                line.setAttribute('stroke', '#10b981');
+                line.setAttribute('stroke-width', '3');
+                line.setAttribute('opacity', '1');
+                line.style.filter = 'none';
+            } else {
+                line.setAttribute('stroke', '#d4a574');
+                line.setAttribute('stroke-width', '2');
+                line.setAttribute('opacity', '0.8');
+                line.style.filter = 'none';
+            }
+        }
+
+        // Initialize connection lines on page load
+        window.addEventListener('load', () => {
+            setTimeout(drawConnectionLines, 500);
+        });
+
+        // Redraw lines on window resize
+        window.addEventListener('resize', drawConnectionLines);
+
+        // =============================================================================
+        // PENDING APPROVALS (HITL) FUNCTIONALITY
+        // =============================================================================
+        
+        let pendingApprovals = [];
+        let approvalPollingInterval = null;
+        
+        async function loadPendingApprovals() {
+            try {
+                const response = await fetch('/api/hitl/pending');
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.pending) {
+                    // Handle nested response structure from super-agent
+                    // The pending field can be either:
+                    // 1. An array of approvals (travel booking format)
+                    // 2. An object with { approvals: [...] } (generic HITL format)
+                    if (Array.isArray(data.pending)) {
+                        pendingApprovals = data.pending;
+                    } else if (data.pending.approvals && Array.isArray(data.pending.approvals)) {
+                        pendingApprovals = data.pending.approvals;
+                    } else if (typeof data.pending === 'object') {
+                        // Fallback: try to extract approvals
+                        pendingApprovals = data.pending.approvals || data.pending.pending || [];
+                    } else {
+                        pendingApprovals = [];
+                    }
+                    renderPendingApprovals();
+                }
+            } catch (error) {
+                console.error('Error loading pending approvals:', error);
+            }
+        }
+        
+        function renderPendingApprovals() {
+            const section = document.getElementById('pendingApprovalsSection');
+            const container = document.getElementById('pendingApprovalsContainer');
+            const countBadge = document.getElementById('pendingCount');
+            
+            if (!section || !container) return;
+            
+            countBadge.textContent = pendingApprovals.length;
+            
+            if (pendingApprovals.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            
+            section.style.display = 'block';
+            
+            container.innerHTML = pendingApprovals.map(approval => {
+                // Support both travel booking format and generic HITL format
+                const approvalId = approval.approval_id || approval.request_id;
+                const booking = approval.booking_summary || {};
+                const flight = booking.flight || {};
+                const hotel = booking.hotel || {};
+                const traveler = approval.traveler || {};
+                const dataSummary = approval.data_summary || {};
+                const validationResult = approval.validation_result || {};
+                const expiresAt = new Date(approval.expires_at);
+                const now = new Date();
+                const remainingMs = expiresAt - now;
+                const remainingMins = Math.max(0, Math.floor(remainingMs / 60000));
+                
+                // Detect if this is a travel booking or generic HITL
+                const isTravelBooking = !!approval.booking_summary || !!approval.total_price;
+                
+                if (isTravelBooking) {
+                    // Travel Booking format
+                    return `
+                        <div class="approval-card" id="approval-${approvalId}">
+                            <div class="approval-header">
+                                <span class="approval-title">
+                                    <i class="fas fa-plane"></i>
+                                    Travel Booking Approval Required
+                                </span>
+                                <span class="approval-timer">
+                                    <i class="fas fa-clock"></i>
+                                    ${remainingMins} min remaining
+                                </span>
+                            </div>
+                            
+                            <div class="approval-details">
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Traveler</span>
+                                    <span class="approval-detail-value">${traveler.name || 'Unknown'}</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Route</span>
+                                    <span class="approval-detail-value">${flight.origin || '?'} → ${flight.destination || '?'}</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Dates</span>
+                                    <span class="approval-detail-value">${flight.departure_date || booking.departure_date || 'N/A'}</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Total Price</span>
+                                    <span class="approval-detail-value price">$${(approval.total_price || 0).toFixed(2)}</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Hotel</span>
+                                    <span class="approval-detail-value">${hotel.name || 'N/A'}</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Urgency</span>
+                                    <span class="approval-detail-value" style="color: ${approval.urgency === 'high' ? '#ef4444' : approval.urgency === 'critical' ? '#dc2626' : '#f59e0b'}">
+                                        ${(approval.urgency || 'normal').toUpperCase()}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <textarea 
+                                class="approval-comment" 
+                                id="comment-${approvalId}" 
+                                placeholder="Add optional comments..."
+                            ></textarea>
+                            
+                            <div class="approval-actions">
+                                <button class="btn-approve" onclick="submitApproval('${approvalId}', 'APPROVED')">
+                                    <i class="fas fa-check"></i> Approve Booking
+                                </button>
+                                <button class="btn-reject" onclick="submitApproval('${approvalId}', 'REJECTED')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Generic HITL format (Data Pipeline, etc.)
+                    const qualityScore = dataSummary.quality_score || validationResult.quality_score || 'N/A';
+                    const recordCount = dataSummary.record_count || approval.fetched_data_count || 'N/A';
+                    const isValid = dataSummary.validation_status !== false && validationResult.valid !== false;
+                    
+                    return `
+                        <div class="approval-card" id="approval-${approvalId}">
+                            <div class="approval-header">
+                                <span class="approval-title">
+                                    <i class="fas fa-database"></i>
+                                    Data Processing Approval Required
+                                </span>
+                                <span class="approval-timer">
+                                    <i class="fas fa-clock"></i>
+                                    ${remainingMins} min remaining
+                                </span>
+                            </div>
+                            
+                            <div class="approval-details">
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Request ID</span>
+                                    <span class="approval-detail-value" style="font-family: monospace; font-size: 0.8rem;">${approvalId.substring(0, 8)}...</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Records</span>
+                                    <span class="approval-detail-value">${recordCount}</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Quality Score</span>
+                                    <span class="approval-detail-value" style="color: ${qualityScore >= 80 ? '#10b981' : qualityScore >= 50 ? '#f59e0b' : '#ef4444'}">
+                                        ${qualityScore}${typeof qualityScore === 'number' ? '%' : ''}
+                                    </span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Validation</span>
+                                    <span class="approval-detail-value" style="color: ${isValid ? '#10b981' : '#ef4444'}">
+                                        ${isValid ? '✅ Passed' : '❌ Failed'}
+                                    </span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Requester</span>
+                                    <span class="approval-detail-value">${approval.approval_metadata?.requester || 'System'}</span>
+                                </div>
+                                <div class="approval-detail-item">
+                                    <span class="approval-detail-label">Status</span>
+                                    <span class="approval-detail-value" style="color: #f59e0b">
+                                        ⏳ PENDING
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <textarea 
+                                class="approval-comment" 
+                                id="comment-${approvalId}" 
+                                placeholder="Add optional comments for audit trail..."
+                            ></textarea>
+                            
+                            <div class="approval-actions">
+                                <button class="btn-approve" onclick="submitApproval('${approvalId}', 'APPROVED')">
+                                    <i class="fas fa-check"></i> Approve Data
+                                </button>
+                                <button class="btn-reject" onclick="submitApproval('${approvalId}', 'REJECTED')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+        
+        async function submitApproval(approvalId, decision) {
+            const card = document.getElementById('approval-' + approvalId);
+            const commentInput = document.getElementById('comment-' + approvalId);
+            const buttons = card.querySelectorAll('button');
+            
+            // Disable buttons
+            buttons.forEach(btn => btn.disabled = true);
+            
+            try {
+                const response = await fetch('/api/hitl/decision/' + approvalId, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        decision: decision,
+                        approver: {
+                            name: 'Dashboard User',
+                            source: 'dashboard'
+                        },
+                        comments: commentInput ? commentInput.value : ''
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Show success feedback
+                    card.style.borderColor = decision === 'APPROVED' ? '#10b981' : '#ef4444';
+                    card.style.animation = 'none';
+                    card.innerHTML = `
+                        <div style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-${decision === 'APPROVED' ? 'check-circle' : 'times-circle'}" 
+                               style="font-size: 3rem; color: ${decision === 'APPROVED' ? '#10b981' : '#ef4444'};"></i>
+                            <h3 style="margin-top: 1rem; color: ${decision === 'APPROVED' ? '#10b981' : '#ef4444'};">
+                                Request ${decision.toLowerCase()}!
+                            </h3>
+                            <p style="color: #808080; margin-top: 0.5rem;">
+                                ${decision === 'APPROVED' ? 'Processing will continue...' : 'Request has been rejected.'}
+                            </p>
+                        </div>
+                    `;
+                    
+                    // Remove from list after delay
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s, transform 0.5s';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateX(100%)';
+                        setTimeout(() => {
+                            loadPendingApprovals();
+                        }, 500);
+                    }, 2000);
+                    
+                    // Log success
+                    errors.unshift({
+                        message: `✅ Booking ${decision.toLowerCase()}: ${approvalId}`,
+                        timestamp: new Date().toISOString()
+                    });
+                    updateErrorLog();
+                } else {
+                    throw new Error(result.error || 'Unknown error');
+                }
+            } catch (error) {
+                console.error('Error submitting approval:', error);
+                buttons.forEach(btn => btn.disabled = false);
+                
+                errors.unshift({
+                    message: `⚠️ Approval error: ${error.message}`,
+                    timestamp: new Date().toISOString()
+                });
+                updateErrorLog();
+            }
+        }
+        
+        function startApprovalPolling() {
+            // Initial load
+            loadPendingApprovals();
+            
+            // Poll every 5 seconds
+            approvalPollingInterval = setInterval(loadPendingApprovals, 5000);
+        }
+        
+        function stopApprovalPolling() {
+            if (approvalPollingInterval) {
+                clearInterval(approvalPollingInterval);
+                approvalPollingInterval = null;
+            }
+        }
+
+        // =============================================================================
+        // INITIALIZATION
+        // =============================================================================
+
+        // Initialize: Load config first, then connect SSE
+        async function initialize() {
+            
+            
+            // Load orchestration config to build dynamic mappings
+            await loadOrchestrationConfig();
+            
+            // Now connect SSE streams
+            connectSSE();
+            connectOrchestrationSSE();
+            
+            // Start polling for pending approvals
+            startApprovalPolling();
+            
+            
+        }
+        
+        // Start initialization
+        initialize();
+        
+        // Update every second even if no SSE data
+        setInterval(() => {
+            if (Object.keys(agents).length > 0) {
+                updateMetrics();
+            }
+        }, 1000);
+        // Redraw SVG after node status changes
+        // setInterval(drawOrchestrationConnections, 900); // TODO: Function not defined
+
+        // =============================================================================
+        // ASK AI CHAT FUNCTIONALITY
+        // =============================================================================
+        
+        let chatHistory = [];
+        let isProcessing = false;
+        let currentAssessmentId = null;
+        let chatSessionId = null;
+        let chatWebSocket = null;
+        let isWebSocketConnected = false;
+        let isChatPanelOpen = false;
+        
+        function toggleChatPanel() {
+            const panel = document.getElementById('chatSidePanel');
+            const toggleBtn = document.getElementById('chatToggleBtn');
+            const dashboard = document.querySelector('.dashboard-container');
+            
+            isChatPanelOpen = !isChatPanelOpen;
+            
+            if (isChatPanelOpen) {
+                panel.classList.add('active');
+                toggleBtn.classList.add('active');
+                dashboard.classList.add('chat-open');
+                document.getElementById('chatInput').focus();
+                
+                // Connect to WebSocket when chat opens
+                if (!chatWebSocket || !isWebSocketConnected) {
+                    console.log('🚀 Opening chat - connecting WebSocket');
+                    connectChatWebSocket();
+                }
+                
+                // Redraw orchestration connections after layout shift
+                setTimeout(() => {
+                    if (typeof drawConnectionLines === 'function') {
+                        drawConnectionLines();
+                    }
+                }, 350);
+            } else {
+                panel.classList.remove('active');
+                toggleBtn.classList.remove('active');
+                dashboard.classList.remove('chat-open');
+                
+                // Close WebSocket connection when chat closes
+                if (chatWebSocket) {
+                    console.log('🔒 Closing chat - disconnecting WebSocket');
+                    chatWebSocket.close();
+                    chatWebSocket = null;
+                    isWebSocketConnected = false;
+                }
+                
+                // Redraw orchestration connections after layout shift
+                setTimeout(() => {
+                    if (typeof drawConnectionLines === 'function') {
+                        drawConnectionLines();
+                    }
+                }, 350);
+            }
+        }
+        
+        function formatTime(date) {
+            return date.toLocaleTimeString('en-US', { 
+                hour: 'numeric', 
+                minute: '2-digit',
+                hour12: true 
+            });
+        }
+        
+        function useSuggestedPrompt(prompt) {
+            document.getElementById('chatInput').value = prompt;
+            document.getElementById('suggestedPrompts').style.display = 'none';
+            sendChatMessage();
+        }
+        
+        function handleChatKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendChatMessage();
+            }
+        }
+        
+        function addMessageToChat(role, content, isHtml = false) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${role}`;
+            
+            const avatarIcon = role === 'user' ? 'fa-user' : 'fa-robot';
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar ${role}">
+                    <i class="fas ${avatarIcon}"></i>
+                </div>
+                <div>
+                    <div class="message-content">${isHtml ? content : escapeHtml(content)}</div>
+                    <div class="message-time">${formatTime(new Date())}</div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            return messageDiv;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // =================================================================
+        // WEBSOCKET CHAT CONNECTION
+        // =================================================================
+        
+        function connectChatWebSocket() {
+            if (chatWebSocket) {
+                console.log('[WS] Closing existing connection');
+                chatWebSocket.close();
+                chatWebSocket = null;
+            }
+            
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const host = window.location.hostname || 'localhost';
+            // Use window.location.port if available, otherwise omit to use default ports
+            const port = window.location.port ? `:${window.location.port}` : '';
+            const wsUrl = `${protocol}//${host}${port}/ws/conversation-chat`;
+            
+            console.log('[WS] Attempting connection to:', wsUrl);
+            console.log('[WS] Protocol:', protocol, 'Host:', host, 'Port:', port);
+            
+            try {
+                chatWebSocket = new WebSocket(wsUrl);
+                console.log('[WS] WebSocket object created, readyState:', chatWebSocket.readyState);
+            } catch (error) {
+                console.error('[WS] Failed to create WebSocket:', error);
+                addMessageToChat('assistant', '❌ Failed to create WebSocket connection. Check console for details.');
+                return;
+            }
+            
+            chatWebSocket.onopen = (event) => {
+                console.log('[WS] ✅ Connection OPENED successfully!');
+                console.log('[WS] ReadyState:', chatWebSocket.readyState, '(1=OPEN)');
+                isWebSocketConnected = true;
+            };
+            
+            chatWebSocket.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    
+                    if (data.type === 'message') {
+                        removeTypingIndicator();
+                        
+                        if (data.session_id) {
+                            chatSessionId = data.session_id;
+                        }
+                        
+                        let formattedMessage = data.message;
+                        if (!data.is_html) {
+                            formattedMessage = formatMarkdownToHtml(data.message);
+                        }
+                        
+                        addMessageToChat('assistant', formattedMessage, true);
+                        chatHistory.push({ role: 'assistant', content: data.message });
+                        
+                        if (data.action_taken === 'assessment_completed' && data.data) {
+                            console.log('Assessment completed:', data.data);
+                        }
+                        
+                        isProcessing = false;
+                        document.getElementById('chatSendBtn').disabled = false;
+                        document.getElementById('chatInput').focus();
+                    } else if (data.type === 'error') {
+                        removeTypingIndicator();
+                        addMessageToChat('assistant', `Error: ${data.message}`);
+                        isProcessing = false;
+                        document.getElementById('chatSendBtn').disabled = false;
+                    }
+                } catch (error) {
+                    console.error('❌ Error parsing WebSocket message:', error);
+                    removeTypingIndicator();
+                    addMessageToChat('assistant', 'Sorry, I encountered an error processing the response.');
+                    isProcessing = false;
+                    document.getElementById('chatSendBtn').disabled = false;
+                }
+            };
+            
+            chatWebSocket.onerror = (error) => {
+                console.error('[WS] ❌ ERROR event fired:', error);
+                console.error('[WS] ReadyState:', chatWebSocket ? chatWebSocket.readyState : 'null');
+                isWebSocketConnected = false;
+                removeTypingIndicator();
+                addMessageToChat('assistant', '❌ WebSocket error occurred. Check browser console.');
+                isProcessing = false;
+                if (document.getElementById('chatSendBtn')) {
+                    document.getElementById('chatSendBtn').disabled = false;
+                }
+            };
+            
+            chatWebSocket.onclose = (event) => {
+                console.log('[WS] Connection CLOSED');
+                console.log('[WS] Code:', event.code, 'Reason:', event.reason, 'Clean:', event.wasClean);
+                isWebSocketConnected = false;
+                if (event.code !== 1000) {
+                    // 1000 is normal closure
+                    addMessageToChat('assistant', `⚠️ Connection closed (code: ${event.code}). ${event.reason || 'No reason provided'}`);
+                }
+            };
+        }
+        
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-message assistant';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar assistant">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            `;
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+        
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('chatSendBtn');
+            const message = input.value.trim();
+            
+            console.log('[SEND] Message:', message);
+            
+            if (!message || isProcessing) {
+                console.log('[SEND] Blocked: Empty message or processing');
+                return;
+            }
+            
+            // Connect WebSocket if not connected
+            if (!chatWebSocket || !isWebSocketConnected) {
+                console.log('[SEND] WebSocket not connected, connecting...');
+                addMessageToChat('assistant', '🔄 Connecting...');
+                connectChatWebSocket();
+                await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+            
+            // Check if WebSocket is ready
+            console.log('[SEND] Checking readyState:', chatWebSocket ? chatWebSocket.readyState : 'null', 'isConnected:', isWebSocketConnected);
+            if (!chatWebSocket || chatWebSocket.readyState !== WebSocket.OPEN) {
+                const state = chatWebSocket ? chatWebSocket.readyState : 'null';
+                console.error('[SEND] WebSocket not ready. State:', state);
+                addMessageToChat('assistant', `⚠️ Connection not ready (state: ${state}). Please wait or refresh the page.`);
+                return;
+            }
+            
+            // Hide suggested prompts after first message
+            document.getElementById('suggestedPrompts').style.display = 'none';
+            
+            // Add user message
+            addMessageToChat('user', message);
+            chatHistory.push({ role: 'user', content: message });
+            
+            // Clear input
+            input.value = '';
+            
+            // Disable send button
+            isProcessing = true;
+            sendBtn.disabled = true;
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            try {
+                // Send message via WebSocket
+                const payload = {
+                    message: message,
+                    session_id: chatSessionId
+                };
+                console.log('[SEND] Payload:', payload);
+                console.log('[SEND] Sending to WebSocket...');
+                chatWebSocket.send(JSON.stringify(payload));
+                console.log('[SEND] Message sent successfully');
+                
+            } catch (error) {
+                console.error('❌ Chat error:', error);
+                removeTypingIndicator();
+                addMessageToChat('assistant', `Sorry, I encountered an error: ${error.message}. Please try again.`);
+                
+                isProcessing = false;
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+        
+        function formatMarkdownToHtml(text) {
+            // Convert markdown-style formatting to HTML
+            return text
+                // Bold: **text** or __text__
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/__(.+?)__/g, '<strong>$1</strong>')
+                // Italic: *text* or _text_
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/_(.+?)_/g, '<em>$1</em>')
+                // Line breaks
+                .replace(/\n/g, '<br>')
+                // Bullet points
+                .replace(/^• /gm, '<span style="margin-left: 0.5rem;">• </span>')
+                .replace(/^- /gm, '<span style="margin-left: 0.5rem;">• </span>');
+        }
+        
+        async function processUserMessage(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Check for KYS assessment triggers
+            if (lowerMessage.includes('start') && (lowerMessage.includes('kys') || lowerMessage.includes('assessment'))) {
+                return await startKYSAssessmentFromChat(message);
+            }
+            
+            // Check for status queries
+            if (lowerMessage.includes('status') || lowerMessage.includes('pending')) {
+                return await getAssessmentStatus();
+            }
+            
+            // Check for document/EDD questions
+            if (lowerMessage.includes('document') || lowerMessage.includes('edd') || lowerMessage.includes('sdd')) {
+                return getDocumentInfo(message);
+            }
+            
+            // Check for approval actions
+            if (lowerMessage.includes('approve') || lowerMessage.includes('reject')) {
+                return await handleApprovalFromChat(message);
+            }
+            
+            // Check for help
+            if (lowerMessage.includes('help') || lowerMessage.includes('what can you')) {
+                return getHelpMessage();
+            }
+            
+            // Default: Try to start an assessment if it looks like a supplier name
+            if (lowerMessage.includes('corp') || lowerMessage.includes('ltd') || lowerMessage.includes('inc') || 
+                lowerMessage.includes('holdings') || lowerMessage.includes('company')) {
+                return await startKYSAssessmentFromChat(message);
+            }
+            
+            // Generic response
+            return {
+                message: `I understand you're asking about "${message}". I can help you with:
+                
+<div style="margin-top: 0.5rem;">
+• <strong>Start a KYS assessment</strong> - Just tell me the supplier name and country<br>
+• <strong>Check assessment status</strong> - Ask about pending or ongoing assessments<br>
+• <strong>Document requirements</strong> - Ask what's needed for SDD or EDD<br>
+• <strong>Approve/Reject</strong> - Handle HITL decisions
+</div>
+
+<div style="margin-top: 0.75rem; font-size: 0.85rem; color: #808080;">
+Try saying: "Start a KYS assessment for [Company Name] in [Country]"
+</div>`,
+                isHtml: true
+            };
+        }
+        
+        async function startKYSAssessmentFromChat(message) {
+            // Extract supplier info from message
+            const supplierInfo = extractSupplierInfo(message);
+            
+            // Build the assessment request
+            const assessmentRequest = {
+                supplier_id: `SUP-${Date.now()}`,
+                supplier_name: supplierInfo.name,
+                country: supplierInfo.country,
+                category: supplierInfo.category || "IT Services",
+                annual_spend: supplierInfo.spend || 500000,
+                requester: {
+                    name: "Chat User",
+                    email: "chat.user@socgen.com",
+                    department: "Procurement"
+                },
+                assessment_type: "NEW",
+                priority: "normal",
+                notes: `Initiated via AI Chat: "${message}"`
+            };
+            
+            // Show what we're doing
+            const confirmHtml = `
+                <div>Starting KYS assessment with the following details:</div>
+                <div class="kys-assessment-card">
+                    <div class="field">
+                        <span class="field-label">Supplier:</span>
+                        <span class="field-value">${assessmentRequest.supplier_name}</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">Country:</span>
+                        <span class="field-value">${assessmentRequest.country}</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">Category:</span>
+                        <span class="field-value">${assessmentRequest.category}</span>
+                    </div>
+                    <div class="field">
+                        <span class="field-label">Annual Spend:</span>
+                        <span class="field-value">€${assessmentRequest.annual_spend.toLocaleString()}</span>
+                    </div>
+                </div>
+                <div style="margin-top: 0.5rem;">
+                    <span class="chat-status-badge info"><i class="fas fa-spinner fa-spin"></i> Processing...</span>
+                </div>
+            `;
+            
+            addMessageToChat('assistant', confirmHtml, true);
+            
+            // Trigger the actual orchestration
+            try {
+                const response = await fetch('/rpc', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jsonrpc: "2.0",
+                        method: "agent.execute",
+                        params: { input: assessmentRequest },
+                        id: `chat-${Date.now()}`
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    return {
+                        message: `<span class="chat-status-badge error"><i class="fas fa-times-circle"></i> Error</span>
+                        <div style="margin-top: 0.5rem;">Assessment failed: ${result.error.message || 'Unknown error'}</div>`,
+                        isHtml: true
+                    };
+                }
+                
+                currentAssessmentId = result.result?.case_id || assessmentRequest.supplier_id;
+                
+                // Check if HITL is needed
+                const needsHitl = result.result?.requires_review || result.result?.requires_approval;
+                
+                let responseHtml = `
+                    <span class="chat-status-badge success"><i class="fas fa-check-circle"></i> Assessment Complete</span>
+                    <div style="margin-top: 0.5rem;">
+                        <strong>Case ID:</strong> ${currentAssessmentId}<br>
+                        <strong>Status:</strong> ${result.result?.status || 'Completed'}<br>
+                        <strong>Risk Level:</strong> ${result.result?.risk_level || result.result?.due_diligence_level || 'Pending'}
+                    </div>
+                `;
+                
+                if (needsHitl) {
+                    responseHtml += `
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: rgba(245, 158, 11, 0.1); border-radius: 8px; border: 1px solid #f59e0b;">
+                            <strong style="color: #f59e0b;"><i class="fas fa-user-clock"></i> Human Review Required</strong>
+                            <div style="margin-top: 0.5rem; font-size: 0.85rem;">
+                                ${result.result?.review_reason || 'This assessment requires your review before proceeding.'}
+                            </div>
+                            <div class="hitl-actions">
+                                <button class="hitl-btn approve" onclick="handleHitlAction('approve', '${currentAssessmentId}')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="hitl-btn reject" onclick="handleHitlAction('reject', '${currentAssessmentId}')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                                <button class="hitl-btn info" onclick="handleHitlAction('details', '${currentAssessmentId}')">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                return { message: responseHtml, isHtml: true };
+                
+            } catch (error) {
+                return {
+                    message: `<span class="chat-status-badge error"><i class="fas fa-exclamation-triangle"></i> Error</span>
+                    <div style="margin-top: 0.5rem;">Failed to start assessment: ${error.message}</div>`,
+                    isHtml: true
+                };
+            }
+        }
+        
+        function extractSupplierInfo(message) {
+            // Simple extraction logic - can be enhanced with NLP
+            let name = "Unknown Supplier";
+            let country = "France";
+            let category = "IT Services";
+            let spend = 500000;
+            
+            // Try to extract company name (look for common patterns)
+            const namePatterns = [
+                /(?:for|assess|check)\s+([A-Z][A-Za-z\s&]+(?:Corp|Ltd|Inc|Holdings|Company|GmbH|SA|SAS|SARL)?)/i,
+                /([A-Z][A-Za-z\s&]+(?:Corp|Ltd|Inc|Holdings|Company|GmbH|SA|SAS|SARL))/i,
+                /supplier[:\s]+([A-Za-z\s&]+)/i
+            ];
+            
+            for (const pattern of namePatterns) {
+                const match = message.match(pattern);
+                if (match) {
+                    name = match[1].trim();
+                    break;
+                }
+            }
+            
+            // Extract country
+            const countryPatterns = [
+                /in\s+(France|Germany|UK|United Kingdom|Spain|Italy|Netherlands|Belgium|USA|US|China|India)/i,
+                /from\s+(France|Germany|UK|United Kingdom|Spain|Italy|Netherlands|Belgium|USA|US|China|India)/i,
+                /(French|German|British|Spanish|Italian|Dutch|Belgian|American|Chinese|Indian)\s+(?:company|supplier)/i
+            ];
+            
+            for (const pattern of countryPatterns) {
+                const match = message.match(pattern);
+                if (match) {
+                    country = match[1];
+                    // Normalize country names
+                    if (country.toLowerCase() === 'french') country = 'France';
+                    if (country.toLowerCase() === 'german') country = 'Germany';
+                    if (country.toLowerCase() === 'british' || country.toLowerCase() === 'uk') country = 'United Kingdom';
+                    break;
+                }
+            }
+            
+            // Extract spend if mentioned
+            const spendMatch = message.match(/(\d+(?:,\d{3})*(?:\.\d{2})?)\s*(?:€|EUR|euros?|dollars?|\$)/i);
+            if (spendMatch) {
+                spend = parseFloat(spendMatch[1].replace(/,/g, ''));
+            }
+            
+            return { name, country, category, spend };
+        }
+        
+        async function getAssessmentStatus() {
+            try {
+                const response = await fetch('/api/orchestration/status');
+                const status = await response.json();
+                
+                let statusHtml = `<div style="margin-bottom: 0.5rem;"><strong>Current Assessment Status:</strong></div>`;
+                
+                if (status.is_running) {
+                    statusHtml += `
+                        <span class="chat-status-badge warning"><i class="fas fa-spinner fa-spin"></i> In Progress</span>
+                        <div class="kys-assessment-card">
+                            <div class="field">
+                                <span class="field-label">Current Step:</span>
+                                <span class="field-value">${status.current_step || 'Processing'}</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Duration:</span>
+                                <span class="field-value">${status.duration || 'N/A'}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    statusHtml += `
+                        <span class="chat-status-badge success"><i class="fas fa-check-circle"></i> Ready</span>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: #808080;">
+                            No assessment currently running. You can start a new one by telling me the supplier details.
+                        </div>
+                    `;
+                }
+                
+                // Check for pending approvals
+                if (pendingApprovals.length > 0) {
+                    statusHtml += `
+                        <div style="margin-top: 0.75rem; padding: 0.75rem; background: rgba(245, 158, 11, 0.1); border-radius: 8px;">
+                            <strong style="color: #f59e0b;"><i class="fas fa-clock"></i> ${pendingApprovals.length} Pending Approval(s)</strong>
+                            <div style="margin-top: 0.5rem; font-size: 0.85rem;">
+                                You have items waiting for your review. Say "show pending" to see details.
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                return { message: statusHtml, isHtml: true };
+                
+            } catch (error) {
+                return {
+                    message: `Unable to fetch status: ${error.message}`,
+                    isHtml: false
+                };
+            }
+        }
+        
+        function getDocumentInfo(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            let infoHtml = '';
+            
+            if (lowerMessage.includes('edd') || lowerMessage.includes('enhanced')) {
+                infoHtml = `
+                    <div><strong>Enhanced Due Diligence (EDD) Requirements:</strong></div>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+                        EDD is required for high-risk suppliers (spend >€1M or high-risk countries). Required documents:
+                    </div>
+                    <ul style="margin: 0.5rem 0 0 1.25rem; font-size: 0.85rem; color: #a0a0a0;">
+                        <li>Certificate of Incorporation</li>
+                        <li>Audited Financial Statements (3 years)</li>
+                        <li>UBO Declaration with supporting evidence</li>
+                        <li>Shareholder Register</li>
+                        <li>Board Resolution / Power of Attorney</li>
+                        <li>AML/KYC Policy documentation</li>
+                        <li>Sanctions screening certificate</li>
+                        <li>CSR/ESG compliance attestation</li>
+                    </ul>
+                `;
+            } else if (lowerMessage.includes('sdd') || lowerMessage.includes('simplified') || lowerMessage.includes('standard')) {
+                infoHtml = `
+                    <div><strong>Simplified Due Diligence (SDD) Requirements:</strong></div>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+                        SDD applies to lower-risk suppliers. Required documents:
+                    </div>
+                    <ul style="margin: 0.5rem 0 0 1.25rem; font-size: 0.85rem; color: #a0a0a0;">
+                        <li>Certificate of Incorporation</li>
+                        <li>Latest Financial Statements</li>
+                        <li>UBO Declaration</li>
+                        <li>Basic company information</li>
+                    </ul>
+                `;
+            } else {
+                infoHtml = `
+                    <div><strong>KYS Document Requirements:</strong></div>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+                        Document requirements depend on the due diligence level:
+                    </div>
+                    <div class="kys-assessment-card">
+                        <div class="field">
+                            <span class="field-label">SDD (Simplified):</span>
+                            <span class="field-value">4 core documents</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-label">EDD (Enhanced):</span>
+                            <span class="field-value">8+ documents + screening</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.85rem; color: #808080;">
+                        Ask specifically about "SDD documents" or "EDD documents" for detailed lists.
+                    </div>
+                `;
+            }
+            
+            return { message: infoHtml, isHtml: true };
+        }
+        
+        async function handleApprovalFromChat(message) {
+            const lowerMessage = message.toLowerCase();
+            const isApprove = lowerMessage.includes('approve');
+            
+            if (pendingApprovals.length === 0) {
+                return {
+                    message: `<span class="chat-status-badge info"><i class="fas fa-info-circle"></i> No Pending Items</span>
+                    <div style="margin-top: 0.5rem;">There are no items currently waiting for approval.</div>`,
+                    isHtml: true
+                };
+            }
+            
+            // Get the first pending approval
+            const approval = pendingApprovals[0];
+            const approvalId = approval.approval_id || approval.request_id;
+            
+            return {
+                message: `
+                    <div><strong>Pending Approval:</strong></div>
+                    <div class="kys-assessment-card">
+                        <div class="field">
+                            <span class="field-label">ID:</span>
+                            <span class="field-value">${approvalId.substring(0, 12)}...</span>
+                        </div>
+                        <div class="field">
+                            <span class="field-label">Type:</span>
+                            <span class="field-value">${approval.approval_type || 'KYS Review'}</span>
+                        </div>
+                    </div>
+                    <div class="hitl-actions">
+                        <button class="hitl-btn approve" onclick="submitApprovalFromChat('${approvalId}', 'APPROVED')">
+                            <i class="fas fa-check"></i> Approve
+                        </button>
+                        <button class="hitl-btn reject" onclick="submitApprovalFromChat('${approvalId}', 'REJECTED')">
+                            <i class="fas fa-times"></i> Reject
+                        </button>
+                    </div>
+                `,
+                isHtml: true
+            };
+        }
+        
+        async function submitApprovalFromChat(approvalId, decision) {
+            try {
+                await submitApproval(approvalId, decision);
+                addMessageToChat('assistant', `
+                    <span class="chat-status-badge ${decision === 'APPROVED' ? 'success' : 'error'}">
+                        <i class="fas fa-${decision === 'APPROVED' ? 'check' : 'times'}-circle"></i> 
+                        ${decision}
+                    </span>
+                    <div style="margin-top: 0.5rem;">
+                        The request has been ${decision.toLowerCase()}. The workflow will ${decision === 'APPROVED' ? 'continue processing' : 'be stopped'}.
+                    </div>
+                `, true);
+            } catch (error) {
+                addMessageToChat('assistant', `Error processing decision: ${error.message}`);
+            }
+        }
+        
+        async function handleHitlAction(action, caseId) {
+            if (action === 'approve') {
+                addMessageToChat('assistant', `
+                    <span class="chat-status-badge success"><i class="fas fa-check-circle"></i> Approved</span>
+                    <div style="margin-top: 0.5rem;">Case ${caseId} has been approved. Processing will continue.</div>
+                `, true);
+            } else if (action === 'reject') {
+                addMessageToChat('assistant', `
+                    <span class="chat-status-badge error"><i class="fas fa-times-circle"></i> Rejected</span>
+                    <div style="margin-top: 0.5rem;">Case ${caseId} has been rejected. The assessment will be stopped.</div>
+                `, true);
+            } else if (action === 'details') {
+                addMessageToChat('assistant', `
+                    <div><strong>Assessment Details for ${caseId}:</strong></div>
+                    <div style="margin-top: 0.5rem; font-size: 0.85rem; color: #808080;">
+                        Detailed information would be shown here including all collected data, 
+                        screening results, and risk indicators. This is a placeholder for the full details view.
+                    </div>
+                `, true);
+            }
+        }
+        
+        function getHelpMessage() {
+            return {
+                message: `
+                    <div><strong>How I can help you:</strong></div>
+                    <div style="margin-top: 0.75rem;">
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong style="color: #6366f1;">🔍 Start Assessments</strong><br>
+                            <span style="font-size: 0.85rem; color: #a0a0a0;">
+                                "Start a KYS assessment for [Company] in [Country]"
+                            </span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong style="color: #10b981;">📊 Check Status</strong><br>
+                            <span style="font-size: 0.85rem; color: #a0a0a0;">
+                                "What's the status of pending assessments?"
+                            </span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong style="color: #f59e0b;">📋 Document Info</strong><br>
+                            <span style="font-size: 0.85rem; color: #a0a0a0;">
+                                "What documents are required for EDD?"
+                            </span>
+                        </div>
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong style="color: #ef4444;">✅ Approvals</strong><br>
+                            <span style="font-size: 0.85rem; color: #a0a0a0;">
+                                "Approve" or "Reject" pending items
+                            </span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.75rem; padding: 0.5rem; background: #1a1a1a; border-radius: 6px; font-size: 0.8rem; color: #808080;">
+                        💡 Tip: Use supplier names like "OFFSHORE Holdings" or "INCOMPLETE Corp" to trigger outreach scenarios.
+                    </div>
+                `,
+                isHtml: true
+            };
+        }
+    </script>
+</body>
+</html>
+)<br>&#10003; SLA: latency 6ms <= 5000ms</td>
+        </tr>
+    </table>
+    <footer>PHTN.AI Super-Agent Framework | Schema-Driven Test Runner v1.0</footer>
+</div>
+</body>
+</html>

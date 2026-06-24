@@ -1,0 +1,13 @@
+uploads = []
+
+[[generated]]
+id = "1T4hVF6_NgshUBtMDNoJ4"
+uri = "file://artifacts/mockup-sandbox/public/images/photon-hero.png"
+type = "image"
+title = "futuristic dark data center amber"
+
+[[outputs]]
+id = "PBTI0Mkrfiop9T2jILMBy"
+uri = "file://deployment/DEPLOYMENT_REFERENCE.md"
+type = "text"
+title = "PHTN.AI Deployment Reference"

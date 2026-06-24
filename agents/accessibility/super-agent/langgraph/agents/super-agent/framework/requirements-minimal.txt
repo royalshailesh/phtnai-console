@@ -1,0 +1,29 @@
+# =============================================================================
+# PHTN.AI Super-Agent Framework - Minimal Dependencies
+# =============================================================================
+# Use this for lightweight deployments (smaller container image)
+# Build: docker build --build-arg REQUIREMENTS=requirements-minimal.txt ...
+# =============================================================================
+
+# Core Framework (REQUIRED)
+fastapi>=0.111.0,<0.112.0
+uvicorn[standard]>=0.30.0,<0.31.0
+pydantic>=2.11.3
+
+# LangGraph (REQUIRED for orchestration)
+langgraph>=0.1.0
+
+# HTTP Client (REQUIRED for A2A communication)
+httpx>=0.28.1
+
+# SSE (REQUIRED for real-time dashboard)
+sse-starlette>=1.6.5
+
+# JMESPath (REQUIRED for schema mapping)
+jmespath>=1.0.0
+
+# OpenTelemetry (REQUIRED for observability)
+opentelemetry-api>=1.22.0
+opentelemetry-sdk>=1.22.0
+opentelemetry-exporter-otlp>=1.22.0
+

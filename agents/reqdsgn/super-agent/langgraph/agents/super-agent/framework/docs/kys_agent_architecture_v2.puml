@@ -1,0 +1,247 @@
+@startuml KYS_Agent_Architecture_v2
+
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle rectangle
+skinparam roundcorner 15
+
+title **KYS AI Assistant - Multi-Agent Architecture v2**\n**PHTN.ai Platform - LangGraph Orchestration**\n**Human-on-Exception Model**
+
+package "Data Sources (6 Categories)" as DataSources #ECEFF1 {
+  component "1. Official Company\nRegistries & Public\nAuthorities" as DS1 #CFD8DC
+  component "2. Commercial Business\n& Financial Data\nProviders" as DS2 #CFD8DC
+  component "3. Compliance &\nAdverse Media\nSources" as DS3 #CFD8DC
+  component "4. Internal Systems\n& Contractual\nRecords" as DS4 #CFD8DC
+  component "5. Supplier-Provided\n& Third-party\nDocuments" as DS5 #CFD8DC
+  component "6. Operational,\nDecisioning &\nModel Artifacts" as DS6 #CFD8DC
+
+  note as DS1N
+    National registry extracts
+    Registration numbers & status
+    Shareholder/incorporation filings
+  end note
+
+  note as DS2N
+    D&B / Ellipro records
+    Financial metrics
+    NAF / SIC codes
+  end note
+
+  note as DS3N
+    Sanctions/PEP/watchlists
+    Negative news / adverse media
+    Sanction match metadata
+  end note
+
+  note as DS4N
+    Sourcing Hub / CREW / RCT
+    Procurement metadata
+    Prior KYS / SRSM files
+  end note
+
+  note as DS5N
+    Uploaded PDFs & images
+    Extracted document fields
+    Unstructured text
+  end note
+
+  note as DS6N
+    DMN / decision tables
+    SRSM risk scoring formulas
+    Extraction & OCR logs
+  end note
+
+  DS1 .. DS1N
+  DS2 .. DS2N
+  DS3 .. DS3N
+  DS4 .. DS4N
+  DS5 .. DS5N
+  DS6 .. DS6N
+}
+
+package "Sub-Agents (7 Stages)" as SubAgents {
+
+  package "Stage 1: Work Allocation\n& Request Intake" #E8F5E9 {
+    component "Work Allocation Agent\n**[AI]**" as S1Agent
+    component "Case Creator" as S1T1 #C8E6C9
+    component "Risk Triage" as S1T2 #C8E6C9
+    component "Analyst Matcher" as S1T3 #C8E6C9
+
+    S1Agent --> S1T1
+    S1Agent --> S1T2
+    S1Agent --> S1T3
+  }
+
+  package "Stage 2: Preliminary\nChecks & Triage" #E3F2FD {
+    component "Preliminary Checks Agent" as S2Agent
+    component "Company ID Check\n**[AI/ML + GenAI]**" as S2T1 #BBDEFB
+    component "Mandatory Checks\n**[RPA + AI]**" as S2T2 #BBDEFB
+    component "Previous KYS Check\n**[AI]**" as S2T3 #BBDEFB
+    component "SDD/EDD Decision\n**[AI]**" as S2T4 #BBDEFB
+
+    S2Agent --> S2T1
+    S2Agent --> S2T2
+    S2Agent --> S2T3
+    S2Agent --> S2T4
+  }
+
+  package "Stage 3: Data & Document\nCollection" #FFF3E0 {
+    component "Data Collection Agent" as S3Agent
+    component "Proof of Existence\n**[Deterministic]**" as S3T1 #FFE0B2
+    component "Regulation Proof\n**[GenAI + AI]**" as S3T2 #FFE0B2
+    component "FR/Non-FR Routing\n**[AI]**" as S3T3 #FFE0B2
+
+    S3Agent --> S3T1
+    S3Agent --> S3T2
+    S3Agent --> S3T3
+  }
+
+  package "Stage 4: Outreach &\nEvidence Gathering" #FCE4EC {
+    component "Outreach Agent\n**[GenAI + RPA]**" as S4Agent
+    component "Outreach Generator\n**[GenAI]**" as S4T1 #F8BBD0
+    component "Workflow Trigger\n**[RPA]**" as S4T2 #F8BBD0
+    component "Response Interpreter\n**[GenAI]**" as S4T3 #F8BBD0
+
+    S4Agent --> S4T1
+    S4Agent --> S4T2
+    S4Agent --> S4T3
+  }
+
+  package "Stage 5: Data & Document\nAnalysis" #F3E5F5 {
+    component "Document Analysis Agent" as S5Agent
+    component "Company Data Analysis\n**[GenAI]**" as S5T1 #E1BEE7
+    component "Legal Rep ID\n**[AI]**" as S5T2 #E1BEE7
+    component "Turnover & Dependency\n**[AI]**" as S5T3 #E1BEE7
+    component "UBO Identification\n**[AI + GenAI]**" as S5T4 #E1BEE7
+
+    S5Agent --> S5T1
+    S5Agent --> S5T2
+    S5Agent --> S5T3
+    S5Agent --> S5T4
+  }
+
+  package "Stage 6: Screening, Mitigation\n& Exception Handling" #FFEBEE {
+    component "Screening Agent" as S6Agent
+    component "Screening (Sanctions,\nCSR, PEP, NN)\n**[AI + GenAI]**" as S6T1 #FFCDD2
+    component "NN & E&S Materiality\n**[AI + GenAI]**" as S6T2 #FFCDD2
+
+    S6Agent --> S6T1
+    S6Agent --> S6T2
+  }
+
+  package "Stage 7: Risk Calculation,\nReporting & Closure" #E8EAF6 {
+    component "Risk Calculation Agent" as S7Agent
+    component "SRSM Completion\n**[AI]**" as S7T1 #C5CAE9
+    component "Profile Update &\nNotifications\n**[RPA]**" as S7T2 #C5CAE9
+
+    S7Agent --> S7T1
+    S7Agent --> S7T2
+  }
+}
+
+package "Super Agent (4 Capabilities)" as SuperAgent #3E2723 {
+  component "1. Orchestrate\nCase Lifecycle" as SA1 #5D4037
+  component "2. Data Ingestion\n& Evidence\nSynthesis" as SA2 #5D4037
+  component "3. Screening,\nScoring &\nDecisioning" as SA3 #5D4037
+  component "4. Human-in-Loop\nGovernance &\nAuditability" as SA4 #5D4037
+}
+
+SA1 -[#FF8F00,bold]-> S1Agent
+SA1 -[#FF8F00,bold]-> S2Agent
+SA1 -[#FF8F00,bold]-> S3Agent
+SA1 -[#FF8F00,bold]-> S4Agent
+SA2 -[#FF8F00,bold]-> S3Agent
+SA2 -[#FF8F00,bold]-> S5Agent
+SA3 -[#FF8F00,bold]-> S6Agent
+SA3 -[#FF8F00,bold]-> S7Agent
+
+S1Agent -[#4CAF50,dashed]-> S2Agent : State Flow
+S2Agent -[#4CAF50,dashed]-> S3Agent : State Flow
+S3Agent -[#4CAF50,dashed]-> S5Agent : State Flow
+S5Agent -[#4CAF50,dashed]-> S6Agent : State Flow
+S6Agent -[#4CAF50,dashed]-> S7Agent : State Flow
+
+S2Agent -[#FF5722,dotted]-> S4Agent : Outreach
+S3Agent -[#FF5722,dotted]-> S4Agent : Outreach
+S5Agent -[#FF5722,dotted]-> S4Agent : Outreach
+S6Agent -[#FF5722,dotted]-> S4Agent : Outreach
+S7Agent -[#FF5722,dotted]-> S4Agent : Outreach
+
+S4Agent -[#FF5722,dotted]-> S3Agent : Resume
+
+DS1 -[#78909C]-> S2T1
+DS1 -[#78909C]-> S3T1
+DS2 -[#78909C]-> S3T1
+DS2 -[#78909C]-> S5T3
+DS3 -[#78909C]-> S6T1
+DS4 -[#78909C]-> S1T1
+DS4 -[#78909C]-> S2T2
+DS4 -[#78909C]-> S7T1
+DS5 -[#78909C]-> S5T1
+DS6 -[#78909C]-> S2T4
+DS6 -[#78909C]-> S7T1
+
+package "External Systems (Read/Write)" as External #FFF3E0 {
+  database "Sourcing Hub" as SH
+  database "CREW" as CREW
+  database "SharePoint" as SharePoint
+  cloud "Infogreffe" as Infogreffe
+  cloud "D&B" as DNB
+  cloud "Ellipro" as Ellipro
+  cloud "Provigis" as Provigis
+  cloud "INPI" as INPI
+  cloud "Dow Jones" as DowJones
+  cloud "SRM" as SRM
+  cloud "Power BI" as PowerBI
+  component "Outlook" as Outlook
+}
+
+package "Human-on-Exception" as HumanLoop #E1BEE7 {
+  actor "KYS Analyst\n(e.g., Luca)" as Analyst
+  actor "Compliance Reviewer\n(e.g., Sofia)" as Compliance
+}
+
+SA4 -[#9C27B0,bold]-> Analyst : Escalation
+SA4 -[#9C27B0,bold]-> Compliance : Compliance Review
+Analyst -[#9C27B0,dashed]-> SA1 : Resolved
+Compliance -[#9C27B0,dashed]-> SA3 : Approved/Rejected
+
+package "PHTN.ai Platform Infrastructure" as Infra #FFF9C4 {
+  database "PostgreSQL\n(State / Checkpoints)" as Postgres
+  component "Redis\n(Cache)" as Redis
+  component "Kafka\n(Events)" as Kafka
+  component "LangSmith\n(Observability)" as LangSmith
+  component "LangGraph\n(Orchestration)" as LangGraph
+}
+
+SuperAgent --> LangGraph
+SuperAgent --> Postgres
+SuperAgent --> LangSmith
+SA1 --> Redis
+SA4 --> Kafka
+
+legend right
+  |= Component |= Purpose |
+  | Super Agent | 4-capability orchestrator |
+  | Sub-Agents | Stage-specific automation |
+  | Data Sources | 6 categories of input |
+  | External Systems | Read/Write integrations |
+  | Human-on-Exception | Analyst + Compliance review |
+
+  |= AI Enabler |= Color |
+  | AI | ML, classification |
+  | GenAI | LLM-powered |
+  | RPA | Deterministic |
+  | Deterministic | Rule-based |
+
+  |= Arrow |= Meaning |
+  | Gold Solid | Super Agent routing |
+  | Green Dashed | State flow |
+  | Red Dotted | Outreach loop (Stages 2-7) |
+  | Purple | Human escalation |
+  | Gray | Data source access |
+
+  **PHTN.ai Platform**
+  **Systems of Record: SH, CREW, Excel**
+endlegend
+
+@enduml

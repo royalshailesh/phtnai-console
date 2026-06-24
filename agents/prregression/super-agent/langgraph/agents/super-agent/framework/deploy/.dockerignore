@@ -1,0 +1,103 @@
+# =============================================================================
+# PHTN.AI Super-Agent Framework - Docker Ignore
+# =============================================================================
+# Files and directories to exclude from Docker build context
+# This significantly reduces build time and image size
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache
+.coverage
+htmlcov
+.tox
+.nox
+.mypy_cache
+.ruff_cache
+*.egg-info
+dist
+build
+eggs
+*.egg
+
+# Virtual environments
+venv
+.venv
+env
+.env
+ENV
+.env.*
+!.env.example
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.cursor
+
+# Logs and data
+logs/
+*.log
+data/
+*.db
+*.sqlite
+
+# Testing
+tests/
+test_*.py
+*_test.py
+conftest.py
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Local development
+scripts/
+*.sh
+Makefile
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Kubernetes/Helm (not needed in image)
+helm/
+charts/
+*.yaml
+!requirements.txt
+
+# CI/CD
+.github
+.gitlab-ci.yml
+Jenkinsfile
+.circleci
+
+# Node (if dashboard has node_modules)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Secrets (never include)
+*.pem
+*.key
+*.crt
+secrets/
+

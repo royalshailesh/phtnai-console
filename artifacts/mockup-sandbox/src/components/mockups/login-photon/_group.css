@@ -1,0 +1,52 @@
+.photon-cinematic-bg {
+  background-color: #000;
+  background-image: 
+    radial-gradient(ellipse at top left, rgba(234, 181, 113, 0.15) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+}
+
+.photon-cinematic-card {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(234, 181, 113, 0.15);
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 24px 48px -12px rgba(0, 0, 0, 0.8);
+}
+
+.photon-cinematic-input {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+}
+.photon-cinematic-input:focus {
+  border-color: #EAB571 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 1px #EAB571 !important;
+}
+
+.photon-cinematic-btn {
+  background: #EAB571 !important;
+  color: #000 !important;
+  border-radius: 0 !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease;
+}
+.photon-cinematic-btn:hover {
+  background: #E7AA46 !important;
+}
+
+.photon-cinematic-demo-btn {
+  background: #000 !important;
+  color: #EAB571 !important;
+  border-radius: 0 !important;
+  border: 1px solid #EAB571 !important;
+  transition: all 0.2s ease;
+}
+.photon-cinematic-demo-btn:hover {
+  background: rgba(234, 181, 113, 0.1) !important;
+}

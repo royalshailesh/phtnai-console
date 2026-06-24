@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-05-10T13:44:55.725945+00:00",
+  "total": 6,
+  "passed": 0,
+  "failed": 6,
+  "errors": 0,
+  "results": [
+    {
+      "test_id": "TC-SA-001",
+      "name": "Health Check - Super Agent Running",
+      "status": "FAILED",
+      "duration_ms": 11.65,
+      "assertions_passed": 1,
+      "assertions_failed": 2,
+      "error": null,
+      "assertion_details": [
+        {
+          "assertion": "statusCode == 200 (got 404)",
+          "passed": false
+        },
+        {
+          "assertion": "Super-agent health check must return healthy | status == healthy (got: None)",
+          "passed": false
+        },
+        {
+          "assertion": "SLA: latency 12ms <= 1000ms",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test_id": "TC-SA-002",
+      "name": "Full Orchestration - Parallel Sequential Flow",
+      "status": "FAILED",
+      "duration_ms": 220.39,
+      "assertions_passed": 2,
+      "assertions_failed": 2,
+      "error": null,
+      "assertion_details": [
+        {
+          "assertion": "statusCode == 200",
+          "passed": true
+        },
+        {
+          "assertion": "Orchestration must complete successfully | status == SUCCESS (got: success)",
+          "passed": false
+        },
+        {
+          "assertion": "Response must contain processed_data | processed_data exists: False",
+          "passed": false
+        },
+        {
+          "assertion": "SLA: latency 220ms <= 30000ms",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test_id": "TC-SA-003",
+      "name": "Sub-Agent Health Verification",
+      "status": "FAILED",
+      "duration_ms": 1.21,
+      "assertions_passed": 1,
+      "assertions_failed": 2,
+      "error": null,
+      "assertion_details": [
+        {
+          "assertion": "statusCode == 200 (got 404)",
+          "passed": false
+        },
+        {
+          "assertion": "status == healthy (got: None)",
+          "passed": false
+        },
+        {
+          "assertion": "SLA: latency 1ms <= 5000ms",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test_id": "TC-SA-004",
+      "name": "Orchestration Timeout Handling",
+      "status": "FAILED",
+      "duration_ms": 227.88,
+      "assertions_passed": 2,
+      "assertions_failed": 1,
+      "error": null,
+      "assertion_details": [
+        {
+          "assertion": "statusCode == 200",
+          "passed": true
+        },
+        {
+          "assertion": "Orchestration should succeed or degrade gracefully | status in ['SUCCESS', 'PARTIAL'] (got: success)",
+          "passed": false
+        },
+        {
+          "assertion": "SLA: latency 228ms <= 35000ms",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test_id": "TC-SA-005",
+      "name": "Load Test - 100 Concurrent Requests",
+      "status": "FAILED",
+      "duration_ms": 244.75,
+      "assertions_passed": 2,
+      "assertions_failed": 1,
+      "error": null,
+      "assertion_details": [
+        {
+          "assertion": "statusCode == 200",
+          "passed": true
+        },
+        {
+          "assertion": "status == SUCCESS (got: success)",
+          "passed": false
+        },
+        {
+          "assertion": "SLA: latency 245ms <= 60000ms",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "test_id": "TC-SA-006",
+      "name": "Dashboard Accessibility",
+      "status": "FAILED",
+      "duration_ms": 9.59,
+      "assertions_passed": 2,
+      "assertions_failed": 1,
+      "error": null,
+      "assertion_details": [
+        {
+          "assertion": "statusCode == 200",
+          "passed": true
+        },
+        {
+          "assertion": "content-type contains 'text/html' (got: None)",
+          "passed": false
+        },
+        {
+          "assertion": "SLA: latency 10ms <= 5000ms",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

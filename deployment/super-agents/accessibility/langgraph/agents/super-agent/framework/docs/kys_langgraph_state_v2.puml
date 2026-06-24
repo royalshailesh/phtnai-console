@@ -1,0 +1,364 @@
+@startuml KYS_LangGraph_State_Machine_v2
+
+skinparam backgroundColor #FEFEFE
+skinparam roundcorner 10
+
+skinparam state {
+  BackgroundColor #E3F2FD
+}
+
+title **KYS LangGraph State Machine v2**\n**Chat-Driven | Human-on-Exception | Confidence Scoring**\n**PHTN.ai Platform**
+
+[*] --> ChatRequest : User sends chat message
+
+state "Chat Request Received" as ChatRequest #C8E6C9 {
+  state "Parse Natural Language\nRequest" as Parse
+  state "Extract: Supplier, BU,\nSpend, Category" as Extract
+  state "Initialize KYS State\n(Case ID, timestamps)" as Init
+  Parse --> Extract
+  Extract --> Init
+}
+
+ChatRequest --> Stage1
+
+state "Stage 1: Work Allocation\n[AI] 13 min" as Stage1 #E8F5E9 {
+  state "Create Case in\nSourcing Hub" as S1_1
+  state "Triage Risk Level" as S1_2
+  state "Set Case Type +\nDD Level + SLA" as S1_3
+  state "Assign Analyst" as S1_4
+  S1_1 --> S1_2
+  S1_2 --> S1_3
+  S1_3 --> S1_4
+}
+
+note right of Stage1
+  **Chat Response:**
+  "Created Case KYS-2026-0214
+  Case Type: Medium-High
+  DD Level: EDD
+  SLA: 6 days"
+end note
+
+Stage1 --> Stage2
+
+state "Stage 2: Preliminary Checks\n[AI/ML + GenAI, RPA + AI] 27 min" as Stage2 #E3F2FD {
+  state "Company ID Check\n[AI/ML + GenAI]" as S2_1
+  state "Mandatory Checks\n[RPA + AI]" as S2_2
+  state "Company Active?" as S2_D1 #FFF9C4
+  state "Previous KYS Check\n[AI]" as S2_3
+  state "Duplicate?" as S2_D2 #FFF9C4
+  state "SDD/EDD Decision\n[AI]" as S2_4
+  state "Data Consistent?" as S2_D3 #FFF9C4
+
+  S2_1 --> S2_2
+  S2_2 --> S2_D1
+  S2_D1 --> S2_3 : Active
+  S2_D1 --> StopKYS : Inactive
+  S2_3 --> S2_D2
+  S2_D2 --> S2_4 : No Duplicate
+  S2_D2 --> StopKYS : Duplicate
+  S2_4 --> S2_D3
+  S2_D3 --> Stage2Complete : Consistent
+  S2_D3 --> OutreachTrigger : Mismatch
+}
+
+state "Stage 2 Complete" as Stage2Complete #C8E6C9
+Stage2Complete --> Stage3
+
+state "Outreach Trigger" as OutreachTrigger #FFF9C4 {
+  state "Identify Missing Data\nor Inconsistency" as OT1
+  state "Determine Source Stage" as OT2
+  OT1 --> OT2
+}
+
+note left of OutreachTrigger
+  **Triggered from
+  Stages 2, 3, 4,
+  5, 6, or 7**
+end note
+
+OutreachTrigger --> Stage4
+
+state "Stage 3: Data Collection\n[Deterministic, GenAI + AI] 27 min" as Stage3 #FFF3E0 {
+  state "FR / Non-FR?" as S3_D1 #FFF9C4
+
+  state "French Path" as FrenchPath {
+    state "Infogreffe\n[Deterministic]" as FR_1
+    state "Ellipro / Provigis" as FR_2
+    FR_1 --> FR_2
+  }
+
+  state "Non-French Path" as NonFrenchPath {
+    state "AI Route Selection\n[AI]" as NF_1
+    state "Country-specific\nCollection" as NF_2
+    NF_1 --> NF_2
+  }
+
+  state "Regulation Proof\n[GenAI + AI]" as S3_2
+  state "Financial Data\n(Power BI)" as S3_3
+  state "EDD?" as S3_D2 #FFF9C4
+  state "UBO Collection\n(INPI / D&B)" as S3_4
+  state "Data Complete?" as S3_D3 #FFF9C4
+
+  S3_D1 --> FrenchPath : French
+  S3_D1 --> NonFrenchPath : Non-French
+  FrenchPath --> S3_2
+  NonFrenchPath --> S3_2
+  S3_2 --> S3_3
+  S3_3 --> S3_D2
+  S3_D2 --> S3_4 : EDD
+  S3_D2 --> S3_D3 : SDD
+  S3_4 --> S3_D3
+  S3_D3 --> Stage3Complete : Complete
+  S3_D3 --> OutreachTrigger : Incomplete
+}
+
+state "Stage 3 Complete" as Stage3Complete #C8E6C9
+Stage3Complete --> Stage5
+
+state "Stage 4: Outreach\n[GenAI + RPA] 25 min" as Stage4 #FCE4EC {
+  state "Generate Outreach\n[GenAI]" as S4_1
+  state "Send via CREW/Email\n[RPA]" as S4_2
+  state "Schedule Follow-ups\n[RPA]" as S4_3
+  state "Monitor Response" as S4_4
+  state "Response?" as S4_D1 #FFF9C4
+  state "Interpret Response\n[GenAI]" as S4_5
+  state "Follow-up Sequence\n(7 days interval)" as S4_6
+  state "Max Follow-ups?" as S4_D2 #FFF9C4
+  state "Contract Active?" as S4_D3 #FFF9C4
+
+  S4_1 --> S4_2
+  S4_2 --> S4_3
+  S4_3 --> S4_4
+  S4_4 --> S4_D1
+  S4_D1 --> S4_5 : Complete
+  S4_D1 --> S4_1 : Incomplete
+  S4_D1 --> S4_6 : No Response
+  S4_6 --> S4_D2
+  S4_D2 --> S4_D3 : Yes (4 sent)
+  S4_D2 --> S4_6 : No (Wait 7 days)
+  S4_D3 --> S4_6 : Active
+  S4_D3 --> CancelKYS : No Contract
+}
+
+S4_5 --> ResumeFromSource
+
+state "Resume to Source Stage" as ResumeFromSource #C8E6C9
+
+ResumeFromSource --> Stage3 : From Stage 2/3
+ResumeFromSource --> Stage5 : From Stage 5
+ResumeFromSource --> Stage6 : From Stage 6
+
+state "Stage 5: Document Analysis\n[GenAI, AI] 80 min" as Stage5 #F3E5F5 {
+  state "Company Data Analysis\n[GenAI]" as S5_1
+  state "Legal Rep ID\n[AI] (recursive)" as S5_2
+  state "LR is Entity?" as S5_D1 #FFF9C4
+  state "Turnover & Dependency\n[AI]" as S5_3
+  state "EDD Required?" as S5_D2 #FFF9C4
+  state "UBO Identification\n[AI + GenAI]" as S5_4
+  state "Ownership Complete?" as S5_D3 #FFF9C4
+
+  S5_1 --> S5_2
+  S5_2 --> S5_D1
+  S5_D1 --> S5_2 : Yes (Recurse)
+  S5_D1 --> S5_3 : No (Individuals)
+  S5_3 --> S5_D2
+  S5_D2 --> S5_4 : EDD
+  S5_D2 --> AnalysisComplete : SDD
+  S5_4 --> S5_D3
+  S5_D3 --> AnalysisComplete : Complete
+  S5_D3 --> HumanReview : Unresolved
+}
+
+note right of Stage5
+  **Confidence Scores:**
+  - Registry Match: 92%
+  - LR Identification: 86%
+  - Shareholder Data: 72%
+  - OCR Extraction: 78%
+  - Turnover: 88%
+end note
+
+state "Analysis Complete" as AnalysisComplete #C8E6C9
+AnalysisComplete --> Stage6
+
+state "Stage 6: Screening\n[AI + GenAI] 83 min" as Stage6 #FFEBEE {
+  state "CSR Exclusion Check" as S6_1
+  state "CSR Excluded?" as S6_D1 #FFF9C4
+  state "Ask Requester" as S6_2
+  state "Continue?" as S6_D2 #FFF9C4
+  state "Sanctions Screening\n[AI + GenAI]" as S6_3
+  state "Sanctions Hit?" as S6_D3 #FFF9C4
+  state "PEP Screening\n(EDD only)" as S6_4
+  state "NN Required?" as S6_D4 #FFF9C4
+  state "NN & E&S Screening\n[AI + GenAI]" as S6_5
+  state "Materiality Decision" as S6_6
+
+  S6_1 --> S6_D1
+  S6_D1 --> S6_2 : Excluded
+  S6_D1 --> S6_3 : Not Excluded
+  S6_2 --> S6_D2
+  S6_D2 --> S6_3 : Continue
+  S6_D2 --> StopKYS : Stop
+  S6_3 --> S6_D3
+  S6_D3 --> ComplianceEscalation : Hit Found
+  S6_D3 --> S6_4 : No Hit
+  S6_4 --> S6_D4
+  S6_D4 --> S6_5 : Yes
+  S6_D4 --> ScreeningComplete : No
+  S6_5 --> S6_6
+  S6_6 --> ScreeningComplete
+}
+
+state "Screening Complete" as ScreeningComplete #C8E6C9
+ScreeningComplete --> Stage7
+
+state "Human Review\n(KYS Analyst)" as HumanReview #E1BEE7 {
+  state "Assign to Analyst\n(e.g., Luca)" as HR1
+  state "Analyst Reviews\n& Resolves" as HR2
+  state "Update Case State" as HR3
+  HR1 --> HR2
+  HR2 --> HR3
+}
+
+note right of HumanReview
+  **Triggers:**
+  - Unresolved ownership
+  - Data inconsistency
+  - Complex entity matching
+  - Analyst: Luca
+end note
+
+HumanReview --> ResumeFromHuman
+
+state "Resume from\nHuman Review" as ResumeFromHuman #C8E6C9
+
+ResumeFromHuman --> Stage5 : Ownership resolved
+ResumeFromHuman --> Stage6 : Re-run screening
+
+state "Compliance Escalation\n(Compliance Reviewer)" as ComplianceEscalation #E1BEE7 {
+  state "Escalate to Compliance\n(e.g., Sofia)" as CE1
+  state "Review Screening\nResults" as CE2
+  state "Approve / Reject" as CE3
+  CE1 --> CE2
+  CE2 --> CE3
+}
+
+note left of ComplianceEscalation
+  **Triggers:**
+  - Sanctions hit
+  - Materiality decision
+  - Risk report sign-off
+  - Reviewer: Sofia
+end note
+
+ComplianceEscalation --> ComplianceDecision
+
+state "Compliance Decision" as ComplianceDecision #FFF9C4
+
+ComplianceDecision --> Stage6 : Resume screening
+ComplianceDecision --> Stage7 : Approved
+ComplianceDecision --> StopKYS : Rejected
+
+state "Stage 7: Risk Calculation\n[AI, RPA] 27 min" as Stage7 #E8EAF6 {
+  state "Fill SRSM\n[AI]" as S7_1
+  state "Calculate Risk Score\n+ Anomaly Detection" as S7_2
+  state "Risk Rating" as S7_3
+  state "Compliance Sign-off\nRequired?" as S7_D1 #FFF9C4
+  state "Update Sourcing Hub\n[RPA]" as S7_4
+  state "Upload Proofs & SRSM" as S7_5
+  state "CREW Source?" as S7_D2 #FFF9C4
+  state "Update CREW\n[RPA]" as S7_6
+  state "Send Notification\n[RPA]" as S7_7
+  state "Mark Valid 2 Years" as S7_8
+
+  S7_1 --> S7_2
+  S7_2 --> S7_3
+  S7_3 --> S7_D1
+  S7_D1 --> ComplianceEscalation : Yes
+  S7_D1 --> S7_4 : No (Auto-approved)
+  S7_4 --> S7_5
+  S7_5 --> S7_D2
+  S7_D2 --> S7_6 : Yes
+  S7_D2 --> S7_7 : No
+  S7_6 --> S7_7
+  S7_7 --> S7_8
+}
+
+note right of Stage7
+  **Risk Ratings:**
+  Green (acceptable)
+  Amber (elevated)
+  Red (high risk)
+  Critical (block)
+
+  **Key Factors shown:**
+  - Resolved UBOs
+  - Media risk
+  - Dependency ratio
+end note
+
+Stage7 --> KYSComplete
+
+state "KYS Complete" as KYSComplete #A5D6A7 {
+  state "Export Audit Bundle" as AC1
+  state "Generate Lessons\nLearned Note" as AC2
+  state "Close Case" as AC3
+  AC1 --> AC2
+  AC2 --> AC3
+}
+
+state "STOP KYS" as StopKYS #FFCDD2 {
+  state "Log Reason" as SK1
+  state "Notify Requester" as SK2
+  SK1 --> SK2
+}
+
+state "Cancel KYS" as CancelKYS #FFCDD2 {
+  state "No Response +\nNo Contract" as CK1
+  state "Notify & Archive" as CK2
+  CK1 --> CK2
+}
+
+KYSComplete --> [*]
+StopKYS --> [*]
+CancelKYS --> [*]
+
+note right of Stage2
+  **LangGraph Checkpoints:**
+  - After each decision node
+  - Before external API calls
+  - On human escalation
+  - State persisted to PostgreSQL
+end note
+
+note right of Stage4
+  **Outreach Config:**
+  - Interval: 7 days
+  - Max follow-ups: 4
+  - Timeout: 28 days
+  - Triggered: Stages 2-7
+end note
+
+legend right
+  |= State Type |= Color |= Description |
+  | Stage | Blue | Processing Stage |
+  | Decision | Yellow | Routing Decision |
+  | Complete | Green | Stage Completed |
+  | Stop | Red | Process Termination |
+  | Human Review | Purple | Analyst Review |
+  | Compliance | Purple | Compliance Sign-off |
+
+  |= AI Enabler |= Used In |
+  | AI | Stages 1, 2, 3, 5, 7 |
+  | GenAI | Stages 2, 3, 4, 5, 6 |
+  | RPA | Stages 2, 4, 7 |
+  | AI/ML + GenAI | Stage 2 |
+
+  **Platform: PHTN.ai + LangGraph**
+  **State: PostgreSQL + Redis**
+  **Observability: LangSmith**
+  **Current: 255 min | Target: <100 min**
+endlegend
+
+@enduml

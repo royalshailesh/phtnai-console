@@ -1,0 +1,19 @@
+# Auto-generated from agents/reqdsgn/sub-agents/testcase_generator_agent/phtnai/PHTN-AGENT.json — do not edit by hand.
+agent:
+  id: 'reqdsgn-testcase_generator-001'
+  product: 'reqdsgn'
+  port: 7206
+
+env:
+  PHTNAI_PRODUCT: 'reqdsgn'
+  AGENT_ID: 'reqdsgn-testcase_generator-001'
+  BFF_URL: "http://phtnai-bff.phtnai.svc.cluster.local"
+
+service:
+  port: 80
+  targetPort: 7206
+
+probes:
+  liveness:  { path: /healthz }
+  readiness: { path: /healthz }
+  startup:   { path: /healthz }

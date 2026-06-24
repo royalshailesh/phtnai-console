@@ -1,0 +1,554 @@
+WEBVTT
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/5-0
+00:00:03.367 --> 00:00:07.423
+<v Shailesh Kumar>We got the result, okay, 10 pages.
+If I open this, okay,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/5-1
+00:00:07.423 --> 00:00:10.767
+<v Shailesh Kumar>so now tell me what I need to make the
+change.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/9-0
+00:00:13.407 --> 00:00:18.419
+<v Senthilkumar Shanmugam>So, basically, you will have tabs: A, AA,
+AA as a tab. OK,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/6-0
+00:00:16.687 --> 00:00:17.167
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/9-1
+00:00:18.419 --> 00:00:25.045
+<v Senthilkumar Shanmugam>and then you will show in the tab you
+show like how much violations and first</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/7-0
+00:00:19.167 --> 00:00:19.607
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/9-2
+00:00:25.045 --> 00:00:31.247
+<v Senthilkumar Shanmugam>show like AA, so that you know,
+like those are all AA agents. OK, so AA.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/8-0
+00:00:30.607 --> 00:00:31.047
+<v Shailesh Kumar>Open.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/13-0
+00:00:32.207 --> 00:00:36.781
+<v Senthilkumar Shanmugam>issues, findings. And by clicking on that,
+it should be a collapsible.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/10-0
+00:00:33.967 --> 00:00:34.367
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/13-1
+00:00:36.781 --> 00:00:41.098
+<v Senthilkumar Shanmugam>By clicking on the issue finding,
+can you click on the medium one,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/12-0
+00:00:40.047 --> 00:00:40.447
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/13-2
+00:00:41.098 --> 00:00:41.807
+<v Senthilkumar Shanmugam>number one?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/14-0
+00:00:43.647 --> 00:00:44.847
+<v Shailesh Kumar>No, it's not.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/17-0
+00:00:43.647 --> 00:00:48.526
+<v Senthilkumar Shanmugam>Yeah, keeping on that, it should be a no,
+I know it should be a kind of an</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/17-1
+00:00:48.526 --> 00:00:51.910
+<v Senthilkumar Shanmugam>expansion,
+like collapsible exponential where which</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/15-0
+00:00:49.887 --> 00:00:50.287
+<v Shailesh Kumar>Open.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/17-2
+00:00:51.910 --> 00:00:54.447
+<v Senthilkumar Shanmugam>line of the code it it provides all OK.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/16-0
+00:00:53.087 --> 00:00:53.407
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/18-0
+00:00:55.367 --> 00:00:56.287
+<v Shailesh Kumar>Perfect, got it.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/19-0
+00:00:55.607 --> 00:01:00.497
+<v Senthilkumar Shanmugam>It provides which line and left side is
+which line when you expand,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/19-1
+00:01:00.497 --> 00:01:02.367
+<v Senthilkumar Shanmugam>right side is what to fix.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/20-0
+00:01:03.087 --> 00:01:03.487
+<v Shailesh Kumar>Oh.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/22-0
+00:01:04.367 --> 00:01:09.557
+<v Senthilkumar Shanmugam>Okay, problem and then what to fix,
+then you then that guy will know this</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/21-0
+00:01:05.407 --> 00:01:05.767
+<v Shailesh Kumar>**** you.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/22-1
+00:01:09.557 --> 00:01:14.607
+<v Senthilkumar Shanmugam>file, right? He knows like this URL,
+so he can go and fix those things.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/25-0
+00:01:15.247 --> 00:01:20.978
+<v Shailesh Kumar>Okay, okay. I'll make the changes.
+So this is how currently it's working.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/23-0
+00:01:18.447 --> 00:01:18.847
+<v Senthilkumar Shanmugam>Yeah.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/25-1
+00:01:20.978 --> 00:01:27.407
+<v Shailesh Kumar>If you see we are giving the dot MD file
+also with the page for result page, okay?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/24-0
+00:01:28.167 --> 00:01:28.367
+<v Senthilkumar Shanmugam>Mm.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/26-0
+00:01:28.447 --> 00:01:30.447
+<v Shailesh Kumar>I did, so creating the result.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/27-0
+00:01:31.887 --> 00:01:32.367
+<v Senthilkumar Shanmugam>Got it.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/28-0
+00:01:33.407 --> 00:01:34.007
+<v Shailesh Kumar>And then?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/30-0
+00:01:33.447 --> 00:01:37.087
+<v Senthilkumar Shanmugam>Give that export as a PDF,
+so you already have a report, right?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/29-0
+00:01:35.647 --> 00:01:36.047
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/32-0
+00:01:37.607 --> 00:01:39.567
+<v Shailesh Kumar>Download as a bundle or report.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/33-0
+00:01:39.687 --> 00:01:42.367
+<v Senthilkumar Shanmugam>Yeah, yeah, export as an HTML or a PDF.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/34-0
+00:01:44.687 --> 00:01:45.807
+<v Shailesh Kumar>OK, so.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/35-0
+00:01:46.607 --> 00:01:49.807
+<v Senthilkumar Shanmugam>The report they can export it as a HTML
+or PDF. OK.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/36-0
+00:01:50.527 --> 00:01:50.927
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/37-0
+00:01:52.047 --> 00:01:54.207
+<v Shailesh Kumar>So this is how dot MD file it exported.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/38-0
+00:01:54.927 --> 00:01:55.407
+<v Senthilkumar Shanmugam>Mhm.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/40-0
+00:01:56.207 --> 00:02:01.487
+<v Shailesh Kumar>And then we have,
+we can download as a bundle also.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/39-0
+00:02:00.887 --> 00:02:01.087
+<v Senthilkumar Shanmugam>Mm.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/42-0
+00:02:03.407 --> 00:02:07.900
+<v Shailesh Kumar>So this one is done.
+I'll work on your suggestion.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/41-0
+00:02:03.647 --> 00:02:04.127
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/42-1
+00:02:07.900 --> 00:02:10.367
+<v Shailesh Kumar>Then this is the second one.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/45-0
+00:02:11.567 --> 00:02:17.067
+<v Shailesh Kumar>OK, and I'll when I'll run this pipeline,
+it has a five one,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/45-1
+00:02:17.067 --> 00:02:23.919
+<v Shailesh Kumar>it will scan code to the requirement
+design plus open AI test case J meters</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/45-2
+00:02:23.919 --> 00:02:28.607
+<v Shailesh Kumar>plus mock API gap analyzer like that,
+it will work.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/43-0
+00:02:27.727 --> 00:02:27.967
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/44-0
+00:02:29.247 --> 00:02:29.647
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/46-0
+00:02:30.967 --> 00:02:31.407
+<v Shailesh Kumar>Hello?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/47-0
+00:02:33.007 --> 00:02:39.227
+<v Shailesh Kumar>I have to change the UI and then in
+accessibility I have changed those UI</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/47-1
+00:02:39.227 --> 00:02:39.647
+<v Shailesh Kumar>told.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/48-0
+00:02:40.687 --> 00:02:41.087
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/50-0
+00:02:41.887 --> 00:02:45.827
+<v Shailesh Kumar>Okay, and this one is working fine.
+The requirement design is working fine.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/50-1
+00:02:45.827 --> 00:02:48.367
+<v Shailesh Kumar>I have checked and we are getting a good
+result.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/49-0
+00:02:48.847 --> 00:02:49.167
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/53-0
+00:02:49.647 --> 00:02:52.911
+<v Shailesh Kumar>Oh, if I show you, see,
+we got the requirement now,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/53-1
+00:02:52.911 --> 00:02:56.050
+<v Shailesh Kumar>requirement dot empty file.
+We can download also.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/51-0
+00:02:54.767 --> 00:02:55.167
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/53-2
+00:02:56.050 --> 00:02:58.687
+<v Shailesh Kumar>This is how it's creating the requirement.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/52-0
+00:02:59.007 --> 00:02:59.487
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/54-0
+00:03:00.127 --> 00:03:00.927
+<v Shailesh Kumar>And then?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/57-0
+00:03:01.727 --> 00:03:06.266
+<v Shailesh Kumar>We have our design plus API will come
+when design plus API will finish.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/57-1
+00:03:06.266 --> 00:03:10.869
+<v Shailesh Kumar>And then test case and automation.
+We can download as a bundle also as a</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/55-0
+00:03:06.687 --> 00:03:07.287
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/57-2
+00:03:10.869 --> 00:03:11.247
+<v Shailesh Kumar>gible.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/56-0
+00:03:11.087 --> 00:03:11.487
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/60-0
+00:03:12.927 --> 00:03:18.882
+<v Shailesh Kumar>And then we have a PR regression.
+So I have to check this PR regression is</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/58-0
+00:03:17.407 --> 00:03:17.887
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/60-1
+00:03:18.882 --> 00:03:23.487
+<v Shailesh Kumar>working correct or not.
+I'll use some GitHub and do this.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/59-0
+00:03:24.207 --> 00:03:24.607
+<v Senthilkumar Shanmugam>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/62-0
+00:03:25.687 --> 00:03:29.548
+<v Senthilkumar Shanmugam>So once you have done,
+let me know and change the UI pattern</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/61-0
+00:03:25.807 --> 00:03:26.207
+<v Shailesh Kumar>Oh.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/62-1
+00:03:29.548 --> 00:03:32.207
+<v Senthilkumar Shanmugam>similar to KYS or the Smalltalk with Java.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/63-0
+00:03:31.567 --> 00:03:34.455
+<v Shailesh Kumar>So,
+how do you want such suppose this is the</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/63-1
+00:03:34.455 --> 00:03:37.087
+<v Shailesh Kumar>three product, OK? How do you want it to?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/66-0
+00:03:36.007 --> 00:03:38.968
+<v Senthilkumar Shanmugam>No,
+but can you click on the small top or</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/66-1
+00:03:38.968 --> 00:03:42.915
+<v Senthilkumar Shanmugam>else for right?
+I show I pinged you in the group and in</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/64-0
+00:03:41.207 --> 00:03:41.567
+<v Shailesh Kumar>Yes.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/66-2
+00:03:42.915 --> 00:03:44.607
+<v Senthilkumar Shanmugam>the chat. Click on that.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/65-0
+00:03:43.167 --> 00:03:45.127
+<v Shailesh Kumar>Okay, I'll be up right now.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/67-0
+00:03:48.927 --> 00:03:50.287
+<v Senthilkumar Shanmugam>I, I gave you already.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/68-0
+00:03:51.887 --> 00:03:52.207
+<v Shailesh Kumar>Right.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/69-0
+00:03:53.007 --> 00:03:53.727
+<v Senthilkumar Shanmugam>Is that?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/70-0
+00:04:01.967 --> 00:04:02.447
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/73-0
+00:04:05.807 --> 00:04:11.282
+<v Senthilkumar Shanmugam>See the looking neat right the UI and
+then if you open the KYS that also looks</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/71-0
+00:04:08.047 --> 00:04:08.687
+<v Shailesh Kumar>Yes.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/73-1
+00:04:11.282 --> 00:04:16.758
+<v Senthilkumar Shanmugam>neat for left side navigation and so make
+sure that this is a real locally you</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/72-0
+00:04:13.727 --> 00:04:14.047
+<v Shailesh Kumar>One.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/73-2
+00:04:16.758 --> 00:04:20.847
+<v Senthilkumar Shanmugam>already do it in directly right multiple
+times you did it.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/74-0
+00:04:21.647 --> 00:04:25.127
+<v Shailesh Kumar>Yes, yes, I'll do that.
+I'll applicate that, so 100%.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/75-0
+00:04:24.767 --> 00:04:27.460
+<v Senthilkumar Shanmugam>Yeah,
+so they have a new session button where</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/75-1
+00:04:27.460 --> 00:04:30.447
+<v Senthilkumar Shanmugam>they can make a new session and then
+create again.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/76-0
+00:04:30.127 --> 00:04:31.407
+<v Shailesh Kumar>Yeah, yeah.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/78-0
+00:04:32.767 --> 00:04:36.280
+<v Senthilkumar Shanmugam>So, that keep western plus,
+and then we need to double you're using</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/77-0
+00:04:33.247 --> 00:04:33.647
+<v Shailesh Kumar>Sure.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/78-1
+00:04:36.280 --> 00:04:37.727
+<v Senthilkumar Shanmugam>the latest framework, right?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/79-0
+00:04:38.127 --> 00:04:39.487
+<v Shailesh Kumar>Yes, yes, latest.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/80-0
+00:04:39.807 --> 00:04:47.167
+<v Senthilkumar Shanmugam>And then we need to make this available
+as part of the system. What is that?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/81-0
+00:04:49.167 --> 00:04:50.927
+<v Senthilkumar Shanmugam>System agents, OK.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/82-0
+00:04:51.487 --> 00:04:51.967
+<v Shailesh Kumar>Okay.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/84-0
+00:04:52.167 --> 00:04:55.688
+<v Senthilkumar Shanmugam>Will publish that.
+You know what I'm talking about, right?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/83-0
+00:04:55.007 --> 00:04:55.487
+<v Shailesh Kumar>Yes.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/84-1
+00:04:55.688 --> 00:05:00.583
+<v Senthilkumar Shanmugam>So when you log in through our platform,
+you all the tenant group can see this QA</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/84-2
+00:05:00.583 --> 00:05:03.567
+<v Senthilkumar Shanmugam>and they can actually start using from
+there. OK.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/85-0
+00:05:05.327 --> 00:05:05.887
+<v Shailesh Kumar>Got it.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/86-0
+00:05:08.247 --> 00:05:10.207
+<v Senthilkumar Shanmugam>Good, cool. Let me know once you're done.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/88-0
+00:05:10.927 --> 00:05:14.447
+<v Shailesh Kumar>Sure, I'll make this done, and uh,
+any other work, sir?</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/87-0
+00:05:11.727 --> 00:05:11.967
+<v Senthilkumar Shanmugam>So.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/90-0
+00:05:15.087 --> 00:05:18.781
+<v Senthilkumar Shanmugam>No,
+those days like now make sure that they</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/90-1
+00:05:18.781 --> 00:05:23.481
+<v Senthilkumar Shanmugam>also aligned.
+They are almost done with the Cody. Okay,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/90-2
+00:05:23.481 --> 00:05:30.029
+<v Senthilkumar Shanmugam>so I want to make sure that OCR and
+everything does well and then we need to,</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/89-0
+00:05:23.727 --> 00:05:24.127
+<v Shailesh Kumar>Ohh.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/90-3
+00:05:30.029 --> 00:05:33.807
+<v Senthilkumar Shanmugam>what is that?
+We need to optimize the speed.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/92-0
+00:05:34.447 --> 00:05:36.572
+<v Senthilkumar Shanmugam>Okay,
+that's the more important because</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/91-0
+00:05:34.927 --> 00:05:36.287
+<v Shailesh Kumar>Ohh, 7.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/92-1
+00:05:36.572 --> 00:05:40.824
+<v Senthilkumar Shanmugam>customer will come and say for this you
+are taking too much time and then so we</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/92-2
+00:05:40.824 --> 00:05:41.727
+<v Senthilkumar Shanmugam>have to use like.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/93-0
+00:05:41.007 --> 00:05:45.887
+<v Shailesh Kumar>Once, once they will get one happy,
+I'll optimize it.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/94-0
+00:05:46.367 --> 00:05:48.287
+<v Senthilkumar Shanmugam>Yeah, okay, just follow up with him.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/95-0
+00:05:48.847 --> 00:05:50.487
+<v Shailesh Kumar>Okay. Thank you, Sir. Thank you.</v>
+
+b1c17efd-f416-489e-88d4-53d3a85ce639/96-0
+00:05:49.767 --> 00:05:51.847
+<v Senthilkumar Shanmugam>Not very much.</v>

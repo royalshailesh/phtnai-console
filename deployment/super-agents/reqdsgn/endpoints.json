@@ -1,0 +1,14 @@
+{
+  "reqdsgn-automation_generator-001": "http://oreilly-reqdsgn-automation-generator:8080",
+  "automation_generator_agent": "http://oreilly-reqdsgn-automation-generator:8080",
+  "reqdsgn-code_scanner-001": "http://oreilly-reqdsgn-code-scanner:8080",
+  "code_scanner_agent": "http://oreilly-reqdsgn-code-scanner:8080",
+  "reqdsgn-design_generator-001": "http://oreilly-reqdsgn-design-generator:8080",
+  "design_generator_agent": "http://oreilly-reqdsgn-design-generator:8080",
+  "reqdsgn-gap_analyzer-001": "http://oreilly-reqdsgn-gap-analyzer:8080",
+  "gap_analyzer_agent": "http://oreilly-reqdsgn-gap-analyzer:8080",
+  "reqdsgn-requirements_generator-001": "http://oreilly-reqdsgn-requirements-generator:8080",
+  "requirements_generator_agent": "http://oreilly-reqdsgn-requirements-generator:8080",
+  "reqdsgn-testcase_generator-001": "http://oreilly-reqdsgn-testcase-generator:8080",
+  "testcase_generator_agent": "http://oreilly-reqdsgn-testcase-generator:8080"
+}

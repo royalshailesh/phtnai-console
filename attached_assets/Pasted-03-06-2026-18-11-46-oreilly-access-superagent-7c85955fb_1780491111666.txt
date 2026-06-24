@@ -1,0 +1,156 @@
+03/06/2026, 18:11:46
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:55090 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:11:49
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:55102 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:11:54
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:43868 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:11:56
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:43870 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:11:59
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:43880 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:04
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:40968 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:06
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:40980 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:09
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:40996 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:14
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:33324 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:16
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:33326 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:19
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:33340 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:24
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:56440 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:26
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:56452 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:29
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:56462 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:34
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:35394 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:34
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.3.23:56626 - "POST /runs HTTP/1.1" 200 OK
+03/06/2026, 18:12:34
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] _execute start run=run_1780490554892_842cc6b6 bff=https://az-dev.phtn.ai/oreilly-backend
+03/06/2026, 18:12:34
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] sub-agent endpoints from AGENT_URL_* env vars: {'a11y_reporter_agent': 'https://az-dev.phtn.ai/sub-oreilly-access-a11y-report', 'site_auditor_agent': 'https://az-dev.phtn.ai/sub-oreilly-access-site-auditor', 'site_crawler_agent': 'https://az-dev.phtn.ai/sub-oreilly-access-site-crawler'}
+03/06/2026, 18:12:34
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] endpoints=['a11y_reporter_agent', 'site_auditor_agent', 'site_crawler_agent']
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit started → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] node 0 agent_id=site_crawler_agent base=https://az-dev.phtn.ai/sub-oreilly-access-site-crawler
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit node_started → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] calling https://az-dev.phtn.ai/sub-oreilly-access-site-crawler/rpc …
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] node 0 site_crawler_agent SUCCEEDED
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit node_succeeded → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] node 1 agent_id=site_auditor_agent base=https://az-dev.phtn.ai/sub-oreilly-access-site-auditor
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit node_started → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] calling https://az-dev.phtn.ai/sub-oreilly-access-site-auditor/rpc …
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] node 1 site_auditor_agent SUCCEEDED
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit node_succeeded → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] node 2 agent_id=a11y_reporter_agent base=https://az-dev.phtn.ai/sub-oreilly-access-a11y-report
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit node_started → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:35
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] calling https://az-dev.phtn.ai/sub-oreilly-access-a11y-report/rpc …
+03/06/2026, 18:12:36
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:35410 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:39
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:35420 - "GET /health HTTP/1.1" 200 OK
+03/06/2026, 18:12:39
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] node 2 a11y_reporter_agent SUCCEEDED
+03/06/2026, 18:12:39
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit node_succeeded → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:39
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+[super-agent:accessibility] emit succeeded → HTTP 404 from https://az-dev.phtn.ai/oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events: {"detail":"Not Found"}
+03/06/2026, 18:12:44
+oreilly-access-superagent-7c85955fb8-f74dt
+a7410699800203fcf32683f4685d50464b298c7a9ee47b13b01f0ec77a238736
+INFO: 10.224.2.239:41124 - "GET /health HTTP/1.1" 200 OK

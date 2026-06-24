@@ -1,0 +1,19 @@
+# Auto-generated from agents/prregression/sub-agents/pr_diff_analyzer_agent/phtnai/PHTN-AGENT.json — do not edit by hand.
+agent:
+  id: 'prregression-pr_diff_analyzer-001'
+  product: 'prregression'
+  port: 7303
+
+env:
+  PHTNAI_PRODUCT: 'prregression'
+  AGENT_ID: 'prregression-pr_diff_analyzer-001'
+  BFF_URL: "http://phtnai-bff.phtnai.svc.cluster.local"
+
+service:
+  port: 80
+  targetPort: 7303
+
+probes:
+  liveness:  { path: /healthz }
+  readiness: { path: /healthz }
+  startup:   { path: /healthz }

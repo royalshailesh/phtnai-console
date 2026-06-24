@@ -1,0 +1,713 @@
+WEBVTT
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/8-0
+00:00:04.278 --> 00:00:09.186
+<v Senthilkumar Shanmugam>they cannot read,
+maybe they are not able to read, right?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/8-1
+00:00:09.186 --> 00:00:14.433
+<v Senthilkumar Shanmugam>People who disability, right?
+So they cannot see small fonts,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/5-0
+00:00:10.118 --> 00:00:10.518
+<v Shailesh Kumar>But.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/6-0
+00:00:11.558 --> 00:00:12.518
+<v Shailesh Kumar>Okay, got it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/8-2
+00:00:14.433 --> 00:00:21.034
+<v Senthilkumar Shanmugam>they should be seeing big fonts, right?
+And then it should, they cannot read,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/7-0
+00:00:18.358 --> 00:00:18.838
+<v Shailesh Kumar>Yes.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/8-3
+00:00:21.034 --> 00:00:22.558
+<v Senthilkumar Shanmugam>so it should talk.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/9-0
+00:00:22.638 --> 00:00:25.065
+<v Senthilkumar Shanmugam>Basically,
+so all these are comes under</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/9-1
+00:00:25.065 --> 00:00:26.158
+<v Senthilkumar Shanmugam>accessibility, OK?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/10-0
+00:00:26.678 --> 00:00:27.238
+<v Shailesh Kumar>Got it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/13-0
+00:00:27.358 --> 00:00:37.207
+<v Senthilkumar Shanmugam>And then you have WCAG AA AA AA AA is the
+normal. OK, so now what companies will do,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/13-1
+00:00:37.207 --> 00:00:46.478
+<v Senthilkumar Shanmugam>the government will do is if they are not
+accessibility supported any websites.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/12-0
+00:00:46.918 --> 00:00:47.238
+<v Shailesh Kumar>Okay.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/14-0
+00:00:47.118 --> 00:00:50.558
+<v Senthilkumar Shanmugam>They will be fine, like, you know,
+huge millions, OK?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/15-0
+00:00:51.238 --> 00:00:51.638
+<v Shailesh Kumar>Got it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/20-0
+00:00:51.518 --> 00:00:57.609
+<v Senthilkumar Shanmugam>So that is the reason the companies want
+to migrate to accessibility. OK,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/16-0
+00:00:57.118 --> 00:00:57.398
+<v Shailesh Kumar>And.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/20-1
+00:00:57.609 --> 00:01:02.877
+<v Senthilkumar Shanmugam>so in order to do that,
+what what this will do is you will have</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/20-2
+00:01:02.877 --> 00:01:08.804
+<v Senthilkumar Shanmugam>the accessibility URL provided.
+If it is walgreens.com, right? Or coty.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/17-0
+00:01:05.558 --> 00:01:06.038
+<v Shailesh Kumar>Mhm.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/20-3
+00:01:08.804 --> 00:01:12.261
+<v Senthilkumar Shanmugam>com.
+So Coty wants to do to fix all these</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/18-0
+00:01:09.798 --> 00:01:10.158
+<v Shailesh Kumar>Okay.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/20-4
+00:01:12.261 --> 00:01:12.838
+<v Senthilkumar Shanmugam>things.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/22-0
+00:01:13.118 --> 00:01:15.964
+<v Senthilkumar Shanmugam>Okay,
+not only pointing and developer has to go</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/19-0
+00:01:13.958 --> 00:01:14.278
+<v Shailesh Kumar>****.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/22-1
+00:01:15.964 --> 00:01:19.285
+<v Senthilkumar Shanmugam>and fix it. So for that,
+you crawl one by one page URL,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/22-2
+00:01:19.285 --> 00:01:23.495
+<v Senthilkumar Shanmugam>whatever the links available,
+and gather all those things and click on</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/22-3
+00:01:23.495 --> 00:01:26.341
+<v Senthilkumar Shanmugam>that URL.
+It should open a slide panel and show</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/22-4
+00:01:26.341 --> 00:01:31.263
+<v Senthilkumar Shanmugam>what are all the violation on that page.
+And then it will tell exact code where to</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/22-5
+00:01:31.263 --> 00:01:31.678
+<v Senthilkumar Shanmugam>fix it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/24-0
+00:01:32.158 --> 00:01:36.969
+<v Senthilkumar Shanmugam>OK, so, so going forward,
+you will have all the URLs listed,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/21-0
+00:01:33.158 --> 00:01:33.638
+<v Shailesh Kumar>What?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/24-1
+00:01:36.969 --> 00:01:42.964
+<v Senthilkumar Shanmugam>like you list for the crawling rate,
+you list for Cody in the list of URLs,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/24-2
+00:01:42.964 --> 00:01:43.438
+<v Senthilkumar Shanmugam>right?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/23-0
+00:01:44.198 --> 00:01:44.438
+<v Shailesh Kumar>Right.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/26-0
+00:01:44.958 --> 00:01:49.774
+<v Senthilkumar Shanmugam>It's a similar way it lists like the
+crawled URL and then each click URL slide</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/26-1
+00:01:49.774 --> 00:01:54.713
+<v Senthilkumar Shanmugam>panel show the details like where it is
+violated and overall percentage you show</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/25-0
+00:01:52.678 --> 00:01:53.158
+<v Shailesh Kumar>But.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/26-2
+00:01:54.713 --> 00:01:56.238
+<v Senthilkumar Shanmugam>it as a dashboard. Clear.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/28-0
+00:01:57.438 --> 00:02:02.014
+<v Shailesh Kumar>here. I'll make like that. Okay,
+so our second product is,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/27-0
+00:01:58.798 --> 00:01:59.278
+<v Senthilkumar Shanmugam>Thank you.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/28-1
+00:02:02.014 --> 00:02:08.374
+<v Shailesh Kumar>this one is requirement like design and
+test. We just need to give a brief, okay?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/28-2
+00:02:08.374 --> 00:02:12.872
+<v Shailesh Kumar>And then based on that,
+it will create all the documents.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/28-3
+00:02:12.872 --> 00:02:16.518
+<v Shailesh Kumar>So the requirements. So we are,
+first we will.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/30-0
+00:02:16.598 --> 00:02:22.510
+<v Shailesh Kumar>create a requirement dot MD file. Okay,
+we are telling that we are using this</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/30-1
+00:02:22.510 --> 00:02:27.512
+<v Shailesh Kumar>model token is this for creating this.
+This is the MD file ready,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/30-2
+00:02:27.512 --> 00:02:33.349
+<v Shailesh Kumar>operational and error handling and H2S,
+acceptance criteria also, analytics,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/30-3
+00:02:33.349 --> 00:02:36.078
+<v Shailesh Kumar>rollout dependency, sign off change.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/31-0
+00:02:36.358 --> 00:02:43.524
+<v Shailesh Kumar>Change log, so it has created dot MD file,
+and then we have design plus API. OK,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/29-0
+00:02:37.558 --> 00:02:38.038
+<v Senthilkumar Shanmugam>Mhm.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/31-1
+00:02:43.524 --> 00:02:50.249
+<v Shailesh Kumar>this is showing how we can design
+architecture overview and then deployment</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/31-2
+00:02:50.249 --> 00:02:55.558
+<v Shailesh Kumar>runtime decision, component structure,
+and then data model.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/34-0
+00:02:56.278 --> 00:03:01.967
+<v Shailesh Kumar>And then state management API change
+integration like that, it's showing.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/32-0
+00:03:01.038 --> 00:03:01.278
+<v Senthilkumar Shanmugam>Hmm.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/34-1
+00:03:01.967 --> 00:03:06.734
+<v Shailesh Kumar>And then if we open test case,
+this is the test cases we got.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/34-2
+00:03:06.734 --> 00:03:12.500
+<v Shailesh Kumar>This is the metadata and test case and
+acceptance criteria in jerk inform.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/33-0
+00:03:12.478 --> 00:03:12.918
+<v Senthilkumar Shanmugam>Okay.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/34-3
+00:03:12.500 --> 00:03:15.038
+<v Shailesh Kumar>So this is the story and this is.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/35-0
+00:03:15.118 --> 00:03:21.267
+<v Shailesh Kumar>the all test cases in jerkin form.
+And then we have automation.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/35-1
+00:03:21.267 --> 00:03:23.478
+<v Shailesh Kumar>This is the automation.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/36-0
+00:03:23.598 --> 00:03:24.758
+<v Senthilkumar Shanmugam>Yeah, yeah, yeah.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/38-0
+00:03:26.358 --> 00:03:31.602
+<v Shailesh Kumar>So if we see J meter sampler,
+if we need to integrate this,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/38-1
+00:03:31.602 --> 00:03:35.798
+<v Shailesh Kumar>it's not like working,
+but I'll integrate this.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/37-0
+00:03:32.238 --> 00:03:32.598
+<v Senthilkumar Shanmugam>Okay.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/39-0
+00:03:36.318 --> 00:03:39.838
+<v Senthilkumar Shanmugam>Okay, okay. Show me like, okay.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/40-0
+00:03:37.638 --> 00:03:42.678
+<v Shailesh Kumar>This is the XML and this one is also XML.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/41-0
+00:03:43.958 --> 00:03:44.758
+<v Shailesh Kumar>Mukesh.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/42-0
+00:03:45.198 --> 00:03:47.438
+<v Senthilkumar Shanmugam>OK, have you run like JMeter? No.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/44-0
+00:03:47.958 --> 00:03:54.603
+<v Shailesh Kumar>No, no, I have, but I have work,
+I have work on this J meter when I was in</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/43-0
+00:03:49.038 --> 00:03:49.678
+<v Senthilkumar Shanmugam>OK, hi.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/44-1
+00:03:54.603 --> 00:03:56.198
+<v Shailesh Kumar>JPMC, so you know.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/46-0
+00:03:55.438 --> 00:03:58.051
+<v Senthilkumar Shanmugam>Yeah,
+so like give that as a zip file also,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/46-1
+00:03:58.051 --> 00:04:00.784
+<v Senthilkumar Shanmugam>right?
+Download and then next week comes they</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/45-0
+00:03:59.638 --> 00:03:59.878
+<v Shailesh Kumar>Correct.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/46-2
+00:04:00.784 --> 00:04:01.438
+<v Senthilkumar Shanmugam>can run it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/47-0
+00:04:01.958 --> 00:04:04.678
+<v Shailesh Kumar>Got it, got it, so.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/49-0
+00:04:03.998 --> 00:04:09.707
+<v Senthilkumar Shanmugam>Okay, so more usability and cover work,
+PR regression impact, go to title and all,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/49-1
+00:04:09.707 --> 00:04:13.835
+<v Senthilkumar Shanmugam>reduce the font.
+You don't need to use the big real estate.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/49-2
+00:04:13.835 --> 00:04:14.798
+<v Senthilkumar Shanmugam>Can you go up?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/48-0
+00:04:14.678 --> 00:04:15.958
+<v Shailesh Kumar>Ohh, yes.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/50-0
+00:04:16.478 --> 00:04:20.493
+<v Senthilkumar Shanmugam>Use small fonts and white theme.
+Let me know once you're done with it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/51-0
+00:04:19.158 --> 00:04:24.278
+<v Shailesh Kumar>Okay, I'll do this.
+Today only I started and basically...</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/50-1
+00:04:20.493 --> 00:04:21.398
+<v Senthilkumar Shanmugam>Change it and...</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/52-0
+00:04:23.798 --> 00:04:27.438
+<v Senthilkumar Shanmugam>Yeah, yeah, I know. But like,
+confirm with me before you start, okay?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/53-0
+00:04:27.958 --> 00:04:30.918
+<v Shailesh Kumar>Sure, sure, 100%.
+I'll do that from Mister.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/55-0
+00:04:30.558 --> 00:04:35.058
+<v Senthilkumar Shanmugam>OK, OK,
+then this is for this is for a home with</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/54-0
+00:04:32.438 --> 00:04:33.158
+<v Shailesh Kumar>And one more.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/55-1
+00:04:35.058 --> 00:04:35.518
+<v Senthilkumar Shanmugam>Visa.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/56-0
+00:04:36.478 --> 00:04:40.758
+<v Shailesh Kumar>So this one, this one was uh, Rakut,
+we were showing.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/57-0
+00:04:40.158 --> 00:04:44.398
+<v Senthilkumar Shanmugam>No, no, this one, this one is for 50,
+right? Whom did we show last time?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/58-0
+00:04:45.478 --> 00:04:49.558
+<v Shailesh Kumar>I think the conversation was going on in
+Credit One, Credit One only.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/59-0
+00:04:50.038 --> 00:04:53.758
+<v Senthilkumar Shanmugam>Yeah, yeah, created one C1B.
+So we use the C1B logo, right?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/61-0
+00:04:54.198 --> 00:05:00.152
+<v Shailesh Kumar>Okay, okay. I thought that, no,
+I thought that we are doing for photon</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/60-0
+00:04:56.478 --> 00:04:58.798
+<v Senthilkumar Shanmugam>Follow the same pattern you follow.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/61-1
+00:05:00.152 --> 00:05:06.358
+<v Shailesh Kumar>only because Raghu and Balaji and they
+all were doing one one product so.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/62-0
+00:05:07.158 --> 00:05:11.572
+<v Senthilkumar Shanmugam>Yeah, I think, so I think so,
+so we'll call it out as a branding right,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/62-1
+00:05:11.572 --> 00:05:12.798
+<v Senthilkumar Shanmugam>if that is the case.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/66-0
+00:05:12.038 --> 00:05:17.758
+<v Shailesh Kumar>Okay, okay, and Senthil, this team,
+like on-site team,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/63-0
+00:05:14.878 --> 00:05:15.518
+<v Senthilkumar Shanmugam>Okay.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/66-1
+00:05:17.758 --> 00:05:25.454
+<v Shailesh Kumar>it's they are very slow, Senthil,
+like very slow means small, small work,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/64-0
+00:05:19.838 --> 00:05:20.318
+<v Senthilkumar Shanmugam>Mhm.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/65-0
+00:05:23.358 --> 00:05:23.758
+<v Senthilkumar Shanmugam>Yeah.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/66-2
+00:05:25.454 --> 00:05:30.758
+<v Shailesh Kumar>they they are not able to do and debug
+the things.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/67-0
+00:05:31.398 --> 00:05:31.958
+<v Shailesh Kumar>So...</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/69-0
+00:05:31.518 --> 00:05:34.478
+<v Senthilkumar Shanmugam>Yeah, yeah, understood, so then.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/68-0
+00:05:33.878 --> 00:05:34.518
+<v Shailesh Kumar>I, I...</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/72-0
+00:05:36.078 --> 00:05:41.856
+<v Shailesh Kumar>I fixed the thing and given the repo,
+told very clearly that take a checkout,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/70-0
+00:05:36.398 --> 00:05:36.798
+<v Senthilkumar Shanmugam>Yeah.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/72-1
+00:05:41.856 --> 00:05:46.598
+<v Shailesh Kumar>whatever you are doing,
+push the code in the same repo, use it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/71-0
+00:05:45.758 --> 00:05:45.918
+<v Senthilkumar Shanmugam>Mm.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/73-0
+00:05:47.958 --> 00:05:53.045
+<v Shailesh Kumar>Even though they have done the mess,
+I don't know why escalation came,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/73-1
+00:05:53.045 --> 00:05:56.198
+<v Shailesh Kumar>even we have completed this 10 days
+before.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/76-0
+00:05:56.718 --> 00:06:00.445
+<v Senthilkumar Shanmugam>Yeah, yeah,
+that's that's the I don't know,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/76-1
+00:06:00.445 --> 00:06:06.882
+<v Senthilkumar Shanmugam>that's how it is these days like slow,
+so what what I we want to do is like</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/74-0
+00:06:06.678 --> 00:06:07.238
+<v Shailesh Kumar>Cheers.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/76-2
+00:06:06.882 --> 00:06:12.642
+<v Senthilkumar Shanmugam>let's get in involved, OK?
+Make sure they have they are checking in</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/76-3
+00:06:12.642 --> 00:06:15.438
+<v Senthilkumar Shanmugam>the photons bit bucket first, OK?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/75-0
+00:06:14.918 --> 00:06:15.478
+<v Shailesh Kumar>Correct.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/79-0
+00:06:15.998 --> 00:06:19.936
+<v Senthilkumar Shanmugam>And then they have to sync this to their
+platform instead of it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/79-1
+00:06:19.936 --> 00:06:23.208
+<v Senthilkumar Shanmugam>It's not the other way around. Okay,
+once it is done.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/77-0
+00:06:22.038 --> 00:06:22.358
+<v Shailesh Kumar>Alright.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/79-2
+00:06:23.208 --> 00:06:26.359
+<v Senthilkumar Shanmugam>So first let them ask to commit from
+there to here.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/79-3
+00:06:26.359 --> 00:06:30.842
+<v Senthilkumar Shanmugam>You take the code and then use the
+incursor like merge it and then put it</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/78-0
+00:06:27.638 --> 00:06:27.958
+<v Shailesh Kumar>Yes.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/79-4
+00:06:30.842 --> 00:06:34.053
+<v Senthilkumar Shanmugam>like one code,
+then ask them to sync always from the</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/79-5
+00:06:34.053 --> 00:06:34.478
+<v Senthilkumar Shanmugam>photon.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/80-0
+00:06:34.638 --> 00:06:37.918
+<v Senthilkumar Shanmugam>For, until, until, like, you know,
+everything is settled down.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/81-0
+00:06:38.918 --> 00:06:39.638
+<v Shailesh Kumar>Got it.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/82-0
+00:06:40.558 --> 00:06:41.758
+<v Senthilkumar Shanmugam>Okay, you.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/83-0
+00:06:40.758 --> 00:06:46.678
+<v Shailesh Kumar>One more POC came Senthil Mountain Iron
+Mountain or something Mountain Iron.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/84-0
+00:06:47.278 --> 00:06:47.998
+<v Senthilkumar Shanmugam>Oh yeah, yeah.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/85-0
+00:06:49.158 --> 00:06:49.998
+<v Senthilkumar Shanmugam>What is the BOC?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/86-0
+00:06:49.398 --> 00:06:53.158
+<v Shailesh Kumar>Any work is there, then let me know.
+I'll do that.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/87-0
+00:06:53.638 --> 00:06:57.317
+<v Senthilkumar Shanmugam>Yeah, I haven't got any.
+So let's stick to this, whatever you do,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/87-1
+00:06:57.317 --> 00:07:00.718
+<v Senthilkumar Shanmugam>this QE conversion and the Dutch process
+you've done, right?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/88-0
+00:07:00.758 --> 00:07:06.721
+<v Shailesh Kumar>That course is done some DevOps issue I
+am like working with DevOps team tomorrow</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/88-1
+00:07:06.721 --> 00:07:08.758
+<v Shailesh Kumar>all the things will be live.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/90-0
+00:07:09.038 --> 00:07:12.944
+<v Senthilkumar Shanmugam>Okay,
+are you taking the latest super agent and</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/89-0
+00:07:11.798 --> 00:07:12.278
+<v Shailesh Kumar>Same on.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/90-1
+00:07:12.944 --> 00:07:13.758
+<v Senthilkumar Shanmugam>sub agent?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/91-0
+00:07:13.478 --> 00:07:14.998
+<v Shailesh Kumar>Yes, yes, latest one.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/92-0
+00:07:14.758 --> 00:07:18.238
+<v Senthilkumar Shanmugam>With the LLM library they built,
+are you using a library or not?</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/93-0
+00:07:18.678 --> 00:07:24.779
+<v Shailesh Kumar>Library till now, Narsimha is not passed.
+Once he will update the framework,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/93-1
+00:07:24.779 --> 00:07:27.078
+<v Shailesh Kumar>I'll update the code as well.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/94-0
+00:07:29.358 --> 00:07:33.638
+<v Senthilkumar Shanmugam>Yeah, I need that, like,
+why these ways are not updated? I got a...</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/95-0
+00:07:38.998 --> 00:07:44.601
+<v Shailesh Kumar>Their team is also Senthil very slow,
+like a lot of people are sitting idle in</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/95-1
+00:07:44.601 --> 00:07:45.878
+<v Shailesh Kumar>the Chennai still.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/96-0
+00:07:47.638 --> 00:07:50.598
+<v Shailesh Kumar>Yeah, not getting a good result.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/97-0
+00:07:52.198 --> 00:07:55.505
+<v Senthilkumar Shanmugam>Yeah, yeah, wait for it. It will come.
+I'm stuck with, and otherwise,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/97-1
+00:07:55.505 --> 00:07:57.678
+<v Senthilkumar Shanmugam>in the we would have gone in a different
+way.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/98-0
+00:07:58.118 --> 00:08:01.463
+<v Shailesh Kumar>So, so, sir,
+once I'll talk with Narayanswamy,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/98-1
+00:08:01.463 --> 00:08:06.231
+<v Shailesh Kumar>once I'll get the latest,
+I'll update all the code in the library,</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/98-2
+00:08:06.231 --> 00:08:08.438
+<v Shailesh Kumar>which will support the library.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/99-0
+00:08:09.438 --> 00:08:09.918
+<v Senthilkumar Shanmugam>Okay.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/101-0
+00:08:10.358 --> 00:08:15.318
+<v Shailesh Kumar>Okay, okay, so thank you. Sen, thank you.
+Going to work on this, Koti. I'll merge.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/100-0
+00:08:11.518 --> 00:08:12.958
+<v Senthilkumar Shanmugam>OK, bye.</v>
+
+7bc25edf-bcc2-48eb-b020-9ea22600b199/102-0
+00:08:14.958 --> 00:08:17.278
+<v Senthilkumar Shanmugam>Okay. Yeah, yeah, please. Bye.</v>

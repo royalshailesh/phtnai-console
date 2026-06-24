@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYS AI Assistant - PHTN.AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f5f5;
+            color: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* PHTN.AI Header - matching platform style */
+        .header {
+            background: #1a1a2e;
+            color: white;
+            padding: 0 1.5rem;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #2d2d44;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #d4a574 0%, #c4956a 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-size: 0.9rem;
+        }
+
+        .page-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #a0a0b0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #a0a0b0;
+        }
+
+        .header-stat .value {
+            color: white;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            background: #10b981;
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .status-badge.disconnected {
+            background: #ef4444;
+        }
+
+        .header-btn {
+            background: transparent;
+            border: 1px solid #3d3d5c;
+            color: #a0a0b0;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            background: #2d2d44;
+            color: white;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Left Panel - Process Flow (75%) */
+        .process-panel {
+            width: 75%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .panel-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fafbfc;
+        }
+
+        .panel-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .panel-title i {
+            color: #d4a574;
+        }
+
+        .panel-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .stat-value.completed { color: #10b981; }
+        .stat-value.active { color: #d4a574; }
+        .stat-value.pending { color: #6b7280; }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Process Content */
+        .process-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 1.5rem;
+        }
+
+        /* Agent Cards */
+        .agents-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .agent-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 10px 0 0 10px;
+            background: #e5e7eb;
+            transition: background 0.3s ease;
+        }
+
+        .agent-card.pending::before { background: #d1d5db; }
+        .agent-card.active::before { background: #d4a574; }
+        .agent-card.completed::before { background: #10b981; }
+        .agent-card.error::before { background: #ef4444; }
+        .agent-card.hitl::before { background: #f59e0b; }
+
+        .agent-card.active {
+            border-color: #d4a574;
+            background: #fffbf5;
+            box-shadow: 0 2px 8px rgba(212, 165, 116, 0.15);
+        }
+
+        .agent-card.completed {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+
+        .agent-card.hitl {
+            border-color: #fcd34d;
+            background: #fffbeb;
+            animation: hitlPulse 2s infinite;
+        }
+
+        @keyframes hitlPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+        }
+
+        .agent-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .agent-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: white;
+        }
+
+        /* Agent colors matching process flow */
+        .agent-card[data-agent="1"] .agent-number { background: #22c55e; }
+        .agent-card[data-agent="2"] .agent-number { background: #3b82f6; }
+        .agent-card[data-agent="3"] .agent-number { background: #f97316; }
+        .agent-card[data-agent="4"] .agent-number { background: #ec4899; }
+        .agent-card[data-agent="5"] .agent-number { background: #a855f7; }
+        .agent-card[data-agent="6"] .agent-number { background: #ef4444; }
+        .agent-card[data-agent="7"] .agent-number { background: #6366f1; }
+
+        .agent-info h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.25rem;
+        }
+
+        .agent-tech {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 500;
+        }
+
+        .tech-badge.hitl {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .agent-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .agent-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .status-icon.pending { background: #f3f4f6; color: #9ca3af; }
+        .status-icon.active { background: #d4a574; color: white; }
+        .status-icon.active i { animation: spin 1s linear infinite; }
+        .status-icon.completed { background: #10b981; color: white; }
+        .status-icon.error { background: #ef4444; color: white; }
+        .status-icon.hitl { background: #f59e0b; color: white; }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .agent-duration {
+            font-size: 0.8rem;
+            color: #6b7280;
+            min-width: 60px;
+            text-align: right;
+        }
+
+        /* Agent Details (expandable) */
+        .agent-details {
+            display: none;
+            width: 100%;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .agent-card.active .agent-details,
+        .agent-card.hitl .agent-details {
+            display: block;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 0.85rem;
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .hitl-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .hitl-btn {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .hitl-btn.approve {
+            background: #10b981;
+            color: white;
+        }
+
+        .hitl-btn.approve:hover { background: #059669; }
+
+        .hitl-btn.reject {
+            background: white;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        .hitl-btn.reject:hover {
+            background: #fef2f2;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            padding: 1rem 1.5rem;
+            background: #fafbfc;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .progress-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #d4a574;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4a574, #c4956a);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Legend */
+        .legend {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            color: #6b7280;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        .legend-dot.pending { background: #d1d5db; }
+        .legend-dot.active { background: #d4a574; }
+        .legend-dot.completed { background: #10b981; }
+        .legend-dot.hitl { background: #f59e0b; }
+        .legend-dot.error { background: #ef4444; }
+
+        /* Right Panel - Chat (25%) */
+        .chat-panel {
+            width: 25%;
+            min-width: 320px;
+            background: #fafbfc;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #e5e7eb;
+        }
+
+        .chat-header {
+            padding: 1rem 1.25rem;
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .chat-header-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-header-title i {
+            color: #d4a574;
+        }
+
+        .chat-header-subtitle {
+            font-size: 0.75rem;
+            color: #a0a0b0;
+            margin-top: 0.25rem;
+        }
+
+        /* Chat Messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f5f5f5;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 95%;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+            align-self: flex-end;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .message.assistant .message-avatar {
+            background: #1a1a2e;
+            color: #d4a574;
+        }
+
+        .message.user .message-avatar {
+            background: #d4a574;
+            color: white;
+        }
+
+        .message-body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message.user .message-body {
+            align-items: flex-end;
+        }
+
+        .message-content {
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .message.assistant .message-content {
+            background: white;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px 12px 12px 4px;
+        }
+
+        .message.user .message-content {
+            background: #1a1a2e;
+            color: white;
+            border-radius: 12px 12px 4px 12px;
+        }
+
+        .message-time {
+            font-size: 0.65rem;
+            color: #9ca3af;
+            margin-top: 0.25rem;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            padding: 0.75rem 1rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #d4a574;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Suggested Prompts */
+        .suggested-prompts {
+            padding: 0.75rem 1rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .prompts-label {
+            font-size: 0.65rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .prompts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .prompt-chip {
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            padding: 0.35rem 0.65rem;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .prompt-chip:hover {
+            background: #d4a574;
+            color: white;
+            border-color: #d4a574;
+        }
+
+        /* Chat Input */
+        .chat-input-area {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            background: #f3f4f6;
+            border-radius: 10px;
+            padding: 0.4rem;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .chat-input-wrapper:focus-within {
+            border-color: #d4a574;
+            background: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            min-height: 20px;
+            max-height: 100px;
+        }
+
+        .chat-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .send-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #1a1a2e;
+            color: #d4a574;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .send-btn:hover {
+            background: #2d2d44;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .process-panel {
+                width: 100%;
+                height: 55%;
+            }
+
+            .chat-panel {
+                width: 100%;
+                height: 45%;
+                min-width: unset;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        /* Error message */
+        .error-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef4444;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            z-index: 1000;
+            display: none;
+        }
+
+        .error-toast.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <span>PHTN.AI</span>
+            </div>
+            <span class="page-title">KYS AI Assistant</span>
+        </div>
+        <div class="header-right">
+            <div class="status-badge" id="connectionBadge">
+                <i class="fas fa-circle" style="font-size: 6px;"></i>
+                <span id="connectionStatus">Connected</span>
+            </div>
+            <a href="/dashboard/" class="header-btn">
+                <i class="fas fa-arrow-left"></i>
+                Dashboard
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Process Flow Panel - Left 75% -->
+        <div class="process-panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <i class="fas fa-project-diagram"></i>
+                    KYS Process Flow
+                </div>
+                <div class="panel-stats">
+                    <div class="stat-item">
+                        <div class="stat-value completed" id="completedCount">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value active" id="activeCount">0</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value pending" id="pendingCount">7</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="process-content">
+                <div class="agents-grid" id="agentsGrid">
+                    <!-- Agent cards will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-label">Overall Progress</span>
+                    <span class="progress-value" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot pending"></div>
+                    <span>Pending</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot active"></div>
+                    <span>Active</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot completed"></div>
+                    <span>Completed</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot hitl"></div>
+                    <span>HITL Required</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot error"></div>
+                    <span>Error</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Panel - Right 25% -->
+        <div class="chat-panel">
+            <div class="chat-header">
+                <div class="chat-header-title">
+                    <i class="fas fa-comments"></i>
+                    KYS AI Assistant
+                </div>
+                <div class="chat-header-subtitle">Chat to start and monitor KYS assessments</div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Message -->
+                <div class="message assistant">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-body">
+                        <div class="message-content">
+                            <strong>Welcome to KYS AI Assistant!</strong><br><br>
+                            I can help you start supplier assessments, check status, or answer questions about the KYS process. Try saying:<br><br>
+                            • "Start a KYS for ACME Corp in France"<br>
+                            • "Check the status of my assessment"<br>
+                            • "What documents are needed for EDD?"
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Prompts -->
+            <div class="suggested-prompts" id="suggestedPrompts">
+                <div class="prompts-label">Quick Actions</div>
+                <div class="prompts-grid">
+                    <div class="prompt-chip" onclick="useSuggestedPrompt('Start KYS for Global Tech Solutions in Romania')">
+                        Start KYS
+                    </div>
+                    <div class="prompt-chip" onclick="useSuggestedPrompt('What is the status?')">
+                        Check Status
+                    </div>
+                    <div class="prompt-chip" onclick="useSuggestedPrompt('What documents are required for EDD?')">
+                        EDD Docs
+                    </div>
+                    <div class="prompt-chip" onclick="useSuggestedPrompt('Help')">
+                        Help
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <textarea 
+                        class="chat-input" 
+                        id="chatInput" 
+                        placeholder="Type your message..." 
+                        rows="1"
+                        onkeydown="handleChatKeydown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendChatMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="error-toast" id="errorToast"></div>
+
+    <script>
+        // =====================================================
+        // STATE
+        // =====================================================
+        let chatHistory = [];
+        let chatSessionId = null;
+        let isProcessing = false;
+        let currentAssessment = null;
+        let statusEventSource = null;
+
+        // Agent configuration
+        const agents = [
+            { id: 1, name: 'Work Allocation & Request Intake', tech: ['Agentic AI'], duration: '~13 min' },
+            { id: 2, name: 'Preliminary Checks & Triage', tech: ['Agentic AI', 'ML'], duration: '~27 min' },
+            { id: 3, name: 'Data & Document Collection', tech: ['Agentic AI', 'Deterministic'], duration: '~27 min' },
+            { id: 4, name: 'Outreach & Evidence Gathering', tech: ['Agentic AI', 'RPA'], duration: '~25 min' },
+            { id: 5, name: 'Data & Document Analysis', tech: ['Agentic AI', 'ML'], duration: '~80 min' },
+            { id: 6, name: 'Screening, Mitigation & Exception', tech: ['Agentic AI', 'ML', 'HITL'], duration: '~83 min' },
+            { id: 7, name: 'Risk Calculation, Reporting & Closure', tech: ['Agentic AI', 'RPA', 'HITL'], duration: '~27 min' }
+        ];
+
+        // Agent ID mapping from backend
+        const agentMapping = {
+            'work_allocation_agent': 1,
+            'preliminary_checks_agent': 2,
+            'data_collection_agent': 3,
+            'outreach_agent': 4,
+            'document_analysis_agent': 5,
+            'screening_agent': 6,
+            'risk_calculation_agent': 7
+        };
+
+        // =====================================================
+        // INITIALIZATION
+        // =====================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing KYS Chat UI...');
+            renderAgentCards();
+            connectToStatusStream();
+        });
+
+        // =====================================================
+        // AGENT CARDS
+        // =====================================================
+        function renderAgentCards() {
+            const grid = document.getElementById('agentsGrid');
+            grid.innerHTML = agents.map(agent => `
+                <div class="agent-card pending" data-agent="${agent.id}" id="agent-${agent.id}">
+                    <div class="agent-left">
+                        <div class="agent-number">${agent.id}</div>
+                        <div class="agent-info">
+                            <h3>${agent.name}</h3>
+                            <div class="agent-tech">
+                                ${agent.tech.map(t => `<span class="tech-badge${t === 'HITL' ? ' hitl' : ''}">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-right">
+                        <div class="agent-status">
+                            <div class="status-icon pending" id="status-${agent.id}">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                        <span class="agent-duration">${agent.duration}</span>
+                    </div>
+                    <div class="agent-details" id="details-${agent.id}">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Status</span>
+                                <span class="detail-value" id="task-${agent.id}">Waiting...</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Duration</span>
+                                <span class="detail-value" id="duration-${agent.id}">-</span>
+                            </div>
+                        </div>
+                        ${agent.tech.includes('HITL') ? `
+                        <div class="hitl-actions" id="hitl-actions-${agent.id}" style="display: none;">
+                            <button class="hitl-btn approve" onclick="handleHitlAction(${agent.id}, 'approve')">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="hitl-btn reject" onclick="handleHitlAction(${agent.id}, 'reject')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================
+        // SSE CONNECTION
+        // =====================================================
+        function connectToStatusStream() {
+            if (statusEventSource) {
+                statusEventSource.close();
+            }
+
+            try {
+                statusEventSource = new EventSource('/api/agent-status/stream');
+
+                statusEventSource.onopen = function() {
+                    console.log('SSE connected');
+                    updateConnectionStatus(true);
+                };
+
+                statusEventSource.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        if (data.agents) {
+                            updateAgentStatuses(data.agents);
+                        }
+                    } catch (e) {
+                        console.error('Error parsing SSE data:', e);
+                    }
+                };
+
+                statusEventSource.onerror = function() {
+                    console.log('SSE error, reconnecting...');
+                    updateConnectionStatus(false);
+                    setTimeout(connectToStatusStream, 3000);
+                };
+            } catch (e) {
+                console.error('Failed to connect to SSE:', e);
+                updateConnectionStatus(false);
+            }
+        }
+
+        function updateConnectionStatus(connected) {
+            const badge = document.getElementById('connectionBadge');
+            const status = document.getElementById('connectionStatus');
+            
+            if (connected) {
+                badge.classList.remove('disconnected');
+                status.textContent = 'Connected';
+            } else {
+                badge.classList.add('disconnected');
+                status.textContent = 'Reconnecting...';
+            }
+        }
+
+        // =====================================================
+        // AGENT STATUS UPDATES
+        // =====================================================
+        function updateAgentStatuses(agentsData) {
+            Object.entries(agentsData).forEach(([agentId, status]) => {
+                const agentNum = agentMapping[agentId];
+                if (!agentNum) return;
+                
+                updateAgentCard(agentNum, status);
+            });
+            
+            updateCounters();
+        }
+
+        function updateAgentCard(agentNum, status) {
+            const card = document.getElementById(`agent-${agentNum}`);
+            const statusIcon = document.getElementById(`status-${agentNum}`);
+            const taskEl = document.getElementById(`task-${agentNum}`);
+            
+            if (!card) return;
+
+            // Remove all status classes
+            card.classList.remove('pending', 'active', 'completed', 'error', 'hitl');
+
+            // Determine status
+            let statusClass = 'pending';
+            let iconClass = 'fa-clock';
+
+            const statusValue = status.status || status;
+            
+            if (statusValue === 'running' || statusValue === 'active') {
+                statusClass = 'active';
+                iconClass = 'fa-spinner';
+            } else if (statusValue === 'completed' || statusValue === 'success' || statusValue === 'healthy') {
+                statusClass = 'completed';
+                iconClass = 'fa-check';
+            } else if (statusValue === 'error' || statusValue === 'failed') {
+                statusClass = 'error';
+                iconClass = 'fa-times';
+            } else if (statusValue === 'hitl' || statusValue === 'waiting_approval') {
+                statusClass = 'hitl';
+                iconClass = 'fa-user-clock';
+                
+                // Show HITL actions
+                const hitlActions = document.getElementById(`hitl-actions-${agentNum}`);
+                if (hitlActions) hitlActions.style.display = 'flex';
+            }
+
+            card.classList.add(statusClass);
+            statusIcon.className = `status-icon ${statusClass}`;
+            statusIcon.innerHTML = `<i class="fas ${iconClass}"></i>`;
+
+            // Update task
+            if (taskEl && status.current_task) {
+                taskEl.textContent = status.current_task;
+            }
+        }
+
+        function updateCounters() {
+            let completed = 0, active = 0, pending = 0;
+
+            for (let i = 1; i <= 7; i++) {
+                const card = document.getElementById(`agent-${i}`);
+                if (!card) continue;
+                
+                if (card.classList.contains('completed')) completed++;
+                else if (card.classList.contains('active') || card.classList.contains('hitl')) active++;
+                else pending++;
+            }
+
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('activeCount').textContent = active;
+            document.getElementById('pendingCount').textContent = pending;
+
+            const progress = Math.round((completed / 7) * 100);
+            document.getElementById('progressPercent').textContent = `${progress}%`;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // =====================================================
+        // CHAT FUNCTIONS
+        // =====================================================
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 100) + 'px';
+        }
+
+        function handleChatKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendChatMessage();
+            }
+        }
+
+        function useSuggestedPrompt(prompt) {
+            document.getElementById('chatInput').value = prompt;
+            sendChatMessage();
+        }
+
+        function formatTime(date) {
+            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatMarkdownToHtml(text) {
+            return text
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>')
+                .replace(/^• /gm, '&bull; ')
+                .replace(/^- /gm, '&bull; ');
+        }
+
+        function addMessageToChat(role, content, isHtml = false) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+
+            const avatar = role === 'assistant' 
+                ? '<i class="fas fa-robot"></i>' 
+                : '<i class="fas fa-user"></i>';
+
+            const displayContent = isHtml ? content : escapeHtml(content);
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-body">
+                    <div class="message-content">${displayContent}</div>
+                    <div class="message-time">${formatTime(new Date())}</div>
+                </div>
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar" style="background: #1a1a2e; color: #d4a574;">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            `;
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        function showError(message) {
+            const toast = document.getElementById('errorToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const message = input.value.trim();
+
+            if (!message || isProcessing) return;
+
+            console.log('Sending message:', message);
+
+            // Hide suggested prompts
+            document.getElementById('suggestedPrompts').style.display = 'none';
+
+            // Add user message
+            addMessageToChat('user', message);
+            chatHistory.push({ role: 'user', content: message });
+
+            // Clear input
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Disable send button
+            isProcessing = true;
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            showTypingIndicator();
+
+            try {
+                console.log('Calling /api/chat...');
+                
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: chatSessionId,
+                        context: { history: chatHistory.slice(-10) }
+                    })
+                });
+
+                console.log('Response status:', response.status);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                console.log('Response:', result);
+
+                // Remove typing indicator
+                removeTypingIndicator();
+
+                // Store session ID
+                if (result.session_id) {
+                    chatSessionId = result.session_id;
+                }
+
+                // Format response
+                let formattedMessage = result.message;
+                if (!result.is_html) {
+                    formattedMessage = formatMarkdownToHtml(result.message);
+                }
+
+                // Add assistant response
+                addMessageToChat('assistant', formattedMessage, true);
+                chatHistory.push({ role: 'assistant', content: result.message });
+
+                // Handle assessment completion
+                if (result.action_taken === 'assessment_completed' && result.data) {
+                    currentAssessment = result.data;
+                    console.log('Assessment completed:', result.data);
+                }
+
+            } catch (error) {
+                console.error('Chat error:', error);
+                removeTypingIndicator();
+                addMessageToChat('assistant', `Sorry, I encountered an error: ${error.message}. Please try again.`);
+                showError(`Chat error: ${error.message}`);
+            }
+
+            // Re-enable send button
+            isProcessing = false;
+            sendBtn.disabled = false;
+            input.focus();
+        }
+
+        // =====================================================
+        // HITL ACTIONS
+        // =====================================================
+        async function handleHitlAction(agentNum, action) {
+            const isApprove = action === 'approve';
+            
+            // Update UI immediately
+            const card = document.getElementById(`agent-${agentNum}`);
+            card.classList.remove('hitl');
+            card.classList.add('completed');
+            
+            const statusIcon = document.getElementById(`status-${agentNum}`);
+            statusIcon.className = 'status-icon completed';
+            statusIcon.innerHTML = '<i class="fas fa-check"></i>';
+            
+            // Hide HITL actions
+            const hitlActions = document.getElementById(`hitl-actions-${agentNum}`);
+            if (hitlActions) hitlActions.style.display = 'none';
+
+            // Update counters
+            updateCounters();
+
+            // Send decision via chat
+            const message = isApprove ? 'Approve' : 'Reject';
+            document.getElementById('chatInput').value = message;
+            await sendChatMessage();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# =============================================================================
+# PHTN.AI Super-Agent Framework - Optional / Heavy Add-Ons
+# =============================================================================
+# Install only what your agent actually needs:
+#   pip install -r requirements-extras.txt
+# =============================================================================
+
+# Tokeniser (only if you need local token counting)
+tiktoken>=0.8.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# ML/Embeddings (for semantic search)
+scikit-learn>=1.3.0
+sentence-transformers>=2.0.0
+
+# Elasticsearch DSL (for advanced querying)
+elasticsearch-dsl>=8.0.0
+
+# PostgreSQL async driver
+asyncpg>=0.29.0
+psycopg2-binary>=2.9.0
+
+# Scheduling
+apscheduler>=3.10.0
+
+# WebSocket support
+websockets

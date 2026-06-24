@@ -1,0 +1,126 @@
+Skip to content
+
+Jenkins
+job-phtnai-agents
+oreilly-reqdsgn-testcase-generator
+ae8d172b1
+Shell Script
+Console Output
+Search
+
+Photon AI Developers
+Status
+Console Output
+Timestamps
+View as plain text
+System clock time
+
+Use browser timezone
+Elapsed time
+None
+Console Output
+14:56:59  + date -u +%Y-%m-%dT%H:%M:%SZ
+14:56:59  + git rev-parse HEAD
+14:56:59  + docker build --build-arg BUILD_DATE=2026-05-29T09:26:58Z --build-arg VCS_REF=ae8d172b1 --build-arg COMMIT_SHA=ae8d172b1 --build-arg BRANCH_NAME=oreilly-reqdsgn-testcase-generator --label branch=oreilly-reqdsgn-testcase-generator --label commit=ae8d172b1 --label commit.full=ae8d172b176fda0d8c1517bd784ccbfd10ff7bac -t phtnaiaks.azurecr.io/oreilly-reqdsgn-testcase-generator:ae8d172b1 -f ./Dockerfile .
+14:56:59  #0 building with "default" instance using docker driver
+14:56:59  
+14:56:59  #1 [internal] load build definition from Dockerfile
+14:56:59  #1 transferring dockerfile: 887B done
+14:56:59  #1 DONE 0.0s
+14:56:59  
+14:56:59  #2 [internal] load metadata for docker.io/library/python:3.12-alpine
+14:56:59  #2 DONE 0.4s
+14:56:59  
+14:56:59  #3 [internal] load .dockerignore
+14:56:59  #3 transferring context: 113B done
+14:56:59  #3 DONE 0.0s
+14:56:59  
+14:56:59  #4 [internal] load build context
+14:56:59  #4 transferring context: 1.71MB 0.0s done
+14:56:59  #4 DONE 0.1s
+14:56:59  
+14:56:59  #5 [builder 1/6] FROM docker.io/library/python:3.12-alpine@sha256:236173eb74001afe2f60862de935b74fcbd00adfca247b2c27051a70a6a39a2d
+14:56:59  #5 resolve docker.io/library/python:3.12-alpine@sha256:236173eb74001afe2f60862de935b74fcbd00adfca247b2c27051a70a6a39a2d 0.0s done
+14:56:59  #5 CACHED
+14:56:59  
+14:56:59  #6 [builder 2/6] RUN apk add --no-cache gcc musl-dev libffi-dev
+14:57:00  #6 0.688 ( 1/16) Installing libgcc (15.2.0-r2)
+14:57:00  #6 0.701 ( 2/16) Installing jansson (2.14.1-r0)
+14:57:00  #6 0.711 ( 3/16) Installing libstdc++ (15.2.0-r2)
+14:57:00  #6 0.747 ( 4/16) Installing zstd-libs (1.5.7-r2)
+14:57:00  #6 0.764 ( 5/16) Installing binutils (2.45.1-r0)
+14:57:00  #6 0.850 ( 6/16) Installing libgomp (15.2.0-r2)
+14:57:00  #6 0.863 ( 7/16) Installing libatomic (15.2.0-r2)
+14:57:00  #6 0.874 ( 8/16) Installing gmp (6.3.0-r4)
+14:57:00  #6 0.888 ( 9/16) Installing isl26 (0.26-r1)
+14:57:00  #6 0.916 (10/16) Installing mpfr4 (4.2.2-r0)
+14:57:00  #6 0.932 (11/16) Installing mpc1 (1.3.1-r1)
+14:57:00  #6 0.943 (12/16) Installing gcc (15.2.0-r2)
+14:57:02  #6 2.193 (13/16) Installing linux-headers (6.16.12-r0)
+14:57:02  #6 2.301 (14/16) Installing pkgconf (2.5.1-r0)
+14:57:02  #6 2.314 (15/16) Installing libffi-dev (3.5.2-r0)
+14:57:02  #6 2.326 (16/16) Installing musl-dev (1.2.5-r23)
+14:57:02  #6 2.398 Executing busybox-1.37.0-r30.trigger
+14:57:02  #6 2.407 OK: 209.5 MiB in 54 packages
+14:57:03  #6 DONE 3.2s
+14:57:03  
+14:57:03  #7 [builder 3/6] WORKDIR /build
+14:57:03  #7 DONE 0.0s
+14:57:03  
+14:57:03  #8 [builder 4/6] RUN pip install --upgrade pip --no-cache-dir
+14:57:05  #8 2.728 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (25.0.1)
+14:57:05  #8 2.837 Collecting pip
+14:57:06  #8 2.914   Downloading pip-26.1.1-py3-none-any.whl.metadata (4.6 kB)
+14:57:06  #8 2.934 Downloading pip-26.1.1-py3-none-any.whl (1.8 MB)
+14:57:06  #8 3.046    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 23.4 MB/s eta 0:00:00
+14:57:06  #8 3.073 Installing collected packages: pip
+14:57:06  #8 3.073   Attempting uninstall: pip
+14:57:06  #8 3.077     Found existing installation: pip 25.0.1
+14:57:06  #8 3.129     Uninstalling pip-25.0.1:
+14:57:06  #8 3.288       Successfully uninstalled pip-25.0.1
+14:57:07  #8 4.676 Successfully installed pip-26.1.1
+14:57:07  #8 4.676 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+14:57:07  #8 DONE 4.9s
+14:57:07  
+14:57:07  #9 [builder 5/6] COPY requirements.txt ./
+14:57:07  #9 DONE 0.1s
+14:57:07  
+14:57:07  #10 [builder 6/6] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+14:57:08  #10 0.875 Collecting fastapi==0.115.6 (from -r requirements.txt (line 1))
+14:57:08  #10 0.958   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+14:57:08  #10 1.008 Collecting uvicorn==0.34.0 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+14:57:09  #10 1.024   Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+14:57:09  #10 1.055 Collecting httpx==0.28.1 (from -r requirements.txt (line 3))
+14:57:09  #10 1.072   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+14:57:09  #10 1.259 Collecting pydantic==2.10.3 (from -r requirements.txt (line 4))
+14:57:09  #10 1.277   Downloading pydantic-2.10.3-py3-none-any.whl.metadata (172 kB)
+14:57:09  #10 1.381 Collecting openai==1.59.6 (from -r requirements.txt (line 5))
+14:57:09  #10 1.398   Downloading openai-1.59.6-py3-none-any.whl.metadata (27 kB)
+14:57:09  #10 1.428 Collecting beautifulsoup4==4.12.3 (from -r requirements.txt (line 6))
+14:57:09  #10 1.445   Downloading beautifulsoup4-4.12.3-py3-none-any.whl.metadata (3.8 kB)
+14:57:09  #10 1.499 ERROR: Could not find a version that satisfies the requirement playwright==1.49.1 (from versions: none)
+14:57:09  #10 1.499 ERROR: No matching distribution found for playwright==1.49.1
+14:57:09  #10 ERROR: process "/bin/sh -c pip install --no-cache-dir --prefix=/install -r requirements.txt" did not complete successfully: exit code: 1
+14:57:09  ------
+14:57:09   > [builder 6/6] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt:
+14:57:09  1.055 Collecting httpx==0.28.1 (from -r requirements.txt (line 3))
+14:57:09  1.072   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+14:57:09  1.259 Collecting pydantic==2.10.3 (from -r requirements.txt (line 4))
+14:57:09  1.277   Downloading pydantic-2.10.3-py3-none-any.whl.metadata (172 kB)
+14:57:09  1.381 Collecting openai==1.59.6 (from -r requirements.txt (line 5))
+14:57:09  1.398   Downloading openai-1.59.6-py3-none-any.whl.metadata (27 kB)
+14:57:09  1.428 Collecting beautifulsoup4==4.12.3 (from -r requirements.txt (line 6))
+14:57:09  1.445   Downloading beautifulsoup4-4.12.3-py3-none-any.whl.metadata (3.8 kB)
+14:57:09  1.499 ERROR: Could not find a version that satisfies the requirement playwright==1.49.1 (from versions: none)
+14:57:09  1.499 ERROR: No matching distribution found for playwright==1.49.1
+14:57:09  ------
+14:57:09  Dockerfile:7
+14:57:09  --------------------
+14:57:09     5 |     RUN pip install --upgrade pip --no-cache-dir
+14:57:09     6 |     COPY requirements.txt ./
+14:57:09     7 | >>> RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+14:57:09     8 |     
+14:57:09     9 |     # --- runtime stage ---
+14:57:09  --------------------
+14:57:09  ERROR: failed to build: failed to solve: process "/bin/sh -c pip install --no-cache-dir --prefix=/install -r requirements.txt" did not complete successfully: exit code: 1
+Jenkins 2.555.2

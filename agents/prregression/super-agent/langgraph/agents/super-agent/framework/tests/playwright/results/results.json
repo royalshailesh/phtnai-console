@@ -1,0 +1,386 @@
+{
+  "config": {
+    "configFile": "/Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-superagent-framework/langgraph/agents/super-agent/framework/tests/playwright/playwright.config.ts",
+    "rootDir": "/Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-superagent-framework/langgraph/agents/super-agent/framework/tests/playwright",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-superagent-framework/langgraph/agents/super-agent/framework/tests/playwright/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "/Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-superagent-framework/langgraph/agents/super-agent/framework/tests/playwright",
+        "testIgnore": [],
+        "testMatch": [
+          "smoke.spec.ts",
+          "orchestration.spec.ts",
+          "error-handling.spec.ts",
+          "performance.spec.ts"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-superagent-framework/langgraph/agents/super-agent/framework/tests/playwright/results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "ui",
+        "name": "ui",
+        "testDir": "/Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-superagent-framework/langgraph/agents/super-agent/framework/tests/playwright",
+        "testIgnore": [],
+        "testMatch": [
+          "dashboard.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/results.json"
+        }
+      ],
+      [
+        "list",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.59.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "orchestration.spec.ts",
+      "file": "orchestration.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Orchestration Tests - End-to-End Flow Verification",
+          "file": "orchestration.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "SA-ORCH-001: Full parallel-sequential orchestration completes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:25.038Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-54151e7093d2f19d3b7e",
+              "file": "orchestration.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "SA-ORCH-002: Orchestration result contains output",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 237,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:25.618Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-98b79ecd41c64f68de6d",
+              "file": "orchestration.spec.ts",
+              "line": 16,
+              "column": 7
+            },
+            {
+              "title": "SA-ORCH-003: Orchestration handles JSON-RPC format",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 230,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:25.863Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-1db63feb4320268e2aef",
+              "file": "orchestration.spec.ts",
+              "line": 28,
+              "column": 7
+            },
+            {
+              "title": "SA-ORCH-004: Orchestration workflow config matches schema",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:26.101Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-182437c072daea4e58c2",
+              "file": "orchestration.spec.ts",
+              "line": 45,
+              "column": 7
+            },
+            {
+              "title": "SA-ORCH-005: Orchestration preserves agent metadata",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 231,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:26.115Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-805cdd60912810e9971b",
+              "file": "orchestration.spec.ts",
+              "line": 65,
+              "column": 7
+            },
+            {
+              "title": "SA-ORCH-006: Multiple sequential orchestrations maintain state isolation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 557,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:26.352Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-857b3d87efd677543a2d",
+              "file": "orchestration.spec.ts",
+              "line": 76,
+              "column": 7
+            },
+            {
+              "title": "SA-ORCH-007: Sub-agent delegation happens for all configured agents",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 231,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:26.916Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-63a0c09a68437b147ffa",
+              "file": "orchestration.spec.ts",
+              "line": 89,
+              "column": 7
+            },
+            {
+              "title": "SA-ORCH-008: Orchestration returns within SLA (30s)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-05-10T15:22:27.153Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "467a89efc21ff4d9eea0-a97d0066e14af7d2b2e7",
+              "file": "orchestration.spec.ts",
+              "line": 103,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-05-10T15:22:24.594Z",
+    "duration": 2819.4930000000004,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

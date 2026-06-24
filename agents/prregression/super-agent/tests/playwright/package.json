@@ -1,0 +1,17 @@
+{
+  "name": "phtnai-super-agent-playwright",
+  "version": "1.0.0",
+  "description": "Playwright verification tests for PHTN.AI Super-Agent",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test smoke.spec.ts",
+    "test:orchestration": "npx playwright test orchestration.spec.ts",
+    "test:error": "npx playwright test error-handling.spec.ts",
+    "test:dashboard": "npx playwright test dashboard.spec.ts",
+    "test:performance": "npx playwright test performance.spec.ts",
+    "report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

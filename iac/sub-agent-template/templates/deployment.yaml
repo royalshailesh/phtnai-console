@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.agent.id | replace "_" "-" }}
+  labels:
+    app.kubernetes.io/name: {{ .Values.agent.id }}
+    app.kubernetes.io/component: sub-agent
+    phtnai.product: {{ .Values.agent.product }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Values.agent.id }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ .Values.agent.id }}
+        phtnai.product: {{ .Values.agent.product }}
+    spec:
+      containers:
+        - name: agent
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: rpc
+              containerPort: {{ .Values.agent.port }}
+          env:
+            - name: PHTNAI_PRODUCT
+              value: {{ .Values.env.PHTNAI_PRODUCT | quote }}
+            - name: AGENT_ID
+              value: {{ .Values.env.AGENT_ID | quote }}
+            - name: BFF_URL
+              value: {{ .Values.env.BFF_URL | quote }}
+          livenessProbe:
+            httpGet: { path: {{ .Values.probes.liveness.path }}, port: rpc }
+          readinessProbe:
+            httpGet: { path: {{ .Values.probes.readiness.path }}, port: rpc }
+          startupProbe:
+            httpGet: { path: {{ .Values.probes.startup.path }}, port: rpc }
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          {{- if .Values.manifest.enabled }}
+          volumeMounts:
+            - name: phtn-agent-manifest
+              mountPath: {{ .Values.manifest.mountPath }}
+              subPath: {{ .Values.manifest.configMapKey }}
+          {{- end }}
+      {{- if .Values.manifest.enabled }}
+      volumes:
+        - name: phtn-agent-manifest
+          configMap:
+            name: {{ .Values.agent.id | replace "_" "-" }}-manifest
+      {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.agent.id | replace "_" "-" }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: {{ .Values.agent.port }}
+      protocol: TCP
+      name: rpc
+  selector:
+    app.kubernetes.io/name: {{ .Values.agent.id }}

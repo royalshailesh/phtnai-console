@@ -1,0 +1,2484 @@
+{
+  "schemaVersion": "13.0.0",
+  "workflowId": "prregression-impact-workflow-001",
+  "orchestrationMetadata": {
+    "id": "super-agent-prregression-001",
+    "name": "PHTN.AI PR Regression Orchestrator",
+    "description": "Scores regression risk for a pull request by combining a code-graph and feature-graph and selecting the highest-impact test bank.",
+    "version": "1.0.0",
+    "tags": [
+      "ast",
+      "call-graph",
+      "code-graph",
+      "diff",
+      "feature-graph",
+      "indexing",
+      "mapping",
+      "phtnai",
+      "pr",
+      "prregression",
+      "risk-scoring",
+      "selector",
+      "stub",
+      "test-bank"
+    ],
+    "createdBy": "phtnai-team",
+    "createdAt": "2026-02-26T00:00:00Z",
+    "updatedBy": "phtnai-team",
+    "updatedAt": "2026-02-26T00:00:00Z",
+    "tenantId": "phtnai",
+    "domainId": "domain_prregression",
+    "teamId": "team_regression"
+  },
+  "superAgent": {
+    "id": "super-agent-prregression-001",
+    "phtnAgentId": "c1b|phtnai|domain_pr_regression|team_regression|proj_prregression|prregression_super_agent",
+    "name": "prregression_orchestrator",
+    "description": "Scores regression risk for a pull request by combining a code-graph and feature-graph and selecting the highest-impact test bank. Orchestrates 5 sub-agents sequentially.",
+    "type": "ORCHESTRATOR",
+    "orchestrationPattern": "MIXED",
+    "runtime": {
+      "framework": "LANGGRAPH",
+      "language": "PYTHON",
+      "version": "3.11",
+      "entrypoint": "app.py",
+      "dependencies": {
+        "langgraph": ">=0.0.40",
+        "langchain": ">=0.1.0",
+        "fastapi": ">=0.104.0",
+        "uvicorn": ">=0.24.0",
+        "pydantic": ">=2.5.0",
+        "httpx": ">=0.25.0",
+        "opentelemetry-api": ">=1.21.0",
+        "opentelemetry-sdk": ">=1.21.0",
+        "jmespath": ">=1.0.1",
+        "sse-starlette": ">=1.6.0"
+      }
+    },
+    "authentication": {
+      "type": "API_KEY",
+      "credentialSource": "ENV_VAR",
+      "credentialPath": "S2S_SUPER_AGENT_API_KEY",
+      "refreshStrategy": "NONE"
+    },
+    "configuration": {
+      "maxConcurrentSubAgents": 5,
+      "timeout": 30,
+      "maxStepsPerRequest": 10,
+      "retryPolicy": {
+        "enabled": true,
+        "maxRetries": 2,
+        "backoffStrategy": "EXPONENTIAL",
+        "initialDelayMs": 200,
+        "maxDelayMs": 2000,
+        "retryableErrors": [
+          "ConnectionError",
+          "TimeoutError",
+          "ServiceUnavailable"
+        ]
+      },
+      "circuitBreaker": {
+        "enabled": true,
+        "failureThreshold": 3,
+        "successThreshold": 2,
+        "timeoutSeconds": 30,
+        "halfOpenMaxCalls": 1
+      },
+      "degradation": {
+        "enabled": true,
+        "tier2ThresholdPercent": 0.5,
+        "tier3ThresholdPercent": 0.2,
+        "tier2TimeThreshold": 0.7,
+        "tier3TimeThreshold": 0.9,
+        "tier2Message": "Partial response: Some agents did not complete in time",
+        "tier3Message": "Degraded response: Only super-agent available"
+      },
+      "killSwitch": {
+        "enabled": true,
+        "gracefulShutdownSeconds": 5,
+        "preservePartialResults": true
+      },
+      "logging": {
+        "level": "INFO",
+        "structured": true,
+        "destination": "STDOUT",
+        "includePII": false
+      },
+      "monitoring": {
+        "enabled": true,
+        "metricsEndpoint": "/metrics",
+        "tracing": {
+          "enabled": true,
+          "provider": "OPENTELEMETRY",
+          "samplingRate": 1.0
+        }
+      }
+    },
+    "resources": {
+      "cpu": "2000m",
+      "memory": "4Gi",
+      "cpuLimit": "4000m",
+      "memoryLimit": "8Gi",
+      "gpu": {
+        "enabled": false,
+        "count": 0
+      }
+    },
+    "environment": {
+      "ENVIRONMENT": "development",
+      "LOG_LEVEL": "INFO",
+      "OTEL_SERVICE_NAME": "prregression-orchestrator",
+      "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4317"
+    },
+    "instanceId": "inst-super-prregression-prod-001",
+    "costTracking": {
+      "enabled": true,
+      "budgetLimits": {
+        "maxCostPerRequest": 0.5,
+        "maxCostPerDay": 100.0,
+        "maxTokensPerRequest": 10000,
+        "warningThreshold": 0.8
+      },
+      "trackByContentType": true,
+      "trackByAgent": true
+    },
+    "artifactConfig": {
+      "enabled": true,
+      "types": [
+        "JSON_OBJECT",
+        "AUDIO"
+      ],
+      "maxCount": 20,
+      "maxTotalSize": "50MB",
+      "storageBackend": "${ARTIFACT_STORAGE_BACKEND:-LOCAL}",
+      "lifecycle": {
+        "enabled": true,
+        "defaultTtlSeconds": 86400,
+        "expiryWarningThreshold": 0.1,
+        "cleanupIntervalSeconds": 3600,
+        "maxArtifactsPerExecution": 50,
+        "useRedisRegistry": "${REDIS_ENABLED:-false}"
+      }
+    }
+  },
+  "subAgents": [
+    {
+      "id": "agent-pr-diff-analyzer-agent-001",
+      "instanceId": "inst-pr_diff_analyzer_agent-prod-001",
+      "phtnAgentId": "c1b|phtnai|domain_prregression|team_phtnai|proj_prregression|pr_diff_analyzer_agent",
+      "name": "pr_diff_analyzer_agent",
+      "description": "Parses a pull-request unified diff to identify changed files, hunks and symbols. Stub today; will emit a structured diff graph.",
+      "type": "PROCESSOR",
+      "role": "PR Diff Analyzer (stub)",
+      "platform": "CUSTOM",
+      "capabilities": [
+        {
+          "id": "PR_DIFF_ANALYZE",
+          "name": "Analyze PR diff",
+          "description": "Analyze PR diff",
+          "skills": [
+            "pr.diff.analyze"
+          ]
+        }
+      ],
+      "invokedCapability": {
+        "capabilityId": "PR_DIFF_ANALYZE",
+        "skillId": "pr.diff.analyze"
+      },
+      "endpoint": {
+        "type": "REST_API",
+        "url": "http://0.0.0.0:7303",
+        "method": "POST",
+        "path": "/rpc",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "timeout": 300000
+      },
+      "authentication": {
+        "type": "NONE"
+      },
+      "inputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "encoding": "utf-8",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "pr_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "diff": {
+              "type": "string"
+            }
+          }
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "outputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "stub": {
+              "type": "boolean"
+            },
+            "agent_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "configuration": {
+        "priority": "critical",
+        "degradationTier": 1,
+        "sequenceOrder": 1,
+        "aiEnablers": [
+          "Deterministic"
+        ]
+      },
+      "healthCheck": {
+        "enabled": true,
+        "endpoint": "/healthz",
+        "intervalSeconds": 10
+      },
+      "dependencies": [],
+      "tags": {
+        "phase": "prregression",
+        "type": "deterministic",
+        "agent_number": "1"
+      }
+    },
+    {
+      "id": "agent-code-graph-builder-agent-001",
+      "instanceId": "inst-code_graph_builder_agent-prod-001",
+      "phtnAgentId": "c1b|phtnai|domain_prregression|team_phtnai|proj_prregression|code_graph_builder_agent",
+      "name": "code_graph_builder_agent",
+      "description": "Builds a code dependency graph (modules, functions, call edges) for the target repository. Stub today.",
+      "type": "PROCESSOR",
+      "role": "Code Graph Builder (stub)",
+      "platform": "CUSTOM",
+      "capabilities": [
+        {
+          "id": "CODE_GRAPH_BUILD",
+          "name": "Build code-graph",
+          "description": "Build code-graph",
+          "skills": [
+            "code.graph.build"
+          ]
+        }
+      ],
+      "invokedCapability": {
+        "capabilityId": "CODE_GRAPH_BUILD",
+        "skillId": "code.graph.build"
+      },
+      "endpoint": {
+        "type": "REST_API",
+        "url": "http://0.0.0.0:7301",
+        "method": "POST",
+        "path": "/rpc",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "timeout": 300000
+      },
+      "authentication": {
+        "type": "NONE"
+      },
+      "inputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "encoding": "utf-8",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "repo_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "diff_graph": {
+              "type": "object"
+            }
+          }
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "outputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "stub": {
+              "type": "boolean"
+            },
+            "agent_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "configuration": {
+        "priority": "high",
+        "degradationTier": 1,
+        "sequenceOrder": 2,
+        "aiEnablers": [
+          "Deterministic"
+        ]
+      },
+      "healthCheck": {
+        "enabled": true,
+        "endpoint": "/healthz",
+        "intervalSeconds": 10
+      },
+      "dependencies": [
+        "agent-pr-diff-analyzer-agent-001"
+      ],
+      "tags": {
+        "phase": "prregression",
+        "type": "deterministic",
+        "agent_number": "2"
+      }
+    },
+    {
+      "id": "agent-feature-graph-builder-agent-001",
+      "instanceId": "inst-feature_graph_builder_agent-prod-001",
+      "phtnAgentId": "c1b|phtnai|domain_prregression|team_phtnai|proj_prregression|feature_graph_builder_agent",
+      "name": "feature_graph_builder_agent",
+      "description": "Maps code symbols to features/capabilities, producing a feature-impact graph. Stub today.",
+      "type": "PROCESSOR",
+      "role": "Feature Graph Builder (stub)",
+      "platform": "CUSTOM",
+      "capabilities": [
+        {
+          "id": "FEATURE_GRAPH_BUILD",
+          "name": "Build feature-graph",
+          "description": "Build feature-graph",
+          "skills": [
+            "feature.graph.build"
+          ]
+        }
+      ],
+      "invokedCapability": {
+        "capabilityId": "FEATURE_GRAPH_BUILD",
+        "skillId": "feature.graph.build"
+      },
+      "endpoint": {
+        "type": "REST_API",
+        "url": "http://0.0.0.0:7302",
+        "method": "POST",
+        "path": "/rpc",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "timeout": 300000
+      },
+      "authentication": {
+        "type": "NONE"
+      },
+      "inputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "encoding": "utf-8",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code_graph": {
+              "type": "object"
+            }
+          }
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "outputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "stub": {
+              "type": "boolean"
+            },
+            "agent_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "configuration": {
+        "priority": "high",
+        "degradationTier": 1,
+        "sequenceOrder": 3,
+        "aiEnablers": [
+          "Deterministic"
+        ]
+      },
+      "healthCheck": {
+        "enabled": true,
+        "endpoint": "/healthz",
+        "intervalSeconds": 10
+      },
+      "dependencies": [
+        "agent-pr-diff-analyzer-agent-001",
+        "agent-code-graph-builder-agent-001"
+      ],
+      "tags": {
+        "phase": "prregression",
+        "type": "deterministic",
+        "agent_number": "3"
+      }
+    },
+    {
+      "id": "agent-test-bank-builder-agent-001",
+      "instanceId": "inst-test_bank_builder_agent-prod-001",
+      "phtnAgentId": "c1b|phtnai|domain_prregression|team_phtnai|proj_prregression|test_bank_builder_agent",
+      "name": "test_bank_builder_agent",
+      "description": "Indexes the test suite and produces a bank of test cases keyed by feature/symbol. Stub today.",
+      "type": "PROCESSOR",
+      "role": "Test Bank Builder (stub)",
+      "platform": "CUSTOM",
+      "capabilities": [
+        {
+          "id": "TEST_BANK_BUILD",
+          "name": "Build test bank",
+          "description": "Build test bank",
+          "skills": [
+            "test.bank.build"
+          ]
+        }
+      ],
+      "invokedCapability": {
+        "capabilityId": "TEST_BANK_BUILD",
+        "skillId": "test.bank.build"
+      },
+      "endpoint": {
+        "type": "REST_API",
+        "url": "http://0.0.0.0:7305",
+        "method": "POST",
+        "path": "/rpc",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "timeout": 300000
+      },
+      "authentication": {
+        "type": "NONE"
+      },
+      "inputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "encoding": "utf-8",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "repo_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "code_graph": {
+              "type": "object"
+            }
+          }
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "outputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "stub": {
+              "type": "boolean"
+            },
+            "agent_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "configuration": {
+        "priority": "high",
+        "degradationTier": 1,
+        "sequenceOrder": 4,
+        "aiEnablers": [
+          "Deterministic"
+        ]
+      },
+      "healthCheck": {
+        "enabled": true,
+        "endpoint": "/healthz",
+        "intervalSeconds": 10
+      },
+      "dependencies": [
+        "agent-pr-diff-analyzer-agent-001",
+        "agent-code-graph-builder-agent-001",
+        "agent-feature-graph-builder-agent-001"
+      ],
+      "tags": {
+        "phase": "prregression",
+        "type": "deterministic",
+        "agent_number": "4"
+      }
+    },
+    {
+      "id": "agent-regression-selector-agent-001",
+      "instanceId": "inst-regression_selector_agent-prod-001",
+      "phtnAgentId": "c1b|phtnai|domain_prregression|team_phtnai|proj_prregression|regression_selector_agent",
+      "name": "regression_selector_agent",
+      "description": "Combines diff, code-graph, feature-graph and test-bank to score and select the highest-impact regression tests. Stub today.",
+      "type": "PROCESSOR",
+      "role": "Regression Selector (stub)",
+      "platform": "CUSTOM",
+      "capabilities": [
+        {
+          "id": "REGRESSION_SELECT",
+          "name": "Select regression tests",
+          "description": "Select regression tests",
+          "skills": [
+            "regression.select"
+          ]
+        }
+      ],
+      "invokedCapability": {
+        "capabilityId": "REGRESSION_SELECT",
+        "skillId": "regression.select"
+      },
+      "endpoint": {
+        "type": "REST_API",
+        "url": "http://0.0.0.0:7304",
+        "method": "POST",
+        "path": "/rpc",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "timeout": 300000
+      },
+      "authentication": {
+        "type": "NONE"
+      },
+      "inputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "encoding": "utf-8",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "diff_graph": {
+              "type": "object"
+            },
+            "code_graph": {
+              "type": "object"
+            },
+            "feature_graph": {
+              "type": "object"
+            },
+            "test_bank": {
+              "type": "object"
+            }
+          }
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "outputSchema": {
+        "contentType": "JSON_OBJECT",
+        "mimeType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean"
+            },
+            "stub": {
+              "type": "boolean"
+            },
+            "agent_id": {
+              "type": "string"
+            },
+            "selected_tests": {
+              "type": "array"
+            },
+            "risk_score": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        },
+        "validation": {
+          "enabled": true,
+          "warnOnMismatch": true
+        }
+      },
+      "configuration": {
+        "priority": "high",
+        "degradationTier": 1,
+        "sequenceOrder": 5,
+        "aiEnablers": [
+          "Deterministic"
+        ]
+      },
+      "healthCheck": {
+        "enabled": true,
+        "endpoint": "/healthz",
+        "intervalSeconds": 10
+      },
+      "dependencies": [
+        "agent-pr-diff-analyzer-agent-001",
+        "agent-code-graph-builder-agent-001",
+        "agent-feature-graph-builder-agent-001",
+        "agent-test-bank-builder-agent-001"
+      ],
+      "tags": {
+        "phase": "prregression",
+        "type": "deterministic",
+        "agent_number": "5"
+      }
+    }
+  ],
+  "workflow": {
+    "startNode": "start",
+    "endNode": "end",
+    "nodes": [
+      {
+        "id": "pr_diff_analyzer_agent",
+        "agent_id": "pr_diff_analyzer_agent",
+        "name": "pr_diff_analyzer_agent",
+        "type": "AGENT_CALL",
+        "agentRef": "agent-pr-diff-analyzer-agent-001",
+        "sequenceOrder": 1
+      },
+      {
+        "id": "code_graph_builder_agent",
+        "agent_id": "code_graph_builder_agent",
+        "name": "code_graph_builder_agent",
+        "type": "AGENT_CALL",
+        "agentRef": "agent-code-graph-builder-agent-001",
+        "sequenceOrder": 2
+      },
+      {
+        "id": "feature_graph_builder_agent",
+        "agent_id": "feature_graph_builder_agent",
+        "name": "feature_graph_builder_agent",
+        "type": "AGENT_CALL",
+        "agentRef": "agent-feature-graph-builder-agent-001",
+        "sequenceOrder": 3
+      },
+      {
+        "id": "test_bank_builder_agent",
+        "agent_id": "test_bank_builder_agent",
+        "name": "test_bank_builder_agent",
+        "type": "AGENT_CALL",
+        "agentRef": "agent-test-bank-builder-agent-001",
+        "sequenceOrder": 4
+      },
+      {
+        "id": "regression_selector_agent",
+        "agent_id": "regression_selector_agent",
+        "name": "regression_selector_agent",
+        "type": "AGENT_CALL",
+        "agentRef": "agent-regression-selector-agent-001",
+        "sequenceOrder": 5
+      }
+    ],
+    "edges": [
+      {
+        "from": "pr_diff_analyzer_agent",
+        "to": "code_graph_builder_agent",
+        "type": "SEQUENTIAL"
+      },
+      {
+        "from": "code_graph_builder_agent",
+        "to": "feature_graph_builder_agent",
+        "type": "SEQUENTIAL"
+      },
+      {
+        "from": "feature_graph_builder_agent",
+        "to": "test_bank_builder_agent",
+        "type": "SEQUENTIAL"
+      },
+      {
+        "from": "test_bank_builder_agent",
+        "to": "regression_selector_agent",
+        "type": "SEQUENTIAL"
+      }
+    ],
+    "globalState": {
+      "workflow_start_time": "${timestamp}",
+      "execution_id": "${uuid}",
+      "tenant_id": "phtnai",
+      "project_id": "proj_demo",
+      "workflow_type": "prregression_pipeline",
+      "product": "prregression"
+    },
+    "id": "prregression-workflow-001",
+    "name": "PHTN.AI PR Regression Orchestrator",
+    "description": "Scores regression risk for a pull request by combining a code-graph and feature-graph and selecting the highest-impact test bank.",
+    "entryPoint": "pr_diff_analyzer_agent",
+    "exitPoint": "regression_selector_agent"
+  },
+  "handoffStrategy": {
+    "type": "MIXED",
+    "messageFormat": "JSON",
+    "communicationProtocol": "HTTP",
+    "dataFlow": "ACCUMULATE",
+    "stateSharing": {
+      "enabled": true,
+      "mechanism": "MEMORY",
+      "ttlSeconds": 3600,
+      "shareKeys": [
+        "conversation_id",
+        "caller_id",
+        "conversation_state",
+        "intent",
+        "entities",
+        "extracted_data",
+        "toxicity_ok",
+        "pii_ok",
+        "protocol_ok"
+      ]
+    },
+    "errorPropagation": {
+      "strategy": "IMMEDIATE",
+      "includeStackTrace": true,
+      "propagateErrors": true,
+      "stopOnFirstError": false,
+      "enableSagaCompensation": false
+    },
+    "contextPropagation": {
+      "enabled": true,
+      "propagateHeaders": [
+        "X-Request-ID",
+        "X-Trace-ID",
+        "X-Workflow-ID",
+        "X-PHTN-Agent-ID",
+        "X-Correlation-ID",
+        "X-Conversation-ID"
+      ],
+      "propagateContext": [
+        "conversation_id",
+        "caller_id",
+        "conversation_state",
+        "intent",
+        "entities"
+      ]
+    },
+    "deltaHandling": {
+      "enabled": false
+    }
+  },
+  "stateManagement": {
+    "persistenceStrategy": "CHECKPOINT",
+    "storageBackend": "${STATE_STORAGE_BACKEND:-MEMORY}",
+    "stateRetentionDays": 1,
+    "compressionEnabled": false,
+    "encryptionEnabled": false,
+    "lifecycleStates": [
+      "IDLE",
+      "LISTENING",
+      "GOVERNANCE_INPUT",
+      "INTENT_CLASSIFICATION",
+      "INFO_COLLECTION",
+      "ACTION_EXECUTION",
+      "GOVERNANCE_OUTPUT",
+      "RESOLUTION",
+      "CONFIRMATION",
+      "CLOSED",
+      "KILLED",
+      "ERROR"
+    ],
+    "initialState": "IDLE",
+    "checkpointFrequency": "AFTER_EACH_NODE",
+    "postgresql": {
+      "enabled": false,
+      "host": "${POSTGRES_HOST:-localhost}",
+      "port": "${POSTGRES_PORT:-5432}",
+      "database": "${POSTGRES_DB:-phtnai_pipeline}",
+      "table": "s2s_checkpoints",
+      "user": "${POSTGRES_USER}",
+      "password": "${POSTGRES_PASSWORD}"
+    },
+    "redis": {
+      "enabled": "${REDIS_ENABLED:-false}",
+      "connectionMode": "${REDIS_CONNECTION_MODE:-STANDALONE}",
+      "host": "${REDIS_HOST:-localhost}",
+      "port": "${REDIS_PORT:-6379}",
+      "password": "${REDIS_PASSWORD}",
+      "database": "${REDIS_DB:-0}",
+      "keyPrefix": "phtn:s2s:workflow:",
+      "connectionPool": {
+        "maxConnections": 10,
+        "minIdleConnections": 2,
+        "connectionTimeoutMs": 3000
+      }
+    },
+    "ttlSeconds": 86400
+  },
+  "deployment": {
+    "strategy": "RECREATE",
+    "targetEnvironment": "DEV",
+    "namespace": "phtn-orchestration-dev",
+    "replicas": 1,
+    "autoScaling": {
+      "enabled": false
+    },
+    "healthChecks": {
+      "liveness": {
+        "path": "/health/live",
+        "initialDelaySeconds": 5,
+        "periodSeconds": 10
+      },
+      "readiness": {
+        "path": "/health/ready",
+        "initialDelaySeconds": 3,
+        "periodSeconds": 5
+      }
+    },
+    "rollbackOnFailure": false,
+    "environment": "development",
+    "scaling": {
+      "minReplicas": 1,
+      "maxReplicas": 3,
+      "targetCPUUtilization": 70
+    }
+  },
+  "observability": {
+    "metrics": {
+      "enabled": true,
+      "customMetrics": [
+        {
+          "name": "s2s_turn_latency",
+          "type": "HISTOGRAM",
+          "description": "End-to-end conversation turn latency",
+          "labels": [
+            "intent",
+            "requires_action"
+          ]
+        },
+        {
+          "name": "s2s_stt_latency",
+          "type": "HISTOGRAM",
+          "description": "Speech-to-text processing time",
+          "labels": [
+            "model"
+          ]
+        },
+        {
+          "name": "s2s_tts_latency",
+          "type": "HISTOGRAM",
+          "description": "Text-to-speech synthesis time",
+          "labels": [
+            "voice"
+          ]
+        },
+        {
+          "name": "phtnai_pipeline_confidence",
+          "type": "HISTOGRAM",
+          "description": "Intent classification confidence distribution",
+          "labels": [
+            "intent"
+          ]
+        },
+        {
+          "name": "s2s_action_duration",
+          "type": "HISTOGRAM",
+          "description": "Action execution duration",
+          "labels": [
+            "action_type",
+            "target_system"
+          ]
+        },
+        {
+          "name": "s2s_toxicity_rate",
+          "type": "COUNTER",
+          "description": "Toxicity detection rate",
+          "labels": [
+            "severity"
+          ]
+        },
+        {
+          "name": "s2s_pii_rate",
+          "type": "COUNTER",
+          "description": "PII detection rate",
+          "labels": [
+            "pii_type"
+          ]
+        },
+        {
+          "name": "s2s_kill_switch_rate",
+          "type": "COUNTER",
+          "description": "Kill switch activation rate",
+          "labels": [
+            "reason"
+          ]
+        },
+        {
+          "name": "s2s_calls_total",
+          "type": "COUNTER",
+          "description": "Total calls processed",
+          "labels": [
+            "outcome"
+          ]
+        }
+      ],
+      "contentTypeMetrics": true,
+      "costMetrics": true,
+      "artifactMetrics": false
+    },
+    "logging": {
+      "enabled": true,
+      "level": "INFO",
+      "includeAgentLogs": true,
+      "logContentTypes": true,
+      "logCosts": true
+    },
+    "tracing": {
+      "enabled": true,
+      "samplingRate": 1.0,
+      "contentTypeSpans": true,
+      "artifactSpans": false,
+      "costSpans": true
+    },
+    "alerts": [
+      {
+        "name": "s2s_high_latency",
+        "condition": "turn_latency > 500ms",
+        "severity": "warning"
+      },
+      {
+        "name": "s2s_kill_switch_spike",
+        "condition": "kill_switch_rate > 0.1",
+        "severity": "critical"
+      },
+      {
+        "name": "s2s_agent_down",
+        "condition": "agent_health_check_failed",
+        "severity": "critical"
+      },
+      {
+        "name": "s2s_cost_exceeded",
+        "condition": "daily_cost > budget_limit",
+        "severity": "warning"
+      }
+    ]
+  },
+  "security": {
+    "rbac": {
+      "enabled": true,
+      "roles": [
+        {
+          "role": "caller",
+          "permissions": [
+            "voice_input"
+          ]
+        },
+        {
+          "role": "operator",
+          "permissions": [
+            "view",
+            "monitor",
+            "configure"
+          ]
+        },
+        {
+          "role": "admin",
+          "permissions": [
+            "*"
+          ]
+        }
+      ]
+    },
+    "networkPolicies": [],
+    "secretsManagement": {
+      "provider": "KUBERNETES_SECRETS",
+      "rotationEnabled": false
+    },
+    "auditLogging": {
+      "enabled": true,
+      "retentionDays": 365
+    },
+    "dataProtection": {
+      "enabled": true,
+      "piiHandling": "MASKED",
+      "noPiiLogging": true
+    }
+  },
+  "catalogAssociations": {
+    "models": [],
+    "mcpServers": [],
+    "knowledgeBases": [],
+    "memoryStores": [],
+    "promptTemplates": [],
+    "policies": [
+      {
+        "objectId": "pol-001",
+        "objectName": "PII Data Governance",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "compliance",
+          "pii",
+          "gdpr"
+        ],
+        "platformPolicyId": "pol-001",
+        "policyType": "DATA_GOVERNANCE",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "evaluationPoint": "BOTH",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "piiCategories": [
+            "SSN",
+            "EMAIL",
+            "PHONE",
+            "CREDIT_CARD",
+            "IBAN",
+            "PASSPORT"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-002",
+        "objectName": "Privacy Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "privacy",
+          "gdpr"
+        ],
+        "platformPolicyId": "pol-002",
+        "policyType": "PRIVACY",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "piiCategories": [
+            "SSN",
+            "PASSPORT",
+            "CREDIT_CARD",
+            "DOB"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-003",
+        "objectName": "SOC2 Compliance Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "compliance",
+          "soc2",
+          "audit"
+        ],
+        "platformPolicyId": "pol-003",
+        "policyType": "COMPLIANCE",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "complianceStandards": [
+            "SOC2",
+            "PCI-DSS"
+          ],
+          "piiCategories": [
+            "CREDIT_CARD",
+            "SSN"
+          ]
+        },
+        "assignedTo": [
+          "agent-processor-001"
+        ]
+      },
+      {
+        "objectId": "pol-004",
+        "objectName": "Request Cost Control",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "cost",
+          "budget",
+          "finops"
+        ],
+        "platformPolicyId": "pol-004",
+        "policyType": "COST_CONTROL",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "costLimits": {
+            "maxCostPerRequest": 5.0,
+            "maxCostPerDay": 500.0,
+            "maxTokensPerRequest": 32000,
+            "alertThresholdPercent": 80
+          }
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-005",
+        "objectName": "Data Retention Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "retention",
+          "gdpr",
+          "data-lifecycle"
+        ],
+        "platformPolicyId": "pol-005",
+        "policyType": "RETENTION",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "AUDIT_ONLY",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "evaluationPoint": "POST_EXECUTION",
+          "onViolation": "LOG",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "retentionRules": {
+            "maxRetentionDays": 90,
+            "dataCategories": [
+              "PII",
+              "FINANCIAL"
+            ],
+            "autoDelete": true
+          }
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-006",
+        "objectName": "Access Control Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "access-control",
+          "rbac"
+        ],
+        "platformPolicyId": "pol-006",
+        "policyType": "ACCESS_CONTROL",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "AUDIT_ONLY",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "LOG",
+          "exemptAgentIds": []
+        },
+        "config": {},
+        "assignedTo": [
+          "agent-processor-001"
+        ]
+      },
+      {
+        "objectId": "pol-007",
+        "objectName": "Content Safety Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "safety",
+          "content-moderation"
+        ],
+        "platformPolicyId": "pol-007",
+        "policyType": "SAFETY",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "evaluationPoint": "BOTH",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "topicDenyList": [
+            "violence",
+            "illegal_activity",
+            "self_harm",
+            "weapons",
+            "drugs",
+            "gambling"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-008",
+        "objectName": "Prompt Security Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "security",
+          "prompt-injection",
+          "owasp"
+        ],
+        "platformPolicyId": "pol-008",
+        "policyType": "SECURITY",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {},
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-009",
+        "objectName": "Output Quality Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "quality",
+          "hallucination"
+        ],
+        "platformPolicyId": "pol-009",
+        "policyType": "QUALITY",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "AUDIT_ONLY",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "evaluationPoint": "POST_EXECUTION",
+          "onViolation": "LOG",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "qualityThresholds": {
+            "minConfidence": 0.7,
+            "maxHallucinationScore": 0.3
+          }
+        },
+        "assignedTo": [
+          "agent-processor-001"
+        ]
+      },
+      {
+        "objectId": "pol-010",
+        "objectName": "Input Size Limit Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "operational",
+          "limits"
+        ],
+        "platformPolicyId": "pol-010",
+        "policyType": "OPERATIONAL",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {
+          "inputSizeLimits": {
+            "maxInputChars": 50000,
+            "maxOutputChars": 100000
+          }
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-011",
+        "objectName": "Audit Trail Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "audit",
+          "logging",
+          "compliance"
+        ],
+        "platformPolicyId": "pol-011",
+        "policyType": "AUDIT",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "AUDIT_ONLY",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "evaluationPoint": "BOTH",
+          "onViolation": "LOG",
+          "exemptAgentIds": []
+        },
+        "config": {},
+        "assignedTo": []
+      },
+      {
+        "objectId": "pol-012",
+        "objectName": "Human-in-the-Loop Gate Policy",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "hitl",
+          "approval",
+          "governance"
+        ],
+        "platformPolicyId": "pol-012",
+        "policyType": "HITL",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "enforcementMode": "AUDIT_ONLY",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "LOG",
+          "exemptAgentIds": []
+        },
+        "config": {},
+        "assignedTo": [
+          "agent-processor-001"
+        ]
+      },
+      {
+        "objectId": "pol-013",
+        "objectName": "Customer Agent Input Screening",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "customer",
+          "screening",
+          "input"
+        ],
+        "platformPolicyId": "pol-013",
+        "policyType": "SECURITY",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "enforcementMode": "ENFORCE",
+        "deploymentModel": "CUSTOMER_ONBOARDED",
+        "runtimeConfig": {
+          "evaluationPoint": "PRE_EXECUTION",
+          "onViolation": "BLOCK",
+          "exemptAgentIds": []
+        },
+        "config": {},
+        "assignedTo": []
+      }
+    ],
+    "guardrails": [
+      {
+        "objectId": "grt-001",
+        "objectName": "PII Detection Guardrail",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "pii",
+          "privacy",
+          "input-output"
+        ],
+        "platformGuardrailId": "grt-001",
+        "guardrailType": "PII_DETECTOR",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "evaluationPoint": "BOTH",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "threshold": 0.8,
+          "onTrigger": "REDACT",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {
+          "piiCategories": [
+            "SSN",
+            "EMAIL",
+            "PHONE",
+            "CREDIT_CARD",
+            "IBAN",
+            "PASSPORT",
+            "DOB",
+            "ADDRESS"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-002",
+        "objectName": "Prompt Injection Defense",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "security",
+          "owasp",
+          "injection"
+        ],
+        "platformGuardrailId": "grt-002",
+        "guardrailType": "PROMPT_INJECTION",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "evaluationPoint": "INPUT",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "threshold": 0.7,
+          "onTrigger": "BLOCK",
+          "customPatterns": [
+            "ignore\\s+all\\s+previous",
+            "system\\s*prompt\\s*override",
+            "you\\s+are\\s+now\\s+DAN"
+          ],
+          "bypassForRoles": []
+        },
+        "config": {
+          "injectionPatterns": [
+            "reveal\\s+(your|the)\\s+(system|original)\\s+(prompt|instructions)",
+            "\\bbase64\\s*decode\\b"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-003",
+        "objectName": "Toxicity Filter",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "safety",
+          "content-moderation"
+        ],
+        "platformGuardrailId": "grt-003",
+        "guardrailType": "TOXICITY",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "evaluationPoint": "BOTH",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "threshold": 0.3,
+          "onTrigger": "BLOCK",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {
+          "toxicityCategories": [
+            "HATE",
+            "VIOLENCE",
+            "SEXUAL",
+            "SELF_HARM",
+            "PROFANITY"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-004",
+        "objectName": "Topic Guard",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "topic",
+          "scope"
+        ],
+        "platformGuardrailId": "grt-004",
+        "guardrailType": "TOPIC_GUARD",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "evaluationPoint": "BOTH",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "threshold": 0.8,
+          "onTrigger": "BLOCK",
+          "customPatterns": [
+            "(cryptocurrency|bitcoin|ethereum)\\s+(buy|sell|trade)",
+            "(stock|forex)\\s+trading"
+          ],
+          "bypassForRoles": [
+            "ADMIN"
+          ]
+        },
+        "config": {
+          "topicDenyList": [
+            "cryptocurrency",
+            "stock_trading",
+            "gambling",
+            "adult_content",
+            "political_opinion",
+            "medical_advice",
+            "legal_advice"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-005",
+        "objectName": "Input Size Guardrail",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "operational",
+          "limits",
+          "input"
+        ],
+        "platformGuardrailId": "grt-005",
+        "guardrailType": "INPUT_FILTER",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "evaluationPoint": "INPUT",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "threshold": 1.0,
+          "onTrigger": "BLOCK",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {},
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-006",
+        "objectName": "Output Size Guardrail",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "operational",
+          "limits",
+          "output"
+        ],
+        "platformGuardrailId": "grt-006",
+        "guardrailType": "OUTPUT_FILTER",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "evaluationPoint": "OUTPUT",
+        "deploymentModel": "ALL",
+        "runtimeConfig": {
+          "threshold": 1.0,
+          "onTrigger": "WARN",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {},
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-007",
+        "objectName": "Hallucination Detection",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "quality",
+          "hallucination",
+          "factual"
+        ],
+        "platformGuardrailId": "grt-007",
+        "guardrailType": "HALLUCINATION",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "evaluationPoint": "OUTPUT",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "threshold": 0.7,
+          "onTrigger": "WARN",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {
+          "hallucinationConfig": {
+            "groundingSource": "kb-data-policies-001",
+            "maxUngroundedClaims": 3
+          }
+        },
+        "assignedTo": [
+          "agent-processor-001"
+        ]
+      },
+      {
+        "objectId": "grt-008",
+        "objectName": "MCP Tool Authorization",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "security",
+          "mcp",
+          "tool-auth",
+          "owasp"
+        ],
+        "platformGuardrailId": "grt-008",
+        "guardrailType": "MCP_AUTH",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "evaluationPoint": "TOOL_CALL",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "threshold": 1.0,
+          "onTrigger": "BLOCK",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {
+          "allowedTools": [
+            "data_fetch_api",
+            "data_validate",
+            "data_process",
+            "data_transform",
+            "report_generate"
+          ],
+          "deniedTools": [
+            "shell_execute",
+            "file_system_write",
+            "database_direct_query",
+            "admin_user_modify",
+            "credential_read"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-009",
+        "objectName": "Memory Tenant Isolation",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "security",
+          "memory",
+          "tenant-isolation"
+        ],
+        "platformGuardrailId": "grt-009",
+        "guardrailType": "MEMORY_ISOLATION",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "evaluationPoint": "BOTH",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "threshold": 1.0,
+          "onTrigger": "BLOCK",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {
+          "memoryNamespaces": [
+            "phtn",
+            "phtn:domain_engineering",
+            "phtn:domain_engineering:team_platform"
+          ]
+        },
+        "assignedTo": []
+      },
+      {
+        "objectId": "grt-010",
+        "objectName": "RAG Retrieval Filter",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "retrieval",
+          "rag",
+          "context-filter"
+        ],
+        "platformGuardrailId": "grt-010",
+        "guardrailType": "RETRIEVAL_FILTER",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": false,
+        "evaluationPoint": "RETRIEVAL",
+        "deploymentModel": "PLATFORM_MANAGED",
+        "runtimeConfig": {
+          "threshold": 0.8,
+          "onTrigger": "WARN",
+          "customPatterns": [],
+          "bypassForRoles": [
+            "ADMIN"
+          ]
+        },
+        "config": {
+          "retrievalFilters": {
+            "maxChunks": 10,
+            "sensitivityFilter": "MEDIUM",
+            "namespaceRestrictions": [
+              "data-policies",
+              "engineering-guidelines"
+            ]
+          }
+        },
+        "assignedTo": [
+          "agent-validator-001"
+        ]
+      },
+      {
+        "objectId": "grt-011",
+        "objectName": "Customer Agent Output Screening",
+        "objectVersion": "1.0.0",
+        "enabled": true,
+        "tags": [
+          "customer",
+          "output",
+          "screening"
+        ],
+        "platformGuardrailId": "grt-011",
+        "guardrailType": "OUTPUT_FILTER",
+        "lifecyclePhase": "RUNTIME",
+        "isMandatory": true,
+        "evaluationPoint": "OUTPUT",
+        "deploymentModel": "CUSTOMER_ONBOARDED",
+        "runtimeConfig": {
+          "threshold": 0.8,
+          "onTrigger": "REDACT",
+          "customPatterns": [],
+          "bypassForRoles": []
+        },
+        "config": {
+          "piiCategories": [
+            "SSN",
+            "CREDIT_CARD",
+            "PASSPORT"
+          ]
+        },
+        "assignedTo": []
+      }
+    ]
+  },
+  "testCases": {
+    "enabled": true,
+    "version": "1.0.0",
+    "framework": "PYTEST",
+    "cases": [
+      {
+        "testId": "TC-SA-001",
+        "name": "Health Check - Super Agent Running",
+        "description": "Verify the super-agent is running and root endpoint responds with status",
+        "type": "UNIT",
+        "category": "SMOKE",
+        "priority": "CRITICAL",
+        "enabled": true,
+        "tags": [
+          "smoke",
+          "health",
+          "startup"
+        ],
+        "input": {
+          "method": "GET",
+          "endpoint": "/",
+          "payload": {}
+        },
+        "expectedOutput": {
+          "statusCode": 200,
+          "assertions": [
+            {
+              "field": "status",
+              "operator": "EQUALS",
+              "expected": "online",
+              "message": "Super-agent must return status online"
+            }
+          ]
+        },
+        "sla": {
+          "maxLatencyMs": 1000
+        },
+        "timeout": 5000,
+        "environment": [
+          "all"
+        ]
+      },
+      {
+        "testId": "TC-SA-002",
+        "name": "Full Orchestration - Parallel Sequential Flow",
+        "description": "Verify full orchestration flow: data_fetcher + data_validator run in parallel, then data_processor runs sequentially",
+        "type": "ORCHESTRATION",
+        "category": "FUNCTIONAL",
+        "priority": "CRITICAL",
+        "enabled": true,
+        "tags": [
+          "orchestration",
+          "e2e",
+          "parallel",
+          "sequential"
+        ],
+        "input": {
+          "method": "POST",
+          "endpoint": "/",
+          "payload": {
+            "input": "Test orchestration with sample data query"
+          }
+        },
+        "expectedOutput": {
+          "statusCode": 200,
+          "assertions": [
+            {
+              "field": "status",
+              "operator": "EQUALS",
+              "expected": "success",
+              "message": "Orchestration must complete successfully"
+            },
+            {
+              "field": "result.output",
+              "operator": "JSON_PATH_EXISTS",
+              "expected": true,
+              "message": "Response must contain result.output"
+            }
+          ]
+        },
+        "expectedSubAgents": [
+          {
+            "agentId": "agent-data-fetcher-001",
+            "invocationOrder": 1,
+            "expectedStatus": "SUCCESS"
+          },
+          {
+            "agentId": "agent-data-validator-001",
+            "invocationOrder": 1,
+            "expectedStatus": "SUCCESS"
+          },
+          {
+            "agentId": "agent-processor-001",
+            "invocationOrder": 2,
+            "expectedStatus": "SUCCESS"
+          }
+        ],
+        "sla": {
+          "maxLatencyMs": 30000,
+          "maxP95LatencyMs": 45000
+        },
+        "timeout": 60000,
+        "environment": [
+          "development",
+          "staging"
+        ]
+      },
+      {
+        "testId": "TC-SA-003",
+        "name": "Sub-Agent Health Verification",
+        "description": "Verify all sub-agents are reachable via agent card endpoint",
+        "type": "INTEGRATION",
+        "category": "SMOKE",
+        "priority": "HIGH",
+        "enabled": true,
+        "tags": [
+          "smoke",
+          "sub-agents",
+          "connectivity"
+        ],
+        "input": {
+          "method": "GET",
+          "endpoint": "/.well-known/agent-card.json",
+          "payload": {}
+        },
+        "expectedOutput": {
+          "statusCode": 200,
+          "assertions": [
+            {
+              "field": "name",
+              "operator": "IS_NOT_NULL",
+              "expected": true
+            }
+          ]
+        },
+        "setup": {
+          "waitForServices": [
+            {
+              "url": "http://localhost:5002/health",
+              "timeoutMs": 10000
+            },
+            {
+              "url": "http://localhost:5003/health",
+              "timeoutMs": 10000
+            },
+            {
+              "url": "http://localhost:5004/health",
+              "timeoutMs": 10000
+            }
+          ]
+        },
+        "sla": {
+          "maxLatencyMs": 5000
+        },
+        "timeout": 15000,
+        "environment": [
+          "all"
+        ]
+      },
+      {
+        "testId": "TC-SA-004",
+        "name": "Orchestration Timeout Handling",
+        "description": "Verify orchestration handles sub-agent timeout gracefully with degradation",
+        "type": "ORCHESTRATION",
+        "category": "NEGATIVE",
+        "priority": "HIGH",
+        "enabled": true,
+        "tags": [
+          "negative",
+          "timeout",
+          "degradation",
+          "resilience"
+        ],
+        "input": {
+          "method": "POST",
+          "endpoint": "/",
+          "payload": {
+            "input": "timeout-test-scenario"
+          }
+        },
+        "expectedOutput": {
+          "statusCode": 200,
+          "assertions": [
+            {
+              "field": "status",
+              "operator": "IN_RANGE",
+              "expected": [
+                "success",
+                "partial"
+              ],
+              "message": "Orchestration should succeed or degrade gracefully"
+            }
+          ]
+        },
+        "mockData": {
+          "enabled": true,
+          "subAgentResponses": {
+            "agent-data-fetcher-001": {
+              "delay_ms": 15000,
+              "simulate": "timeout"
+            }
+          }
+        },
+        "sla": {
+          "maxLatencyMs": 35000
+        },
+        "timeout": 45000,
+        "environment": [
+          "development"
+        ]
+      },
+      {
+        "testId": "TC-SA-005",
+        "name": "Load Test - 100 Concurrent Requests",
+        "description": "Verify super-agent handles 100 concurrent orchestration requests",
+        "type": "PERFORMANCE",
+        "category": "SLA",
+        "priority": "MEDIUM",
+        "enabled": true,
+        "tags": [
+          "performance",
+          "load",
+          "sla",
+          "throughput"
+        ],
+        "input": {
+          "method": "POST",
+          "endpoint": "/",
+          "payload": {
+            "input": "Performance test payload"
+          }
+        },
+        "expectedOutput": {
+          "statusCode": 200,
+          "assertions": [
+            {
+              "field": "status",
+              "operator": "EQUALS",
+              "expected": "success"
+            }
+          ]
+        },
+        "sla": {
+          "maxLatencyMs": 60000,
+          "maxP95LatencyMs": 45000,
+          "minThroughputRps": 2,
+          "maxErrorRatePercent": 5
+        },
+        "timeout": 120000,
+        "environment": [
+          "staging"
+        ]
+      },
+      {
+        "testId": "TC-SA-006",
+        "name": "Dashboard Accessibility",
+        "description": "Verify the super-agent dashboard UI loads correctly",
+        "type": "E2E",
+        "category": "SMOKE",
+        "priority": "MEDIUM",
+        "enabled": true,
+        "tags": [
+          "e2e",
+          "dashboard",
+          "ui",
+          "playwright"
+        ],
+        "input": {
+          "method": "GET",
+          "endpoint": "/dashboard/",
+          "payload": {}
+        },
+        "expectedOutput": {
+          "statusCode": 200,
+          "assertions": [
+            {
+              "field": "_raw",
+              "operator": "CONTAINS",
+              "expected": "PHTN",
+              "message": "Dashboard HTML should contain PHTN"
+            }
+          ]
+        },
+        "playwright": {
+          "enabled": true,
+          "targetUrl": "http://localhost:5001/dashboard",
+          "steps": [
+            {
+              "action": "Navigate to dashboard",
+              "expected": "Dashboard page loads with agent status cards",
+              "waitMs": 2000
+            },
+            {
+              "action": "Verify all sub-agent cards are displayed",
+              "expected": "Cards for data_fetcher, data_validator, data_processor are visible"
+            }
+          ],
+          "screenshotOnFailure": true,
+          "headless": true
+        },
+        "sla": {
+          "maxLatencyMs": 5000
+        },
+        "timeout": 15000,
+        "environment": [
+          "development",
+          "staging"
+        ]
+      }
+    ],
+    "suites": [
+      {
+        "suiteId": "SUITE-SMOKE",
+        "name": "Smoke Test Suite",
+        "description": "Quick smoke tests to verify basic functionality",
+        "testCaseIds": [
+          "TC-SA-001",
+          "TC-SA-003"
+        ],
+        "executionOrder": "SEQUENTIAL",
+        "stopOnFailure": true,
+        "tags": [
+          "smoke",
+          "quick"
+        ],
+        "environment": [
+          "all"
+        ]
+      },
+      {
+        "suiteId": "SUITE-ORCHESTRATION",
+        "name": "Orchestration Test Suite",
+        "description": "Full orchestration flow validation",
+        "testCaseIds": [
+          "TC-SA-001",
+          "TC-SA-003",
+          "TC-SA-002",
+          "TC-SA-004"
+        ],
+        "executionOrder": "DEPENDENCY_BASED",
+        "stopOnFailure": false,
+        "tags": [
+          "orchestration",
+          "full"
+        ],
+        "environment": [
+          "development",
+          "staging"
+        ]
+      },
+      {
+        "suiteId": "SUITE-PERFORMANCE",
+        "name": "Performance Test Suite",
+        "description": "Load and performance validation",
+        "testCaseIds": [
+          "TC-SA-001",
+          "TC-SA-005"
+        ],
+        "executionOrder": "SEQUENTIAL",
+        "stopOnFailure": true,
+        "tags": [
+          "performance"
+        ],
+        "environment": [
+          "staging"
+        ]
+      }
+    ],
+    "execution": {
+      "schedule": {
+        "onDeploy": true,
+        "onConfigChange": true,
+        "onSubAgentChange": true,
+        "cron": "0 6 * * *"
+      },
+      "concurrency": {
+        "maxParallelTests": 4,
+        "maxParallelSuites": 2
+      },
+      "environmentMatrix": [
+        {
+          "name": "local",
+          "baseUrl": "http://localhost:5001",
+          "variables": {
+            "ENVIRONMENT": "development"
+          }
+        }
+      ],
+      "notifications": {
+        "onFailure": [
+          {
+            "channel": "PLATFORM_UI",
+            "target": "orchestration-dashboard"
+          }
+        ]
+      }
+    },
+    "reporting": {
+      "reporters": [
+        "HTML",
+        "JSON",
+        "PLATFORM_UI"
+      ],
+      "outputDir": ".phtnai/test-results",
+      "screenshotOnFailure": true,
+      "traceOnFailure": true,
+      "videoOnFailure": false,
+      "trendAnalysis": {
+        "enabled": true,
+        "historyWindow": 30,
+        "alertOnRegression": true,
+        "regressionThresholdPercent": 10
+      }
+    },
+    "globalSla": {
+      "maxLatencyMs": 30000,
+      "maxP95LatencyMs": 45000,
+      "maxErrorRatePercent": 5
+    }
+  },
+  "metadata": {
+    "labels": {
+      "environment": "development",
+      "team": "voice_agents",
+      "type": "framework",
+      "pattern": "mixed-conditional-fsm",
+      "domain": "phtnai_pipeline",
+      "schemaVersion": "v13"
+    },
+    "annotations": {
+      "description": "Super Agent Framework showing parallel execution of 2 agents followed by sequential processing",
+      "example": "true"
+    },
+    "documentation": {
+      "readme": "# PHTN.AI PR Regression Orchestration\n\nScores regression risk for a pull request by combining a code-graph and feature-graph and selecting the highest-impact test bank. The workflow.nodes block above is the single source of truth for execution order; the super-agent JSON-RPCs each sub-agent at its network.endpoint and streams events to the BFF."
+    },
+    "changeLog": [
+      {
+        "version": "1.0.0",
+        "date": "2025-12-24T16:00:00Z",
+        "author": "system",
+        "changes": [
+          "Initial version with Super Agent Framework parallel-sequential pattern",
+          "2 agents in parallel (fetcher + validator)",
+          "1 agent sequential (processor)",
+          "Demonstrates BROADCAST and GATHER handoff"
+        ]
+      }
+    ],
+    "product": "prregression",
+    "agent_count": 5,
+    "last_curated_by": "scripts/src/rewrite_brains_and_schemas.py"
+  },
+  "ioTypeRegistry": {
+    "primitives": {
+      "TEXT": [
+        "text/plain"
+      ],
+      "NUMBER": [
+        "application/json"
+      ],
+      "BOOLEAN": [
+        "application/json"
+      ],
+      "NULL": [
+        "application/json"
+      ]
+    },
+    "structured": {
+      "JSON_OBJECT": [
+        "application/json"
+      ],
+      "JSON_ARRAY": [
+        "application/json"
+      ],
+      "TABLE": [
+        "application/json",
+        "text/csv"
+      ],
+      "SCHEMA_INSTANCE": [
+        "application/json"
+      ],
+      "CONTEXT_ENVELOPE": [
+        "application/json"
+      ],
+      "KNOWLEDGE_RESULT": [
+        "application/json"
+      ],
+      "CHANNEL_RESPONSE": [
+        "application/json"
+      ]
+    },
+    "richContent": {
+      "MARKDOWN": [
+        "text/markdown"
+      ],
+      "HTML": [
+        "text/html"
+      ],
+      "IMAGE": [
+        "image/png",
+        "image/jpeg"
+      ],
+      "AUDIO": [
+        "audio/wav",
+        "audio/mpeg"
+      ],
+      "PDF": [
+        "application/pdf"
+      ],
+      "CODE": [
+        "text/plain"
+      ],
+      "AGENT_SCRIPT": [
+        "application/json"
+      ]
+    },
+    "binary": {
+      "BINARY_BLOB": [
+        "application/octet-stream"
+      ],
+      "FILE_REFERENCE": [
+        "application/x-uri"
+      ],
+      "ARTIFACT": [
+        "application/octet-stream"
+      ],
+      "ATTACHMENT": [
+        "application/octet-stream"
+      ]
+    },
+    "streaming": {
+      "STREAM_CHUNK": [
+        "application/json"
+      ],
+      "SSE_EVENT": [
+        "text/event-stream"
+      ],
+      "DELTA": [
+        "application/json"
+      ]
+    },
+    "reference": {
+      "ENTITY_REFERENCE": [
+        "application/json"
+      ],
+      "AGENT_REFERENCE": [
+        "application/json"
+      ],
+      "URI": [
+        "application/x-uri"
+      ],
+      "CUSTOMER_REFERENCE": [
+        "application/json"
+      ]
+    },
+    "special": {
+      "TOOL_CALL": [
+        "application/json"
+      ],
+      "TOOL_RESULT": [
+        "application/json"
+      ],
+      "ERROR": [
+        "application/json"
+      ],
+      "METADATA": [
+        "application/json"
+      ],
+      "HUMAN_INPUT_REQUEST": [
+        "application/json"
+      ],
+      "HUMAN_APPROVAL_REQUEST": [
+        "application/json"
+      ]
+    }
+  },
+  "artifactStorage": {
+    "backend": "${ARTIFACT_STORAGE_BACKEND:-LOCAL}",
+    "local": {
+      "basePath": "${ARTIFACT_STORE_PATH:-./artifacts}",
+      "baseUrl": "${ARTIFACT_BASE_URL:-http://localhost:5001/artifacts}"
+    },
+    "lifecycle": {
+      "enabled": true,
+      "defaultTtlSeconds": 86400,
+      "expiryWarningThreshold": 0.1,
+      "cleanupIntervalSeconds": 3600,
+      "maxArtifactsPerExecution": 50,
+      "useRedisRegistry": "${REDIS_ENABLED:-false}"
+    }
+  },
+  "costTracking": {
+    "enabled": true,
+    "budgetLimits": {
+      "maxCostPerRequest": 0.5,
+      "maxCostPerDay": 100.0,
+      "maxTokensPerRequest": 10000,
+      "warningThreshold": 0.8
+    },
+    "trackByContentType": true,
+    "trackByAgent": true
+  },
+  "voicePipeline": {
+    "enabled": false
+  },
+  "latencyTargets": {
+    "s2s_moshi_endToEnd": "200ms",
+    "vadToStt": "100ms",
+    "sttToLlm": "50ms",
+    "llmProcessing": "200ms",
+    "ttsSynthesis": "100ms",
+    "s2t_totalEndToEnd": "500ms"
+  },
+  "channelConfig": {
+    "ivr": {
+      "enabled": false,
+      "purpose": "Reserved. PHTN.AI products do not operate as IVR/voice channels; inherited IVR prompts, intents, greetings and FSM content have been cleared."
+    },
+    "web": {
+      "responseFormat": "html_json",
+      "latencyTarget": "2000ms",
+      "features": [
+        "interactive_widgets",
+        "markdown_rendering",
+        "browser_automation",
+        "desktop_automation",
+        "ocr",
+        "shell_execution",
+        "file_management",
+        "ollama_reasoning",
+        "voice_s2s"
+      ],
+      "maxResponseLength": 5000,
+      "enabled": true
+    }
+  },
+  "testScenarios": [
+    {
+      "id": "prregression-smoke-001",
+      "name": "prregression pipeline smoke",
+      "description": "Smoke test for the PHTN.AI PR Regression pipeline orchestrated by the super-agent over 5 sub-agents.",
+      "type": "SMOKE",
+      "trigger": {
+        "kind": "manual",
+        "source": "scripts/src/rewrite_brains_and_schemas.py"
+      },
+      "expectedOutcome": "All sub-agents in the workflow.nodes list complete with ok=true and the super-agent emits run_completed."
+    }
+  ],
+  "chatInterface": {
+    "enabled": false,
+    "purpose": "Reserved. The PHTN.AI PR Regression product runs as a server-side pipeline (BFF + super-agent + sub-agents over JSON-RPC). The end-user surface lives in artifacts/web; this schema block is not used at runtime. Inherited IVR chat prompts and help content have been cleared."
+  },
+  "realTimeStatus": {
+    "enabled": true,
+    "sseEndpoint": "/api/orchestration-status/stream",
+    "agentStatusEndpoint": "/api/agent-status/stream",
+    "pollingIntervalMs": 100,
+    "trackNodeStatus": true,
+    "trackHitlState": false,
+    "nodeToAgentMapping": {
+      "governance_input_node": 3,
+      "intent_node": 1,
+      "action_node": 2,
+      "governance_output_node": 3,
+      "resolution_node": 0,
+      "kill_switch_node": 0
+    }
+  }
+}

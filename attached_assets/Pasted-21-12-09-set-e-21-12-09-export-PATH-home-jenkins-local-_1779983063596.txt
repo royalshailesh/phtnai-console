@@ -1,0 +1,72 @@
+21:12:09  + set -e
+21:12:09  + export PATH=/home/jenkins/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+21:12:09  + IMAGE_TAG=2aa055789
+21:12:09  + IMAGE_REPO=phtnaiaks.azurecr.io/oreilly-prregression-pr-diff-analyzer
+21:12:09  + CP=azure
+21:12:09  + SVC=oreilly-prregression-pr-diff-analyzer
+21:12:09  + DEPLOY_TARGETS=dev:rg-dev-centralus qa:rg-dev-centralus staging:rg-phtnai-aks-staging demo:rg-phtnai-aks-demo
+21:12:09  + GITOPS_REPO_URL=https://bitbucket.org/photonint/infra-repo.git
+21:12:09  + GITOPS_BRANCH=argocd-deployments
+21:12:09  + echo https://bitbucket.org/photonint/infra-repo.git
+21:12:09  + sed s|https://||g; s|\.git$||g
+21:12:09  + REPO_DOMAIN=bitbucket.org/photonint/infra-repo
+21:12:09  + echo 📦 Repository: phtnaiaks.azurecr.io/oreilly-prregression-pr-diff-analyzer
+21:12:09  📦 Repository: phtnaiaks.azurecr.io/oreilly-prregression-pr-diff-analyzer
+21:12:09  + echo 🏷 Tag: 2aa055789
+21:12:09  🏷 Tag: 2aa055789
+21:12:09  + echo ☁️ Cloud Provider: azure
+21:12:09  ☁️ Cloud Provider: azure
+21:12:09  + echo 🔧 Service: oreilly-prregression-pr-diff-analyzer
+21:12:09  🔧 Service: oreilly-prregression-pr-diff-analyzer
+21:12:09  + echo 🌍 Deployment Targets: dev:rg-dev-centralus qa:rg-dev-centralus staging:rg-phtnai-aks-staging demo:rg-phtnai-aks-demo
+21:12:09  🌍 Deployment Targets: dev:rg-dev-centralus qa:rg-dev-centralus staging:rg-phtnai-aks-staging demo:rg-phtnai-aks-demo
+21:12:09  + echo 🌳 GitOps Repo: https://bitbucket.org/photonint/infra-repo.git
+21:12:09  🌳 GitOps Repo: https://bitbucket.org/photonint/infra-repo.git
+21:12:09  + echo 🌳 GitOps Branch: argocd-deployments
+21:12:09  🌳 GitOps Branch: argocd-deployments
+21:12:09  + rm -rf gitops-manifest
+21:12:09  + echo 📥 Cloning GitOps repository...
+21:12:09  📥 Cloning GitOps repository...
+21:12:09  + echo muthukumar.sadhasivam@photon.com
+21:12:09  + tr -d .
+21:12:09  + cut -d@ -f1
+21:12:09  + BB_USERNAME=muthukumarsadhasivam
+21:12:09  + python3 -c import urllib.parse; import sys; print(urllib.parse.quote(sys.argv[1])) muthukumarsadhasivam
+21:12:09  + BB_USERNAME_ENCODED=muthukumarsadhasivam
+21:12:09  + python3 -c import urllib.parse; import sys; print(urllib.parse.quote(sys.argv[1])) ****
+21:12:09  + BB_PASS_ENCODED=ATATT3xFfGF0_agH1x2LvYKYAExEtVPM2a-tcqUqmirls127GUA18w_id6vDct_XTuO6fo3WxXrvWKVSKD9ajP532WYIKQrOisGqK4JlLZ2iRVTYS9pHeLWFN5ea8dfLRtIW30hmII6dgKTuwS6JfYylXSTlYvg3jeI7YxqhSSms6hd2RFjhCPg%3D202B69CE
+21:12:09  + git clone https://muthukumarsadhasivam:ATATT3xFfGF0_agH1x2LvYKYAExEtVPM2a-tcqUqmirls127GUA18w_id6vDct_XTuO6fo3WxXrvWKVSKD9ajP532WYIKQrOisGqK4JlLZ2iRVTYS9pHeLWFN5ea8dfLRtIW30hmII6dgKTuwS6JfYylXSTlYvg3jeI7YxqhSSms6hd2RFjhCPg%3D202B69CE@bitbucket.org/photonint/infra-repo.git gitops-manifest
+21:12:09  + sed s:ATATT3xFfGF0_agH1x2LvYKYAExEtVPM2a-tcqUqmirls127GUA18w_id6vDct_XTuO6fo3WxXrvWKVSKD9ajP532WYIKQrOisGqK4JlLZ2iRVTYS9pHeLWFN5ea8dfLRtIW30hmII6dgKTuwS6JfYylXSTlYvg3jeI7YxqhSSms6hd2RFjhCPg%3D202B69CE:***:g
+21:12:11  Cloning into 'gitops-manifest'...
+21:12:11  + cd gitops-manifest
+21:12:11  + git config user.email muthukumar.sadhasivam@photon.com
+21:12:11  + git config user.name muthukumarsadhasivam
+21:12:11  + echo https://bitbucket.org/photonint/infra-repo.git
+21:12:11  + sed s|https://|https://muthukumarsadhasivam:ATATT3xFfGF0_agH1x2LvYKYAExEtVPM2a-tcqUqmirls127GUA18w_id6vDct_XTuO6fo3WxXrvWKVSKD9ajP532WYIKQrOisGqK4JlLZ2iRVTYS9pHeLWFN5ea8dfLRtIW30hmII6dgKTuwS6JfYylXSTlYvg3jeI7YxqhSSms6hd2RFjhCPg%3D202B69CE@|g
+21:12:11  + GITOPS_REPO_WITH_CREDS=https://muthukumarsadhasivam:ATATT3xFfGF0_agH1x2LvYKYAExEtVPM2a-tcqUqmirls127GUA18w_id6vDct_XTuO6fo3WxXrvWKVSKD9ajP532WYIKQrOisGqK4JlLZ2iRVTYS9pHeLWFN5ea8dfLRtIW30hmII6dgKTuwS6JfYylXSTlYvg3jeI7YxqhSSms6hd2RFjhCPg%3D202B69CE@bitbucket.org/photonint/infra-repo.git
+21:12:11  + git remote set-url origin https://muthukumarsadhasivam:ATATT3xFfGF0_agH1x2LvYKYAExEtVPM2a-tcqUqmirls127GUA18w_id6vDct_XTuO6fo3WxXrvWKVSKD9ajP532WYIKQrOisGqK4JlLZ2iRVTYS9pHeLWFN5ea8dfLRtIW30hmII6dgKTuwS6JfYylXSTlYvg3jeI7YxqhSSms6hd2RFjhCPg%3D202B69CE@bitbucket.org/photonint/infra-repo.git
+21:12:11  + echo 📝 Checking out branch: argocd-deployments
+21:12:11  📝 Checking out branch: argocd-deployments
+21:12:11  + git rev-parse --verify origin/argocd-deployments
+21:12:11  + echo ✅ Branch exists, checking it out...
+21:12:11  ✅ Branch exists, checking it out...
+21:12:11  + git checkout -b argocd-deployments origin/argocd-deployments
+21:12:11  Switched to a new branch 'argocd-deployments'
+21:12:11  branch 'argocd-deployments' set up to track 'origin/argocd-deployments'.
+21:12:11  + DEPLOY_ENV=dev
+21:12:11  + RESOURCE_GROUP=rg-dev-centralus
+21:12:11  + CHART_PATH=helm/azure/oreilly-prregression-pr-diff-analyzer
+21:12:11  + VALUES_FILE=helm/azure/oreilly-prregression-pr-diff-analyzer/dev-values.yaml
+21:12:11  + echo 🌍 Environment: dev
+21:12:11  🌍 Environment: dev
+21:12:11  + echo 📦 Resource Group: rg-dev-centralus
+21:12:11  📦 Resource Group: rg-dev-centralus
+21:12:11  + echo 📝 Values File: helm/azure/oreilly-prregression-pr-diff-analyzer/dev-values.yaml
+21:12:11  📝 Values File: helm/azure/oreilly-prregression-pr-diff-analyzer/dev-values.yaml
+21:12:11  + [ ! -f helm/azure/oreilly-prregression-pr-diff-analyzer/dev-values.yaml ]
+21:12:11  + echo ❌ ERROR: helm/azure/oreilly-prregression-pr-diff-analyzer/dev-values.yaml does not exist in GitOps repo!
+21:12:11  ❌ ERROR: helm/azure/oreilly-prregression-pr-diff-analyzer/dev-values.yaml does not exist in GitOps repo!
+21:12:11  + echo Available values files:
+21:12:11  Available values files:
+21:12:11  + find . -name values*.yaml
+21:12:11  + exit 1

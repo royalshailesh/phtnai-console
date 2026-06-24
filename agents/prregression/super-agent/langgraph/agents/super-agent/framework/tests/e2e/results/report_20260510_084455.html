@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PHTN.AI Test Report</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#0f1419; color:#e8eaed; padding:2rem; }
+        .container { max-width:1400px; margin:0 auto; }
+        h1 { font-size:1.6rem; margin-bottom:0.5rem; background:linear-gradient(135deg,#00d4aa,#7c3aed); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .subtitle { color:#9aa0a6; margin-bottom:2rem; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-bottom:2rem; }
+        .card { background:#1a2332; border:1px solid #2d3748; border-radius:12px; padding:1.2rem; text-align:center; }
+        .card-value { font-size:1.8rem; font-weight:700; color:#00d4aa; }
+        .card-value.fail { color:#f87171; }
+        .card-value.warn { color:#fbbf24; }
+        .card-label { font-size:0.75rem; color:#9aa0a6; text-transform:uppercase; margin-top:0.25rem; }
+        table { width:100%; border-collapse:collapse; background:#1a2332; border-radius:12px; overflow:hidden; }
+        th,td { padding:0.75rem 1rem; text-align:left; border-bottom:1px solid #2d3748; font-size:0.85rem; }
+        th { color:#9aa0a6; text-transform:uppercase; font-size:0.7rem; }
+        .details { font-size:0.75rem; color:#9aa0a6; max-width:400px; }
+        footer { text-align:center; margin-top:2rem; color:#6b7280; font-size:0.7rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>PHTN.AI Super-Agent Test Report</h1>
+    <p class="subtitle">Generated: 2026-05-10T13:44:55.726909+00:00 | Schema-driven test execution</p>
+    <div class="grid">
+        <div class="card"><div class="card-value">6</div><div class="card-label">Total</div></div>
+        <div class="card"><div class="card-value">0</div><div class="card-label">Passed</div></div>
+        <div class="card"><div class="card-value fail">6</div><div class="card-label">Failed</div></div>
+        <div class="card"><div class="card-value warn">0</div><div class="card-label">Errors</div></div>
+        <div class="card"><div class="card-value fail">0%</div><div class="card-label">Pass Rate</div></div>
+    </div>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Status</th><th>Duration</th><th>Assertions</th><th>Details</th></tr>
+        <tr>
+            <td>TC-SA-001</td>
+            <td>Health Check - Super Agent Running</td>
+            <td style="color:#f87171;font-weight:600">FAILED</td>
+            <td>12ms</td>
+            <td>1/3</td>
+            <td class="details">&#10007; statusCode == 200 (got 404)<br>&#10007; Super-agent health check must return healthy | status == healthy (got: None)<br>&#10003; SLA: latency 12ms <= 1000ms</td>
+        </tr><tr>
+            <td>TC-SA-002</td>
+            <td>Full Orchestration - Parallel Sequential Flow</td>
+            <td style="color:#f87171;font-weight:600">FAILED</td>
+            <td>220ms</td>
+            <td>2/4</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10007; Orchestration must complete successfully | status == SUCCESS (got: success)<br>&#10007; Response must contain processed_data | processed_data exists: False<br>&#10003; SLA: latency 220ms <= 30000ms</td>
+        </tr><tr>
+            <td>TC-SA-003</td>
+            <td>Sub-Agent Health Verification</td>
+            <td style="color:#f87171;font-weight:600">FAILED</td>
+            <td>1ms</td>
+            <td>1/3</td>
+            <td class="details">&#10007; statusCode == 200 (got 404)<br>&#10007; status == healthy (got: None)<br>&#10003; SLA: latency 1ms <= 5000ms</td>
+        </tr><tr>
+            <td>TC-SA-004</td>
+            <td>Orchestration Timeout Handling</td>
+            <td style="color:#f87171;font-weight:600">FAILED</td>
+            <td>228ms</td>
+            <td>2/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10007; Orchestration should succeed or degrade gracefully | status in ['SUCCESS', 'PARTIAL'] (got: success)<br>&#10003; SLA: latency 228ms <= 35000ms</td>
+        </tr><tr>
+            <td>TC-SA-005</td>
+            <td>Load Test - 100 Concurrent Requests</td>
+            <td style="color:#f87171;font-weight:600">FAILED</td>
+            <td>245ms</td>
+            <td>2/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10007; status == SUCCESS (got: success)<br>&#10003; SLA: latency 245ms <= 60000ms</td>
+        </tr><tr>
+            <td>TC-SA-006</td>
+            <td>Dashboard Accessibility</td>
+            <td style="color:#f87171;font-weight:600">FAILED</td>
+            <td>10ms</td>
+            <td>2/3</td>
+            <td class="details">&#10003; statusCode == 200<br>&#10007; content-type contains 'text/html' (got: None)<br>&#10003; SLA: latency 10ms <= 5000ms</td>
+        </tr>
+    </table>
+    <footer>PHTN.AI Super-Agent Framework | Schema-Driven Test Runner v1.0</footer>
+</div>
+</body>
+</html>

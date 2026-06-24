@@ -1,0 +1,94 @@
+llowing additional packages will be installed:
+15:09:02  #7 4.792   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+15:09:02  #7 4.792   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-14 gcc-14-x86-64-linux-gnu
+15:09:02  #7 4.793   gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils libcc1-0 libctf-nobfd0
+15:09:02  #7 4.793   libctf0 libgcc-14-dev libgomp1 libgprofng0 libhwasan0 libisl23 libitm1
+15:09:02  #7 4.794   libjansson4 liblsan0 libmpc3 libmpfr6 libquadmath0 libsframe1 libtsan2
+15:09:02  #7 4.795   libubsan1
+15:09:02  #7 4.798 Suggested packages:
+15:09:02  #7 4.798   binutils-doc gprofng-gui binutils-gold cpp-doc gcc-14-locales cpp-14-doc
+15:09:02  #7 4.798   gcc-multilib make manpages-dev autoconf automake libtool flex bison gdb
+15:09:02  #7 4.798   gcc-doc gcc-14-multilib gcc-14-doc gdb-x86-64-linux-gnu
+15:09:02  #7 4.798 Recommended packages:
+15:09:02  #7 4.798   libc6-dev | libc-dev libc6-dev libc-dev
+15:09:02  #7 4.962 The following NEW packages will be installed:
+15:09:02  #7 4.963   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+15:09:02  #7 4.963   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc gcc-14
+15:09:02  #7 4.963   gcc-14-x86-64-linux-gnu gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils
+15:09:02  #7 4.963   libcc1-0 libctf-nobfd0 libctf0 libffi-dev libgcc-14-dev libgomp1 libgprofng0
+15:09:02  #7 4.964   libhwasan0 libisl23 libitm1 libjansson4 liblsan0 libmpc3 libmpfr6
+15:09:02  #7 4.966   libquadmath0 libsframe1 libtsan2 libubsan1
+15:09:02  #7 5.072 0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
+15:09:02  #7 5.072 Need to get 52.0 MB of archives.
+15:09:02  #7 5.072 After this operation, 192 MB of additional disk space will be used.
+15:09:02  #7 5.072 Get:1 http://deb.debian.org/debian trixie/main amd64 libsframe1 amd64 2.44-3 [78.4 kB]
+15:09:02  #7 5.091 Get:2 http://deb.debian.org/debian trixie/main amd64 binutils-common amd64 2.44-3 [2509 kB]
+15:09:02  #7 5.179 Get:3 http://deb.debian.org/debian trixie/main amd64 libbinutils amd64 2.44-3 [534 kB]
+15:09:02  #7 5.189 Get:4 http://deb.debian.org/debian trixie/main amd64 libgprofng0 amd64 2.44-3 [808 kB]
+15:09:02  #7 5.202 Get:5 http://deb.debian.org/debian trixie/main amd64 libctf-nobfd0 amd64 2.44-3 [156 kB]
+15:09:02  #7 5.207 Get:6 http://deb.debian.org/debian trixie/main amd64 libctf0 amd64 2.44-3 [88.6 kB]
+15:09:02  #7 5.210 Get:7 http://deb.debian.org/debian trixie/main amd64 libjansson4 amd64 2.14-2+b3 [39.8 kB]
+15:09:02  #7 5.212 Get:8 http://deb.debian.org/debian trixie/main amd64 binutils-x86-64-linux-gnu amd64 2.44-3 [1014 kB]
+15:09:02  #7 5.230 Get:9 http://deb.debian.org/debian trixie/main amd64 binutils amd64 2.44-3 [265 kB]
+15:09:02  #7 5.235 Get:10 http://deb.debian.org/debian trixie/main amd64 libisl23 amd64 0.27-1 [659 kB]
+15:09:02  #7 5.249 Get:11 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+15:09:02  #7 5.263 Get:12 http://deb.debian.org/debian trixie/main amd64 libmpc3 amd64 1.3.1-1+b3 [52.2 kB]
+15:09:02  #7 5.263 Get:13 http://deb.debian.org/debian trixie/main amd64 cpp-14-x86-64-linux-gnu amd64 14.2.0-19 [11.0 MB]
+15:09:02  #7 5.379 Get:14 http://deb.debian.org/debian trixie/main amd64 cpp-14 amd64 14.2.0-19 [1280 B]
+15:09:02  #7 5.381 Get:15 http://deb.debian.org/debian trixie/main amd64 cpp-x86-64-linux-gnu amd64 4:14.2.0-1 [4840 B]
+15:09:02  #7 5.381 Get:16 http://deb.debian.org/debian trixie/main amd64 cpp amd64 4:14.2.0-1 [1568 B]
+15:09:02  #7 5.381 Get:17 http://deb.debian.org/debian trixie/main amd64 libcc1-0 amd64 14.2.0-19 [42.8 kB]
+15:09:02  #7 5.386 Get:18 http://deb.debian.org/debian trixie/main amd64 libgomp1 amd64 14.2.0-19 [137 kB]
+15:09:02  #7 5.389 Get:19 http://deb.debian.org/debian trixie/main amd64 libitm1 amd64 14.2.0-19 [26.0 kB]
+15:09:02  #7 5.391 Get:20 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+15:09:02  #7 5.391 Get:21 http://deb.debian.org/debian trixie/main amd64 libasan8 amd64 14.2.0-19 [2725 kB]
+15:09:02  #7 5.416 Get:22 http://deb.debian.org/debian trixie/main amd64 liblsan0 amd64 14.2.0-19 [1204 kB]
+15:09:02  #7 5.427 Get:23 http://deb.debian.org/debian trixie/main amd64 libtsan2 amd64 14.2.0-19 [2460 kB]
+15:09:02  #7 5.451 Get:24 http://deb.debian.org/debian trixie/main amd64 libubsan1 amd64 14.2.0-19 [1074 kB]
+15:09:02  #7 5.461 Get:25 http://deb.debian.org/debian trixie/main amd64 libhwasan0 amd64 14.2.0-19 [1488 kB]
+15:09:02  #7 5.475 Get:26 http://deb.debian.org/debian trixie/main amd64 libquadmath0 amd64 14.2.0-19 [145 kB]
+15:09:02  #7 5.477 Get:27 http://deb.debian.org/debian trixie/main amd64 libgcc-14-dev amd64 14.2.0-19 [2672 kB]
+15:09:02  #7 5.501 Get:28 http://deb.debian.org/debian trixie/main amd64 gcc-14-x86-64-linux-gnu amd64 14.2.0-19 [21.4 MB]
+15:09:02  #7 5.695 Get:29 http://deb.debian.org/debian trixie/main amd64 gcc-14 amd64 14.2.0-19 [540 kB]
+15:09:02  #7 5.702 Get:30 http://deb.debian.org/debian trixie/main amd64 gcc-x86-64-linux-gnu amd64 4:14.2.0-1 [1436 B]
+15:09:02  #7 5.702 Get:31 http://deb.debian.org/debian trixie/main amd64 gcc amd64 4:14.2.0-1 [5136 B]
+15:09:02  #7 5.703 Get:32 http://deb.debian.org/debian trixie/main amd64 libffi-dev amd64 3.4.8-2 [61.1 kB]
+15:09:02  #7 5.903 debconf: unable to initialize frontend: Dialog
+15:09:02  #7 5.903 debconf: (TERM is not set, so the dialog frontend is not usable.)
+15:09:02  #7 5.903 debconf: falling back to frontend: Readline
+15:09:02  #7 5.904 debconf: unable to initialize frontend: Readline
+15:09:02  #7 5.904 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 32.)
+15:09:02  #7 5.904 debconf: falling back to frontend: Teletype
+15:09:02  #7 5.912 debconf: unable to initialize frontend: Teletype
+15:09:02  #7 5.912 debconf: (This frontend requires a controlling tty.)
+15:09:02  #7 5.912 debconf: falling back to frontend: Noninteractive
+15:09:02  #7 CANCELED
+15:09:02  ------
+15:09:02   > [stage-1 2/8] RUN apt-get update && apt-get upgrade -y     && apt-get install -y --no-install-recommends         curl         fonts-unifont fonts-ubuntu         libasound2t64 libatk-bridge2.0-0 libatk1.0-0 libatspi2.0-0         libcairo2 libcups2 libdrm2 libgbm1 libglib2.0-0         libnspr4 libnss3 libpango-1.0-0 libwayland-client0         libxcomposite1 libxdamage1 libxext6 libxfixes3         libxkbcommon0 libxrandr2     && rm -rf /var/lib/apt/lists/*:
+15:09:02  
+15:09:02  
+15:09:02  
+15:09:02  4.925 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+15:09:02  
+15:09:02  6.220 Package fonts-ubuntu is not available, but is referred to by another package.
+15:09:02  6.220 This may mean that the package is missing, has been obsoleted, or
+15:09:02  6.220 is only available from another source
+15:09:02  6.220 
+15:09:02  6.223 E: Package 'fonts-ubuntu' has no installation candidate
+15:09:02  ------
+15:09:02  Dockerfile:11
+15:09:02  --------------------
+15:09:02    10 |     FROM python:3.12-slim
+15:09:02    11 | >>> RUN apt-get update && apt-get upgrade -y \
+15:09:02    12 | >>>     && apt-get install -y --no-install-recommends \
+15:09:02    13 | >>>         curl \
+15:09:02    14 | >>>         fonts-unifont fonts-ubuntu \
+15:09:02    15 | >>>         libasound2t64 libatk-bridge2.0-0 libatk1.0-0 libatspi2.0-0 \
+15:09:02    16 | >>>         libcairo2 libcups2 libdrm2 libgbm1 libglib2.0-0 \
+15:09:02    17 | >>>         libnspr4 libnss3 libpango-1.0-0 libwayland-client0 \
+15:09:02    18 | >>>         libxcomposite1 libxdamage1 libxext6 libxfixes3 \
+15:09:02    19 | >>>         libxkbcommon0 libxrandr2 \
+15:09:02    20 | >>>     && rm -rf /var/lib/apt/lists/*
+15:09:02    21 |     RUN pip install --no-cache-dir --upgrade pip
+15:09:02  --------------------
+15:09:02  ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update && apt-get upgrade -y     && apt-get install -y --no-install-recommends         curl         fonts-unifont fonts-ubuntu         libasound2t64 libatk-bridge2.0-0 libatk1.0-0 libatspi2.0-0         libcairo2 libcups2 libdrm2 libgbm1 libglib2.0-0         libnspr4 libnss3 libpango-1.0-0 libwayland-client0         libxcomposite1 libxdamage1 libxext6 libxfixes3         libxkbcommon0 libxrandr2     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100

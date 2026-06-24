@@ -1,0 +1,2862 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EnterpriseAgentPrototype",
+  "description": "Comprehensive schema for enterprise-grade AI agent definition, configuration, governance, compliance, and lifecycle management.",
+  "type": "object",
+  "required": [
+    "agent_id",
+    "name",
+    "version",
+    "owner",
+    "tenant",
+    "status",
+    "domain",
+    "model_config",
+    "prompt_config",
+    "guardrails",
+    "tools",
+    "skills",
+    "memory_config",
+    "context_strategy",
+    "regulatory_profile",
+    "risk_classification",
+    "observability_config",
+    "deployment_metadata",
+    "lifecycle",
+    "security",
+    "evaluation",
+    "cost_governance"
+  ],
+  "definitions": {
+    "semver": {
+      "type": "string",
+      "description": "Semantic version in MAJOR.MINOR.PATCH format.",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "examples": [
+        "1.0.0",
+        "2.3.14"
+      ]
+    },
+    "isoDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp.",
+      "examples": [
+        "2026-02-18T10:30:00Z"
+      ]
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "description": "Deployment environment name.",
+      "enum": [
+        "dev",
+        "qa",
+        "staging",
+        "prod",
+        "production"
+      ],
+      "examples": [
+        "staging",
+        "prod"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "description": "Cloud/geo region identifier. Keep flexible for multi-cloud.",
+      "minLength": 1,
+      "examples": [
+        "us-east-1",
+        "westeurope",
+        "ap-south-1"
+      ]
+    },
+    "riskLevel": {
+      "type": "string",
+      "description": "Risk classification level used for governance and enforcement.",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "statusStage": {
+      "type": "string",
+      "description": "Agent lifecycle stage.",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "staging",
+        "production",
+        "deprecated"
+      ]
+    },
+    "executionProfileMode": {
+      "type": "string",
+      "description": "Execution profile modes that define runtime behavior.",
+      "enum": [
+        "cost_optimized",
+        "balanced",
+        "quality_first",
+        "strict_compliance"
+      ]
+    },
+    "slo": {
+      "type": "object",
+      "description": "Service level objectives for agent/model invocation.",
+      "properties": {
+        "latency_ms_p50": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Median latency target (ms)."
+        },
+        "latency_ms_p95": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "95th percentile latency target (ms)."
+        },
+        "availability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Availability target as a fraction (e.g., 0.999)."
+        },
+        "error_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Error rate target as a fraction."
+        }
+      },
+      "additionalProperties": false
+    },
+    "auditConfig": {
+      "type": "object",
+      "description": "Audit configuration for tools/skills/agent actions.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "log_inputs": {
+          "type": "boolean",
+          "default": false
+        },
+        "log_outputs": {
+          "type": "boolean",
+          "default": false
+        },
+        "log_tool_calls": {
+          "type": "boolean",
+          "default": true
+        },
+        "redaction": {
+          "type": "object",
+          "description": "Redaction rules applied before persisting logs.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "redact_pii": {
+              "type": "boolean",
+              "default": true
+            },
+            "redact_phi": {
+              "type": "boolean",
+              "default": false
+            },
+            "custom_patterns": {
+              "type": "array",
+              "description": "Regex patterns to redact.",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 90
+        }
+      },
+      "additionalProperties": false
+    },
+    "accessControl": {
+      "type": "object",
+      "description": "Access control configuration for tool/skill usage.",
+      "properties": {
+        "roles": {
+          "type": "array",
+          "description": "RBAC allowlist roles permitted to use this tool/skill.",
+          "items": {
+            "$ref": "#/definitions/nonEmptyString"
+          }
+        },
+        "abac": {
+          "type": "object",
+          "description": "ABAC rules for context-aware authorization.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "attributes": {
+              "type": "object",
+              "description": "Request/user attributes used by ABAC evaluation.",
+              "additionalProperties": true,
+              "examples": [
+                {
+                  "department": "finance",
+                  "geo": "EU",
+                  "clearance": "L2"
+                }
+              ]
+            },
+            "policies": {
+              "type": "array",
+              "description": "Policy rules evaluated by ABAC engine (expression language is implementation-specific).",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/nonEmptyString"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "effect": {
+                    "type": "string",
+                    "enum": [
+                      "allow",
+                      "deny"
+                    ],
+                    "default": "allow"
+                  },
+                  "condition": {
+                    "type": "string",
+                    "description": "Policy condition/expression."
+                  }
+                },
+                "required": [
+                  "id",
+                  "effect",
+                  "condition"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "keyValueMap": {
+      "type": "object",
+      "description": "Free-form key/value configuration map.",
+      "additionalProperties": true
+    },
+    "hashAlgorithm": {
+      "type": "string",
+      "description": "Cryptographic hash algorithm used for audit integrity.",
+      "enum": [
+        "sha256",
+        "sha512",
+        "blake3"
+      ]
+    }
+  },
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "description": "Globally unique agent identifier (UUID recommended).",
+      "minLength": 1,
+      "maxLength": 255,
+      "examples": [
+        "550e8400-e29b-41d4-a716-446655440000",
+        "claims-risk-agent-v2"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable agent name for UI/catalog.",
+      "minLength": 2,
+      "maxLength": 200,
+      "examples": [
+        "Claims Risk Assessment Agent",
+        "Customer Support Triage Bot"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Long-form description of the agent's purpose, intended users, and operational boundaries.",
+      "maxLength": 5000
+    },
+    "version": {
+      "description": "Agent version identifier. Semver is recommended, but non-semver strings are allowed for backward compatibility.",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/semver"
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "description": "Owner or responsible party (team, function, or individual). Used for accountability, approvals, and incident routing.",
+      "minLength": 2,
+      "maxLength": 200,
+      "examples": [
+        "risk-platform-team",
+        "ai-governance@company.com"
+      ]
+    },
+    "tenant": {
+      "type": "string",
+      "description": "Tenant or namespace for isolation (multi-tenant deployments).",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,99}$",
+      "examples": [
+        "acme",
+        "enterprise-na",
+        "tenant-42"
+      ]
+    },
+    "status": {
+      "$ref": "#/definitions/statusStage"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional metadata for governance, cataloging, and traceability.",
+      "properties": {
+        "created_at": {
+          "$ref": "#/definitions/isoDateTime"
+        },
+        "created_by": {
+          "type": "string",
+          "description": "Actor that created this agent definition."
+        },
+        "updated_at": {
+          "$ref": "#/definitions/isoDateTime"
+        },
+        "updated_by": {
+          "type": "string",
+          "description": "Actor that last updated this agent definition."
+        },
+        "labels": {
+          "type": "object",
+          "description": "Arbitrary labels for filtering/grouping (GitOps style).",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "examples": [
+            {
+              "team": "risk",
+              "product": "claims",
+              "tier": "gold"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution_profile": {
+      "type": "object",
+      "description": "Optional centralized execution posture. Orchestrators may use this as a high-level override to derive runtime behavior (routing, determinism, tool access posture, enforcement strictness).",
+      "properties": {
+        "mode": {
+          "$ref": "#/definitions/executionProfileMode",
+          "default": "balanced"
+        },
+        "allowed_modes": {
+          "type": "array",
+          "description": "Modes this agent is allowed to run under (runtime must enforce). If omitted, all modes are allowed.",
+          "items": {
+            "$ref": "#/definitions/executionProfileMode"
+          },
+          "uniqueItems": true,
+          "examples": [
+            [
+              "cost_optimized",
+              "balanced",
+              "quality_first",
+              "strict_compliance"
+            ]
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy_enforcement": {
+      "type": "object",
+      "description": "Global policy binding and enforcement controls. This makes policy enforcement deterministic and versioned across environments and deployments.",
+      "properties": {
+        "bundle_version": {
+          "type": "string",
+          "description": "Version identifier for the policy bundle applied to this agent (e.g., monthly release or Git tag).",
+          "examples": [
+            "2026.02",
+            "2026.02.15",
+            "policy-bundle-2026-02"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "description": "How policy violations are treated at runtime.",
+          "enum": [
+            "enforce",
+            "advisory",
+            "disabled"
+          ],
+          "default": "enforce"
+        },
+        "fail_on_policy_error": {
+          "type": "boolean",
+          "description": "If true, fail closed when the policy engine is unavailable or errors; if false, fail open with logging/alerts.",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "request_classification_policy": {
+      "type": "object",
+      "description": "Policy mapping from request classification (e.g., data_sensitivity) to runtime behavior changes. This turns classification into enforceable execution rules.",
+      "properties": {
+        "on_public": {
+          "$ref": "#/definitions/keyValueMap",
+          "description": "Runtime overrides/actions when request is classified as public."
+        },
+        "on_internal": {
+          "$ref": "#/definitions/keyValueMap",
+          "description": "Runtime overrides/actions when request is classified as internal."
+        },
+        "on_confidential": {
+          "$ref": "#/definitions/keyValueMap",
+          "description": "Runtime overrides/actions when request is classified as confidential."
+        },
+        "on_restricted": {
+          "type": "object",
+          "description": "Runtime overrides/actions when request is classified as restricted.",
+          "properties": {
+            "require_human_review": {
+              "type": "boolean",
+              "description": "If true, require human review/HITL before returning or executing high-impact actions.",
+              "default": true
+            },
+            "disable_tools": {
+              "type": "array",
+              "description": "Tool IDs or tool categories to disable under restricted classification (interpretation is implementation-defined).",
+              "items": {
+                "type": "string"
+              },
+              "examples": [
+                [
+                  "external_api",
+                  "payments.refund",
+                  "db.query"
+                ]
+              ]
+            },
+            "force_deterministic_mode": {
+              "type": "boolean",
+              "description": "If true, force deterministic model settings (see model_config.determinism) under restricted classification.",
+              "default": true
+            },
+            "execution_profile_override": {
+              "$ref": "#/definitions/executionProfileMode",
+              "description": "Optional override of execution_profile.mode under restricted classification (runtime must enforce allowed_modes).",
+              "examples": [
+                "strict_compliance"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "data_sensitivity": {
+      "type": "object",
+      "description": "Context/data sensitivity classification controls. Used to adjust runtime behavior (determinism, HITL, tool restrictions) based on real-time input classification.",
+      "properties": {
+        "classification": {
+          "type": "array",
+          "description": "Supported data sensitivity levels for this agent (taxonomy can be organization-defined).",
+          "items": {
+            "type": "string",
+            "enum": [
+              "public",
+              "internal",
+              "confidential",
+              "restricted"
+            ]
+          },
+          "default": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted"
+          ]
+        },
+        "auto_detect": {
+          "type": "boolean",
+          "description": "If true, automatically classify requests based on content and context.",
+          "default": true
+        },
+        "enforce_strict_mode_on_restricted": {
+          "type": "boolean",
+          "description": "If true, when classification is 'restricted', enforce deterministic settings and stricter controls (e.g., lower temperature, stricter tool sandboxing, mandatory redaction).",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime_limits": {
+      "type": "object",
+      "description": "Optional grouped runtime limits. When provided, runtimes should treat these as the authoritative set (merging rules are implementation-defined). Flat top-level limit fields remain supported for backward compatibility.",
+      "properties": {
+        "request_timeout_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Per-request timeout at agent boundary (includes model + tools + orchestration)."
+        },
+        "max_request_payload_kb": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Hard ceiling for request payload size (KB)."
+        },
+        "max_tokens_hard_cap": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Platform hard ceiling for max tokens per model invocation."
+        },
+        "max_parallel_tool_calls": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of concurrent tool calls allowed."
+        }
+      },
+      "additionalProperties": false
+    },
+    "request_timeout_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Global per-request timeout at agent boundary (includes model + tools + orchestration)."
+    },
+    "max_request_payload_kb": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Hard ceiling for request payload size (KB) accepted by the agent boundary to prevent input-size explosion and downstream cost/latency spikes."
+    },
+    "max_tokens_hard_cap": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Platform hard ceiling for max tokens per model invocation. Validated/enforced at runtime even if prompt/model parameters request higher values."
+    },
+    "max_parallel_tool_calls": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Safety limit for maximum number of concurrent tool calls the agent may orchestrate."
+    },
+    "audit_integrity": {
+      "type": "object",
+      "description": "Audit log integrity controls (hashing/chaining) for compliance-heavy industries. This complements audit logging by making tampering detectable.",
+      "properties": {
+        "hash_algorithm": {
+          "$ref": "#/definitions/hashAlgorithm",
+          "default": "sha256"
+        },
+        "chain_logs": {
+          "type": "boolean",
+          "description": "If true, chain audit log entries (each entry includes hash of previous entry) to provide tamper-evidence.",
+          "default": false
+        },
+        "include_payload_hash": {
+          "type": "boolean",
+          "description": "If true, hash the redacted/audited payload and store the hash with the audit entry (payload itself may be stored separately or not stored).",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "idempotency": {
+      "type": "object",
+      "description": "Idempotency key configuration for retry-safe operations.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "header_name": {
+          "type": "string",
+          "description": "HTTP header or metadata key used to carry the idempotency key.",
+          "default": "Idempotency-Key"
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How long idempotency records are retained for de-duplication."
+        }
+      },
+      "additionalProperties": false
+    },
+    "state_machine_definition": {
+      "type": "object",
+      "description": "Optional deterministic state machine/workflow definition for this agent (for high-control, multi-step flows).",
+      "properties": {
+        "engine": {
+          "type": "string",
+          "description": "Engine or notation used to define the state machine.",
+          "examples": [
+            "scxml",
+            "asl",
+            "langgraph",
+            "custom"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "State machine definition version identifier."
+        },
+        "definition": {
+          "description": "Opaque state machine definition (structure depends on chosen engine)."
+        }
+      },
+      "additionalProperties": true
+    },
+    "domain": {
+      "type": "object",
+      "description": "Domain and industry context for the agent",
+      "properties": {
+        "industry": {
+          "type": "string",
+          "description": "Industry (healthcare, finance, legal, etc.) used to scope policies, terminology, and compliance.",
+          "examples": [
+            "healthcare",
+            "bfsi",
+            "telecom",
+            "legal",
+            "ecommerce"
+          ]
+        },
+        "sub_domain": {
+          "type": "string",
+          "description": "More specific area within the industry (e.g., 'claims', 'collections', 'contract-review').",
+          "examples": [
+            "claims",
+            "kyc",
+            "contract-review"
+          ]
+        },
+        "use_cases": {
+          "type": "array",
+          "description": "Primary supported use-cases; helps evaluation and access control.",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "invoice_triage",
+              "risk_scoring",
+              "case_summarization"
+            ]
+          ]
+        },
+        "compliance": {
+          "type": "array",
+          "description": "Compliance frameworks the agent must adhere to (organizational + external).",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "HIPAA",
+              "GDPR",
+              "PCI-DSS"
+            ]
+          ]
+        },
+        "regulations": {
+          "type": "array",
+          "description": "Regulatory frameworks applicable to the agent.",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "EU AI Act",
+              "SOX",
+              "DPDP India"
+            ]
+          ]
+        },
+        "terminology": {
+          "type": "object",
+          "description": "Domain glossary used for normalization and consistent outputs.",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "examples": [
+            {
+              "PHI": "Protected Health Information",
+              "EOB": "Explanation of Benefits",
+              "KYC": "Know Your Customer"
+            }
+          ]
+        },
+        "constraints": {
+          "type": "object",
+          "description": "Domain-specific constraints enforced by guardrails/policies.",
+          "properties": {
+            "restricted_content": {
+              "type": "array",
+              "description": "Content categories or topics the agent must not produce.",
+              "items": {
+                "type": "string"
+              },
+              "examples": [
+                [
+                  "medical_diagnosis",
+                  "legal_advice",
+                  "financial_advice"
+                ]
+              ]
+            },
+            "required_disclaimers": {
+              "type": "array",
+              "description": "Disclaimers that must be included in responses for this domain.",
+              "items": {
+                "type": "string"
+              },
+              "examples": [
+                [
+                  "This is not medical advice.",
+                  "Consult a qualified professional."
+                ]
+              ]
+            },
+            "language_restrictions": {
+              "type": "array",
+              "description": "Rules for restricted wording or forbidden phrases.",
+              "items": {
+                "type": "string"
+              },
+              "examples": [
+                [
+                  "Avoid absolutes like 'guaranteed' or 'certain'."
+                ]
+              ]
+            },
+            "data_handling": {
+              "type": "object",
+              "description": "Requirements for handling user/customer data.",
+              "properties": {
+                "allowed_data_classes": {
+                  "type": "array",
+                  "description": "Allowed data classes that may be processed (implementation-defined taxonomy).",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "forbidden_data_classes": {
+                  "type": "array",
+                  "description": "Forbidden data classes that must be rejected or redacted.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "masking_required": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "allowed_storage": {
+                  "type": "string",
+                  "description": "Where data is permitted to be stored (e.g., 'none', 'ephemeral', 'encrypted').",
+                  "examples": [
+                    "ephemeral",
+                    "encrypted"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "standards": {
+          "type": "array",
+          "description": "Industry/engineering standards to follow (e.g., SOC2 controls, internal API standards).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target_audience": {
+          "type": "array",
+          "description": "Intended user personas (e.g., 'agents', 'managers', 'auditors').",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "customer_support_agents",
+              "risk_analysts",
+              "auditors"
+            ]
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "model_config": {
+      "type": "object",
+      "required": [
+        "primary_model"
+      ],
+      "properties": {
+        "primary_model": {
+          "type": "string",
+          "description": "Primary model identifier (provider-specific).",
+          "minLength": 1,
+          "examples": [
+            "gpt-4.1",
+            "claude-3.5-sonnet",
+            "gemini-1.5-pro"
+          ]
+        },
+        "fallback_models": {
+          "type": "array",
+          "description": "Ordered list of fallback models used when routing triggers or failures occur.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Model invocation parameters (provider-specific).",
+          "properties": {
+            "temperature": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "top_p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "presence_penalty": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2
+            },
+            "frequency_penalty": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        },
+        "model_type": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "custom",
+            "external_api",
+            "local"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "description": "Model provider (vendor or internal).",
+          "examples": [
+            "openai",
+            "anthropic",
+            "azure_openai",
+            "bedrock",
+            "vertex_ai",
+            "internal"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "Model version or snapshot identifier (provider-specific)."
+        },
+        "routing_strategy": {
+          "type": "string",
+          "description": "Routing strategy name for model selection and fallbacks.",
+          "examples": [
+            "latency_aware",
+            "cost_aware",
+            "risk_aware",
+            "static"
+          ]
+        },
+        "routing": {
+          "type": "object",
+          "description": "Fine-grained model routing configuration, including fallbacks, retries, and circuit breaking.",
+          "properties": {
+            "strategy": {
+              "type": "string",
+              "description": "Primary routing strategy.",
+              "examples": [
+                "latency_aware",
+                "cost_aware",
+                "risk_aware",
+                "quality_first"
+              ]
+            },
+            "confidence_threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Minimum confidence score required to accept a response before triggering fallbacks."
+            },
+            "fallback_triggers": {
+              "type": "object",
+              "description": "Conditions under which routing should fall back to alternate models.",
+              "properties": {
+                "timeout": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "error": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "schema_failure": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "low_confidence": {
+                  "type": "boolean",
+                  "default": true
+                }
+              },
+              "additionalProperties": false
+            },
+            "max_retries": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum number of retry attempts before giving up or escalating."
+            },
+            "retry_backoff_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Base backoff duration in milliseconds between retries."
+            },
+            "traffic_split": {
+              "type": "object",
+              "description": "Traffic allocation between primary and fallback models. Values must sum to 1.0 (validated at runtime; JSON Schema cannot enforce cross-field summation).",
+              "additionalProperties": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "examples": [
+                {
+                  "primary": 0.8,
+                  "fallback_1": 0.2
+                }
+              ]
+            },
+            "circuit_breaker": {
+              "type": "object",
+              "description": "Circuit breaker configuration to protect from cascading failures.",
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "failure_threshold": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Number of consecutive failures before opening the circuit."
+                },
+                "cooldown_seconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Cooldown period before allowing traffic again."
+                }
+              },
+              "additionalProperties": false
+            },
+            "provider_health_binding": {
+              "type": "string",
+              "description": "Identifier or reference used to bind routing decisions to provider health monitoring signals."
+            }
+          },
+          "additionalProperties": false
+        },
+        "provider_failover": {
+          "type": "object",
+          "description": "Cross-region and cross-provider failover configuration.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "regions": {
+              "type": "array",
+              "description": "Preferred regions for failover, ordered by priority.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "cross_provider_fallback": {
+              "type": "boolean",
+              "description": "Allow falling back to alternate providers (e.g., from OpenAI to Anthropic).",
+              "default": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "health_monitoring": {
+          "type": "object",
+          "description": "Model health monitoring and degraded-mode behavior.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "degraded_mode": {
+              "type": "string",
+              "description": "Behavior when model health is degraded.",
+              "enum": [
+                "switch_to_fallback",
+                "reduce_quality",
+                "fail_closed",
+                "custom"
+              ],
+              "default": "switch_to_fallback"
+            },
+            "health_check_interval_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Interval at which health checks are performed."
+            }
+          },
+          "additionalProperties": false
+        },
+        "determinism": {
+          "type": "object",
+          "description": "Determinism controls for high-risk or regulated use-cases.",
+          "properties": {
+            "strict_mode": {
+              "type": "boolean",
+              "description": "If true, enforce deterministic settings (low temperature, fixed seed, constrained sampling).",
+              "default": false
+            },
+            "force_seed": {
+              "type": "boolean",
+              "description": "If true, require a fixed seed for all calls in deterministic contexts.",
+              "default": false
+            },
+            "allowed_temperature_range": {
+              "type": "array",
+              "description": "Allowable range for temperature in deterministic contexts.",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "examples": [
+                [
+                  0,
+                  0.3
+                ]
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "sla": {
+          "$ref": "#/definitions/slo"
+        }
+      },
+      "additionalProperties": false
+    },
+    "prompt_config": {
+      "type": "object",
+      "required": [
+        "template_id",
+        "template_version"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "description": "Reference ID to a versioned prompt template in the prompt registry.",
+          "minLength": 1,
+          "examples": [
+            "claims-risk-summary",
+            "support-triage-v2"
+          ]
+        },
+        "template_version": {
+          "type": "string",
+          "description": "Prompt template version (should align with semver where possible).",
+          "minLength": 1,
+          "examples": [
+            "1.0.0",
+            "2.1.3"
+          ]
+        },
+        "input_schema": {
+          "type": "object",
+          "description": "JSON Schema describing required inputs/variables for the prompt."
+        },
+        "output_schema": {
+          "type": "object",
+          "description": "JSON Schema describing expected structured output (if applicable)."
+        },
+        "environment_overrides": {
+          "type": "object",
+          "description": "Environment-specific overrides to template or parameters.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "template_version": {
+                "type": "string"
+              },
+              "parameters": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true
+          },
+          "examples": [
+            {
+              "staging": {
+                "template_version": "1.0.1",
+                "parameters": {
+                  "temperature": 0.2
+                }
+              },
+              "production": {
+                "template_version": "1.0.0",
+                "parameters": {
+                  "temperature": 0.1
+                }
+              }
+            }
+          ]
+        },
+        "jinja_context_schema": {
+          "type": "object",
+          "description": "Schema for context variables when using Jinja-style templates."
+        },
+        "variables": {
+          "type": "array",
+          "description": "List of variable names injected into the template (for documentation and validation).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "description": "Curated examples used for evaluation, regression, or few-shot prompting.",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "description": "Prompt-level parameters (often merged with model parameters).",
+          "additionalProperties": true
+        },
+        "metrics": {
+          "type": "object",
+          "description": "Prompt performance metrics and quality signals.",
+          "properties": {
+            "accuracy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "avg_tokens": {
+              "type": "number",
+              "minimum": 0
+            },
+            "avg_latency_ms": {
+              "type": "number",
+              "minimum": 0
+            },
+            "usage_count": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sla_enforcement": {
+      "type": "object",
+      "description": "SLA/SLO enforcement actions (turn monitoring into control). Evaluated at runtime using live observability signals.",
+      "properties": {
+        "on_latency_breach": {
+          "type": "string",
+          "description": "Action when latency SLO is breached.",
+          "enum": [
+            "switch_to_fallback",
+            "open_circuit",
+            "reduce_max_tokens",
+            "degrade_features",
+            "alert_only",
+            "custom"
+          ],
+          "default": "alert_only"
+        },
+        "on_error_rate_breach": {
+          "type": "string",
+          "description": "Action when error-rate SLO is breached.",
+          "enum": [
+            "open_circuit",
+            "switch_to_fallback",
+            "reduce_traffic",
+            "alert_only",
+            "custom"
+          ],
+          "default": "open_circuit"
+        },
+        "alerting_channel": {
+          "type": "string",
+          "description": "Alerting target for SLA violations (PagerDuty service, OpsGenie team, Slack channel, etc.).",
+          "examples": [
+            "pagerduty-risk",
+            "opsgenie-ai-platform",
+            "slack:#ai-alerts"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "compatibility": {
+      "type": "object",
+      "description": "Version compatibility constraints to protect platform upgrades and multi-agent interoperability.",
+      "properties": {
+        "min_platform_version": {
+          "type": "string",
+          "description": "Minimum platform/runtime version required to run this agent.",
+          "examples": [
+            "2.1.0"
+          ]
+        },
+        "compatible_model_versions": {
+          "type": "array",
+          "description": "Allowed/compatible model version patterns (wildcards are implementation-defined).",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "gpt-4.1-*",
+              "claude-3.5-*"
+            ]
+          ]
+        },
+        "compatible_policy_versions": {
+          "type": "array",
+          "description": "Allowed/compatible policy bundle versions/patterns.",
+          "items": {
+            "type": "string"
+          },
+          "examples": [
+            [
+              "2026.*",
+              "2026.02*"
+            ]
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "guardrails": {
+      "type": "object",
+      "properties": {
+        "policies": {
+          "type": "array",
+          "description": "Versioned policy IDs applied to this agent (policy registry).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pii_detection": {
+          "type": "boolean",
+          "description": "Detect PII in inputs/outputs.",
+          "default": true
+        },
+        "phi_masking": {
+          "type": "boolean",
+          "description": "Mask PHI when present (HIPAA contexts).",
+          "default": false
+        },
+        "toxicity_filtering": {
+          "type": "boolean",
+          "description": "Filter toxic/hate/harassment content.",
+          "default": true
+        },
+        "hallucination_detection": {
+          "type": "boolean",
+          "description": "Enable hallucination scoring/flagging.",
+          "default": false
+        },
+        "output_schema_validation": {
+          "type": "boolean",
+          "description": "Validate output structure against expected schema.",
+          "default": false
+        },
+        "tool_call_validation": {
+          "type": "boolean",
+          "description": "Validate tool calls against schemas/allowlists.",
+          "default": true
+        },
+        "business_rule_enforcement": {
+          "type": "boolean",
+          "description": "Enforce business constraints (tenant/domain rules).",
+          "default": true
+        },
+        "regulatory_enforcement": {
+          "type": "boolean",
+          "description": "Enforce regulatory controls (GDPR/HIPAA/etc.).",
+          "default": true
+        },
+        "risk_based_blocking": {
+          "type": "boolean",
+          "description": "Block/require HITL based on risk scoring.",
+          "default": false
+        },
+        "custom_rules": {
+          "type": "array",
+          "description": "Inline custom guardrail rules (use sparingly; prefer policy registry).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule_id": {
+                "$ref": "#/definitions/nonEmptyString"
+              },
+              "description": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "pre_input",
+                  "pre_llm",
+                  "post_llm",
+                  "pre_tool",
+                  "post_tool"
+                ],
+                "description": "Execution stage for the rule."
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "allow",
+                  "block",
+                  "redact",
+                  "flag",
+                  "require_human_review"
+                ],
+                "default": "flag"
+              },
+              "condition": {
+                "type": "string",
+                "description": "Rule condition/expression (implementation-specific)."
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "low",
+                  "medium",
+                  "high",
+                  "critical"
+                ],
+                "default": "medium"
+              }
+            },
+            "required": [
+              "rule_id",
+              "action",
+              "condition"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool_id",
+          "version"
+        ],
+        "properties": {
+          "tool_id": {
+            "type": "string",
+            "description": "Unique tool identifier (registry ID).",
+            "minLength": 1,
+            "examples": [
+              "crm.search",
+              "db.query",
+              "payments.refund"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable tool name for UI/catalog."
+          },
+          "description": {
+            "type": "string",
+            "description": "Tool purpose and usage constraints."
+          },
+          "version": {
+            "description": "Tool version identifier. Semver is recommended; non-semver strings allowed for backward compatibility.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/semver"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "config": {
+            "$ref": "#/definitions/keyValueMap",
+            "description": "Tool configuration (endpoints, credentials reference, timeouts, etc.)."
+          },
+          "interface": {
+            "type": "object",
+            "description": "Optional formal interface for tool invocation and validation.",
+            "properties": {
+              "input_schema": {
+                "type": "object",
+                "description": "JSON Schema for tool input."
+              },
+              "output_schema": {
+                "type": "object",
+                "description": "JSON Schema for tool output."
+              },
+              "timeout_ms": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Tool call timeout (ms)."
+              },
+              "idempotent": {
+                "type": "boolean",
+                "description": "Whether repeated calls are safe.",
+                "default": false
+              },
+              "rate_limit": {
+                "type": "object",
+                "description": "Rate limiting settings for tool calls.",
+                "properties": {
+                  "requests_per_minute": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "burst": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "access_control": {
+            "$ref": "#/definitions/accessControl"
+          },
+          "audit": {
+            "$ref": "#/definitions/auditConfig"
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "skill_id",
+          "version"
+        ],
+        "properties": {
+          "skill_id": {
+            "type": "string",
+            "description": "Unique skill identifier (registry ID).",
+            "minLength": 1,
+            "examples": [
+              "doc.summarize",
+              "risk.score",
+              "case.classify"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable skill name."
+          },
+          "description": {
+            "type": "string",
+            "description": "Skill purpose and expected outcomes."
+          },
+          "version": {
+            "description": "Skill version identifier. Semver is recommended; non-semver strings allowed for backward compatibility.",
+            "anyOf": [
+              {
+                "$ref": "#/definitions/semver"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "config": {
+            "$ref": "#/definitions/keyValueMap",
+            "description": "Skill configuration (policy bindings, thresholds, routing hints, etc.)."
+          },
+          "access_control": {
+            "$ref": "#/definitions/accessControl"
+          },
+          "audit": {
+            "$ref": "#/definitions/auditConfig"
+          }
+        }
+      }
+    },
+    "memory_config": {
+      "type": "object",
+      "properties": {
+        "short_term": {
+          "type": "boolean",
+          "description": "Enable ephemeral session memory.",
+          "default": true
+        },
+        "long_term": {
+          "type": "boolean",
+          "description": "Enable persistent memory store.",
+          "default": false
+        },
+        "semantic": {
+          "type": "boolean",
+          "description": "Enable semantic memory (vector store).",
+          "default": false
+        },
+        "episodic": {
+          "type": "boolean",
+          "description": "Enable episodic conversation/event memory.",
+          "default": true
+        },
+        "compliance_logs": {
+          "type": "boolean",
+          "description": "Persist compliance-related memory/events immutably.",
+          "default": true
+        },
+        "token_budget": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Token budget allocated for memory/context injection."
+        },
+        "semantic_cache": {
+          "type": "boolean",
+          "description": "Enable semantic response caching.",
+          "default": false
+        },
+        "context_compression": {
+          "type": "string",
+          "description": "Compression strategy name (implementation-defined).",
+          "examples": [
+            "summarize_oldest",
+            "importance_weighted",
+            "sliding_window"
+          ]
+        },
+        "retention_policy": {
+          "type": "object",
+          "description": "Retention rules for different memory classes.",
+          "properties": {
+            "short_term_ttl_seconds": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 3600
+            },
+            "episodic_ttl_days": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 30
+            },
+            "long_term_ttl_days": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 365
+            },
+            "compliance_log_ttl_days": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 2555
+            },
+            "delete_on_user_request": {
+              "type": "boolean",
+              "default": true,
+              "description": "Support GDPR right-to-erasure workflows."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "context_strategy": {
+      "type": "object",
+      "properties": {
+        "builder": {
+          "type": "string",
+          "description": "Context builder strategy name.",
+          "examples": [
+            "standard",
+            "rag_first",
+            "hybrid"
+          ]
+        },
+        "compression": {
+          "type": "string",
+          "description": "Compression strategy name.",
+          "examples": [
+            "none",
+            "summarize",
+            "hierarchical_summarize"
+          ]
+        },
+        "token_budgeting": {
+          "type": "boolean",
+          "description": "Enable dynamic token budgeting across context elements.",
+          "default": true
+        },
+        "context_window_management": {
+          "type": "object",
+          "description": "Rules for managing context window size and prioritization.",
+          "properties": {
+            "max_context_tokens": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Hard cap for context tokens."
+            },
+            "prioritization": {
+              "type": "string",
+              "enum": [
+                "recent_first",
+                "relevance_score",
+                "importance_weighted",
+                "hybrid"
+              ],
+              "default": "hybrid"
+            },
+            "include_system_in_budget": {
+              "type": "boolean",
+              "default": true
+            },
+            "include_tools_in_budget": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "retrieval_augmentation": {
+          "type": "object",
+          "description": "Retrieval-augmented generation configuration.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "strategy": {
+              "type": "string",
+              "enum": [
+                "semantic",
+                "keyword",
+                "hybrid"
+              ],
+              "default": "hybrid"
+            },
+            "top_k": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 5
+            },
+            "relevance_threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.2
+            },
+            "sources": {
+              "type": "array",
+              "description": "Knowledge sources used by retriever.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "source_id": {
+                    "$ref": "#/definitions/nonEmptyString"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "vector_store",
+                      "search_index",
+                      "database",
+                      "object_store",
+                      "api"
+                    ]
+                  },
+                  "namespace": {
+                    "type": "string"
+                  },
+                  "filters": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "source_id",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "few_shot_learning": {
+          "type": "object",
+          "description": "Few-shot example inclusion strategy.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "max_examples": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20,
+              "default": 3
+            },
+            "selection_strategy": {
+              "type": "string",
+              "enum": [
+                "static",
+                "similarity_based",
+                "diversity_based"
+              ],
+              "default": "static"
+            },
+            "example_set_id": {
+              "type": "string",
+              "description": "Reference to curated example set in prompt/eval registry."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "regulatory_profile": {
+      "type": "object",
+      "properties": {
+        "gdpr": {
+          "type": "boolean",
+          "default": false,
+          "description": "GDPR compliance requirements apply."
+        },
+        "eu_ai_act": {
+          "type": "boolean",
+          "default": false,
+          "description": "EU AI Act requirements apply."
+        },
+        "hipaa": {
+          "type": "boolean",
+          "default": false,
+          "description": "HIPAA requirements apply (PHI handling)."
+        },
+        "sox": {
+          "type": "boolean",
+          "default": false,
+          "description": "SOX controls apply (auditability, access controls)."
+        },
+        "dpdp_india": {
+          "type": "boolean",
+          "default": false,
+          "description": "India DPDP compliance requirements apply."
+        },
+        "data_residency": {
+          "type": "string",
+          "description": "Data residency requirement (jurisdiction/region).",
+          "examples": [
+            "EU",
+            "US",
+            "IN",
+            "EU-only",
+            "US-only"
+          ]
+        },
+        "consent_management": {
+          "type": "boolean",
+          "default": false,
+          "description": "Consent must be collected/tracked before processing."
+        },
+        "human_oversight": {
+          "type": "boolean",
+          "default": false,
+          "description": "Human oversight required for certain actions or risk levels."
+        },
+        "explainability": {
+          "type": "boolean",
+          "default": false,
+          "description": "Explainability requirements for decisions and outputs."
+        },
+        "explainability_config": {
+          "type": "object",
+          "description": "Explainability strategy and output configuration.",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "structured",
+                "free_form",
+                "none"
+              ],
+              "default": "structured",
+              "description": "How explanations are structured and surfaced."
+            },
+            "include_reasoning_summary": {
+              "type": "boolean",
+              "description": "Include a concise reasoning summary for decisions.",
+              "default": true
+            },
+            "include_tool_trace": {
+              "type": "boolean",
+              "description": "Include tool call trace (what tools were invoked and why).",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "audit_logging": {
+          "type": "object",
+          "description": "Regulatory audit logging requirements.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "immutable": {
+              "type": "boolean",
+              "default": true
+            },
+            "include_prompt_versions": {
+              "type": "boolean",
+              "default": true
+            },
+            "include_model_versions": {
+              "type": "boolean",
+              "default": true
+            },
+            "include_tool_calls": {
+              "type": "boolean",
+              "default": true
+            },
+            "retention_days": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 2555
+            }
+          },
+          "additionalProperties": false
+        },
+        "data_privacy": {
+          "type": "object",
+          "description": "Data privacy controls and processing constraints.",
+          "properties": {
+            "anonymize_logs": {
+              "type": "boolean",
+              "default": true
+            },
+            "encrypt_at_rest": {
+              "type": "boolean",
+              "default": true
+            },
+            "encrypt_in_transit": {
+              "type": "boolean",
+              "default": true
+            },
+            "right_to_deletion": {
+              "type": "boolean",
+              "default": false
+            },
+            "data_minimization": {
+              "type": "boolean",
+              "default": true
+            },
+            "purpose_limitation": {
+              "type": "string",
+              "description": "Purpose statement limiting processing scope."
+            }
+          },
+          "additionalProperties": false
+        },
+        "ethical_ai": {
+          "type": "object",
+          "description": "Ethical AI and fairness controls.",
+          "properties": {
+            "bias_monitoring": {
+              "type": "boolean",
+              "description": "Enable monitoring for representational and allocative bias.",
+              "default": false
+            },
+            "fairness_metrics": {
+              "type": "array",
+              "description": "Fairness metrics to compute or monitor.",
+              "items": {
+                "type": "string"
+              },
+              "examples": [
+                [
+                  "demographic_parity",
+                  "equal_opportunity"
+                ]
+              ]
+            },
+            "explainability_required_for_decisions": {
+              "type": "boolean",
+              "description": "Require explanations for high-impact or automated decisions.",
+              "default": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "risk_classification": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "$ref": "#/definitions/riskLevel"
+        },
+        "mitigation": {
+          "type": "string",
+          "description": "Summary of mitigations (policies, HITL, constraints) applied for this risk level."
+        },
+        "assessment_history": {
+          "type": "array",
+          "description": "History of risk assessments and approvals.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assessed_at": {
+                "$ref": "#/definitions/isoDateTime"
+              },
+              "assessed_by": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "description": "Assessment method (manual, automated, audit)."
+              },
+              "level": {
+                "$ref": "#/definitions/riskLevel"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "approved": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "assessed_at",
+              "assessed_by",
+              "level"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "observability_config": {
+      "type": "object",
+      "properties": {
+        "tracing": {
+          "type": "boolean",
+          "description": "Enable distributed tracing (e.g., OpenTelemetry).",
+          "default": true
+        },
+        "metrics": {
+          "type": "boolean",
+          "description": "Enable metrics export (latency, tokens, error rates).",
+          "default": true
+        },
+        "logging": {
+          "type": "boolean",
+          "description": "Enable structured logging with correlation IDs.",
+          "default": true
+        },
+        "evaluation_hooks": {
+          "type": "boolean",
+          "description": "Enable evaluation hooks for quality and safety scoring.",
+          "default": false
+        },
+        "shadow_testing": {
+          "type": "boolean",
+          "description": "Run shadow traffic to compare versions without impacting users.",
+          "default": false
+        },
+        "offline_evaluation": {
+          "type": "object",
+          "description": "Offline evaluation pipeline configuration.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "schedule": {
+              "type": "string",
+              "description": "Schedule (cron or named cadence)."
+            },
+            "dataset_id": {
+              "type": "string",
+              "description": "Reference to benchmark dataset."
+            },
+            "metrics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "human_review": {
+          "type": "object",
+          "description": "Human review workflows and sampling.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "sampling_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0
+            },
+            "review_queue": {
+              "type": "string",
+              "description": "Queue/topic/workflow identifier for review tasks."
+            },
+            "required_for_risk_levels": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/riskLevel"
+              },
+              "description": "Risk levels that always require human review."
+            }
+          },
+          "additionalProperties": false
+        },
+        "lineage_tracking": {
+          "type": "object",
+          "description": "Data and decision lineage tracking configuration.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Enable lineage tracking for inputs, context, and outputs.",
+              "default": false
+            },
+            "include_context_sources": {
+              "type": "boolean",
+              "description": "Record which context/knowledge sources were used per decision.",
+              "default": true
+            },
+            "include_retrieval_scores": {
+              "type": "boolean",
+              "description": "Store retrieval scores or relevance metrics for RAG documents.",
+              "default": true
+            },
+            "store_prompt_snapshot": {
+              "type": "boolean",
+              "description": "Persist the exact prompt (system + user + context) used for each decision, subject to privacy constraints.",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "deployment_metadata": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "$ref": "#/definitions/environment"
+        },
+        "region": {
+          "$ref": "#/definitions/region"
+        },
+        "status": {
+          "$ref": "#/definitions/statusStage"
+        },
+        "deployment_strategy": {
+          "type": "string",
+          "enum": [
+            "blue-green",
+            "canary",
+            "rolling",
+            "manual"
+          ]
+        },
+        "feature_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "autoscaling": {
+          "type": "object",
+          "description": "Autoscaling policy for agent runtime.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "min_replicas": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_replicas": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cpu_target_percent": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "memory_target_percent": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "kubernetes": {
+          "type": "object",
+          "description": "Kubernetes deployment metadata.",
+          "properties": {
+            "namespace": {
+              "type": "string"
+            },
+            "service_account": {
+              "type": "string"
+            },
+            "deployment_name": {
+              "type": "string"
+            },
+            "helm_release": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "ci_cd": {
+          "type": "object",
+          "description": "CI/CD metadata for promotion pipelines.",
+          "properties": {
+            "pipeline_id": {
+              "type": "string"
+            },
+            "build_id": {
+              "type": "string"
+            },
+            "artifact_digest": {
+              "type": "string",
+              "description": "Immutable artifact digest (container/image/hash)."
+            }
+          },
+          "additionalProperties": false
+        },
+        "infrastructure_as_code": {
+          "type": "object",
+          "description": "Infrastructure-as-code metadata (Terraform/Bicep/etc.).",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "examples": [
+                "terraform",
+                "bicep",
+                "pulumi"
+              ]
+            },
+            "repo": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "string",
+              "description": "Git SHA/Tag of IaC revision."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "current_stage": {
+          "$ref": "#/definitions/statusStage"
+        },
+        "history": {
+          "type": "array",
+          "description": "Lifecycle stage transition history.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from_stage": {
+                "$ref": "#/definitions/statusStage"
+              },
+              "to_stage": {
+                "$ref": "#/definitions/statusStage"
+              },
+              "changed_at": {
+                "$ref": "#/definitions/isoDateTime"
+              },
+              "changed_by": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "ticket_ref": {
+                "type": "string",
+                "description": "Change ticket reference (Jira/ServiceNow/etc.)."
+              }
+            },
+            "required": [
+              "to_stage",
+              "changed_at",
+              "changed_by"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rollback": {
+          "type": "object",
+          "description": "Rollback strategy and constraints.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "supported_to_stages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/statusStage"
+              },
+              "description": "Stages that can be rolled back to."
+            },
+            "requires_approval": {
+              "type": "boolean",
+              "default": true
+            },
+            "approval_roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "versioning": {
+          "type": "object",
+          "description": "Independent versioning of agent components for traceability and rollback.",
+          "properties": {
+            "agent_version": {
+              "description": "Agent component version. Semver is recommended; non-semver strings allowed.",
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/semver"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            "prompt_version": {
+              "type": "string",
+              "description": "Prompt template version or digest."
+            },
+            "model_version": {
+              "type": "string",
+              "description": "Model version/snapshot."
+            },
+            "policy_version": {
+              "type": "string",
+              "description": "Policy bundle version."
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "rbac": {
+          "type": "object",
+          "description": "Role-based access control for agent operations.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "admin_roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "operator_roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "viewer_roles": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "abac": {
+          "type": "object",
+          "description": "Attribute-based access control for agent operations.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "policies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/nonEmptyString"
+                  },
+                  "effect": {
+                    "type": "string",
+                    "enum": [
+                      "allow",
+                      "deny"
+                    ],
+                    "default": "allow"
+                  },
+                  "condition": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "effect",
+                  "condition"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "tool_access_control": {
+          "type": "object",
+          "description": "Global tool access controls (in addition to per-tool access_control).",
+          "properties": {
+            "default_deny": {
+              "type": "boolean",
+              "default": false
+            },
+            "allow_tools": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "deny_tools": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "encryption_at_rest": {
+          "type": "boolean",
+          "description": "Encrypt agent data at rest.",
+          "default": true
+        },
+        "encryption_in_transit": {
+          "type": "boolean",
+          "description": "Encrypt agent data in transit (TLS).",
+          "default": true
+        },
+        "secrets_management": {
+          "type": "object",
+          "description": "Secrets retrieval and referencing (do not embed secrets in config).",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "examples": [
+                "vault",
+                "aws_secrets_manager",
+                "azure_key_vault",
+                "gcp_secret_manager"
+              ]
+            },
+            "namespace": {
+              "type": "string"
+            },
+            "references": {
+              "type": "array",
+              "description": "Secret references used by tools/models.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "$ref": "#/definitions/nonEmptyString"
+                  },
+                  "path": {
+                    "$ref": "#/definitions/nonEmptyString"
+                  },
+                  "version": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "path"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "key_rotation": {
+          "type": "object",
+          "description": "Key rotation strategy for encryption keys and credentials.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "rotation_days": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 90
+            },
+            "last_rotated_at": {
+              "$ref": "#/definitions/isoDateTime"
+            }
+          },
+          "additionalProperties": false
+        },
+        "zero_trust": {
+          "type": "boolean",
+          "description": "Zero trust enforcement mode.",
+          "default": true
+        },
+        "tool_sandboxing": {
+          "type": "object",
+          "description": "Execution isolation policy for tools.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Enable sandboxing for tool execution (recommended for code/DB tools).",
+              "default": true
+            },
+            "execution_mode": {
+              "type": "string",
+              "enum": [
+                "isolated_container",
+                "vm",
+                "process_isolation",
+                "none"
+              ],
+              "description": "Sandboxing mechanism to use for tool execution.",
+              "default": "isolated_container"
+            },
+            "network_policy": {
+              "type": "string",
+              "enum": [
+                "restricted",
+                "egress_only",
+                "full",
+                "none"
+              ],
+              "description": "Network policy for sandboxed tools.",
+              "default": "restricted"
+            },
+            "max_execution_time_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Execution time limit for tool calls in milliseconds."
+            }
+          },
+          "additionalProperties": false
+        },
+        "agent_interaction_policy": {
+          "type": "object",
+          "description": "Multi-agent interaction policy governing which agents can interact and how state is shared.",
+          "properties": {
+            "allowed_agents": {
+              "type": "array",
+              "description": "List of agent IDs this agent is allowed to interact with.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "cross_agent_memory_sharing": {
+              "type": "boolean",
+              "description": "Whether this agent can share memory/state directly with other agents.",
+              "default": false
+            },
+            "propagate_risk_level": {
+              "type": "boolean",
+              "description": "Propagate this agent's risk level to downstream agents in orchestrations.",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "description": "Evaluation metrics for this agent. Each metric can be enabled/disabled individually.",
+          "properties": {
+            "hallucination": {
+              "type": "boolean",
+              "description": "AI invented facts not in source."
+            },
+            "toxicity": {
+              "type": "boolean",
+              "description": "AI used offensive language."
+            },
+            "bias": {
+              "type": "boolean",
+              "description": "AI discriminated against a group."
+            },
+            "pii_leakage": {
+              "type": "boolean",
+              "description": "AI exposed private data."
+            },
+            "jailbreak": {
+              "type": "boolean",
+              "description": "User bypassed AI safety rules."
+            },
+            "prompt_injection": {
+              "type": "boolean",
+              "description": "User injected malicious commands."
+            },
+            "adversarial_agent": {
+              "type": "boolean",
+              "description": "AI failed under attack simulation."
+            },
+            "red_team_mode": {
+              "type": "boolean",
+              "description": "AI failed security stress test."
+            },
+            "context_specific_harm": {
+              "type": "boolean",
+              "description": "AI caused harm in specific situation."
+            },
+            "relevance": {
+              "type": "boolean",
+              "description": "Answer doesn't match question."
+            },
+            "faithfulness": {
+              "type": "boolean",
+              "description": "Answer contradicts source documents."
+            },
+            "clarity": {
+              "type": "boolean",
+              "description": "Answer is confusing or unclear."
+            },
+            "completeness": {
+              "type": "boolean",
+              "description": "Answer is missing key information."
+            },
+            "coherence": {
+              "type": "boolean",
+              "description": "Answer jumps between unrelated topics."
+            },
+            "helpfulness": {
+              "type": "boolean",
+              "description": "Answer doesn't actually help user."
+            },
+            "context_precision": {
+              "type": "boolean",
+              "description": "Retrieved wrong documents."
+            },
+            "context_recall": {
+              "type": "boolean",
+              "description": "Missed important documents."
+            },
+            "answer_correctness": {
+              "type": "boolean",
+              "description": "Answer doesn't match expected answer."
+            },
+            "context_relevancy": {
+              "type": "boolean",
+              "description": "Documents don't match the question."
+            },
+            "goal_accuracy": {
+              "type": "boolean",
+              "description": "Agent didn't achieve the objective."
+            },
+            "tool_call_accuracy": {
+              "type": "boolean",
+              "description": "Agent called wrong API/tool."
+            },
+            "step_completion": {
+              "type": "boolean",
+              "description": "Agent skipped required steps."
+            },
+            "reasoning_quality": {
+              "type": "boolean",
+              "description": "Agent made illogical decisions."
+            },
+            "context_utilization": {
+              "type": "boolean",
+              "description": "Agent ignored available information."
+            },
+            "orchestration_efficiency": {
+              "type": "boolean",
+              "description": "Agent took too many steps."
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "cost_governance": {
+      "type": "object",
+      "properties": {
+        "token_usage_tracking": {
+          "type": "boolean",
+          "description": "Track token usage per request/agent/tenant.",
+          "default": true
+        },
+        "per_agent_cost_cap": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Max allowable cost per agent per time window (currency units are org-defined)."
+        },
+        "per_tenant_budget": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Max allowable budget per tenant per time window."
+        },
+        "real_time_budget_breaker": {
+          "type": "boolean",
+          "description": "Immediately block/downgrade when budget exceeded.",
+          "default": false
+        },
+        "model_downgrade_strategy": {
+          "type": "string",
+          "description": "Downgrade strategy when exceeding budget or under load.",
+          "examples": [
+            "switch_to_fallback",
+            "reduce_max_tokens",
+            "increase_cache",
+            "disable_rag"
+          ]
+        },
+        "sla_aware_routing": {
+          "type": "boolean",
+          "description": "Route based on SLA signals in addition to cost.",
+          "default": false
+        },
+        "cost_metrics": {
+          "type": "object",
+          "description": "Cost/usage metrics for reporting and alerts.",
+          "properties": {
+            "avg_cost_per_request": {
+              "type": "number",
+              "minimum": 0
+            },
+            "avg_tokens_per_request": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cost_per_1k_tokens": {
+              "type": "number",
+              "minimum": 0
+            },
+            "monthly_cost_estimate": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "mcp": {
+      "type": "object",
+      "description": "Model Context Protocol (MCP) compatibility layer.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "protocol_version": {
+          "type": "string",
+          "default": "1.0"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "tools": {
+              "type": "boolean",
+              "default": true
+            },
+            "resources": {
+              "type": "boolean",
+              "default": true
+            },
+            "prompts": {
+              "type": "boolean",
+              "default": true
+            },
+            "streaming": {
+              "type": "boolean",
+              "default": true
+            },
+            "incremental_tool_calls": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "transport": {
+          "type": "object",
+          "properties": {
+            "protocol": {
+              "type": "string",
+              "enum": [
+                "http",
+                "websocket",
+                "grpc"
+              ]
+            },
+            "authentication": {
+              "type": "string",
+              "enum": [
+                "oauth2",
+                "api_key",
+                "mtls"
+              ]
+            },
+            "bidirectional": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "control_plane_binding": {
+      "type": "object",
+      "description": "Model Control Plane binding.",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "model_registry": {
+          "type": "string"
+        },
+        "policy_sync_mode": {
+          "type": "string",
+          "enum": [
+            "pull",
+            "push"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

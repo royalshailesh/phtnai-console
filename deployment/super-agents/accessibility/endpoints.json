@@ -1,0 +1,6 @@
+{
+  "accessibility-a11y_reporter-001": "http://oreilly-accessibility-a11y-reporter:8080",
+  "a11y_reporter_agent": "http://oreilly-accessibility-a11y-reporter:8080",
+  "site_auditor_agent": "http://oreilly-accessibility-site-auditor:8080",
+  "site_crawler_agent": "http://oreilly-accessibility-site-crawler:8080"
+}

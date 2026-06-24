@@ -1,0 +1,182 @@
+modules = ["nodejs-24", "python-3.11", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Sub-Agent Host (accessibility)"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Sub-Agent Host (reqdsgn)"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Sub-Agent Host (prregression)"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Super-Agent (accessibility)"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Super-Agent (reqdsgn)"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Super-Agent (prregression)"
+
+[[workflows.workflow]]
+name = "Sub-Agent Host (accessibility)"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bash scripts/src/run_sub_agent_host.sh"
+waitForPort = 7101
+
+[[workflows.workflow]]
+name = "Sub-Agent Host (reqdsgn)"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PHTNAI_PRODUCT=reqdsgn bash scripts/src/run_sub_agent_host.sh"
+
+[[workflows.workflow]]
+name = "Sub-Agent Host (prregression)"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PHTNAI_PRODUCT=prregression bash scripts/src/run_sub_agent_host.sh"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Super-Agent (accessibility)"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PHTNAI_PRODUCT=accessibility bash scripts/src/run_super_agent.sh"
+waitForPort = 7100
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Super-Agent (reqdsgn)"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PHTNAI_PRODUCT=reqdsgn bash scripts/src/run_super_agent.sh"
+
+[[workflows.workflow]]
+name = "Super-Agent (prregression)"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "PHTNAI_PRODUCT=prregression bash scripts/src/run_super_agent.sh"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[[ports]]
+localPort = 7100
+externalPort = 3000
+
+[[ports]]
+localPort = 7101
+externalPort = 3001
+
+[[ports]]
+localPort = 7102
+externalPort = 3002
+
+[[ports]]
+localPort = 7103
+externalPort = 3003
+
+[[ports]]
+localPort = 7201
+externalPort = 6000
+
+[[ports]]
+localPort = 7202
+externalPort = 4200
+
+[[ports]]
+localPort = 7203
+externalPort = 5173
+
+[[ports]]
+localPort = 7204
+externalPort = 6800
+
+[[ports]]
+localPort = 7205
+externalPort = 8000
+
+[[ports]]
+localPort = 7206
+externalPort = 8008
+
+[[ports]]
+localPort = 7301
+externalPort = 8081
+
+[[ports]]
+localPort = 7302
+externalPort = 8099
+
+[[ports]]
+localPort = 7303
+externalPort = 9000
+
+[[ports]]
+localPort = 8080
+externalPort = 8080
+
+[[ports]]
+localPort = 8081
+externalPort = 80
+
+[[ports]]
+localPort = 22333
+externalPort = 5000
+
+[nix]
+channel = "stable-25_05"
+packages = ["cargo", "libiconv", "libxcrypt", "postgresql", "rustc"]

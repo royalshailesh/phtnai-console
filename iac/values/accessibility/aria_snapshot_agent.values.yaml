@@ -1,0 +1,19 @@
+# Auto-generated from agents/accessibility/sub-agents/aria_snapshot_agent/phtnai/PHTN-AGENT.json — do not edit by hand.
+agent:
+  id: 'accessibility-aria_snapshot-001'
+  product: 'accessibility'
+  port: 7103
+
+env:
+  PHTNAI_PRODUCT: 'accessibility'
+  AGENT_ID: 'accessibility-aria_snapshot-001'
+  BFF_URL: "http://phtnai-bff.phtnai.svc.cluster.local"
+
+service:
+  port: 80
+  targetPort: 7103
+
+probes:
+  liveness:  { path: /healthz }
+  readiness: { path: /healthz }
+  startup:   { path: /healthz }

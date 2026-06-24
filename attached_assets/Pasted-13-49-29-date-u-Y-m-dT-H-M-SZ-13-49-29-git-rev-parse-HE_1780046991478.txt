@@ -1,0 +1,667 @@
+13:49:29  + date -u +%Y-%m-%dT%H:%M:%SZ
+13:49:29  + git rev-parse HEAD
+13:49:29  + docker build --build-arg BUILD_DATE=2026-05-29T08:19:29Z --build-arg VCS_REF=9be10c02c --build-arg COMMIT_SHA=9be10c02c --build-arg BRANCH_NAME=oreilly-accessibility-site-crawler --label branch=oreilly-accessibility-site-crawler --label commit=9be10c02c --label commit.full=9be10c02c4e412adc3ea17ed8d51267250175ec1 -t phtnaiaks.azurecr.io/oreilly-access-site-crawler:9be10c02c -f ./Dockerfile .
+13:49:29  #0 building with "default" instance using docker driver
+13:49:29  
+13:49:29  #1 [internal] load build definition from Dockerfile
+13:49:30  #1 transferring dockerfile: 976B done
+13:49:30  #1 DONE 0.0s
+13:49:30  
+13:49:30  #2 [internal] load metadata for docker.io/library/python:3.12-slim
+13:49:30  #2 DONE 0.4s
+13:49:30  
+13:49:30  #3 [internal] load .dockerignore
+13:49:30  #3 transferring context: 113B done
+13:49:30  #3 DONE 0.0s
+13:49:30  
+13:49:30  #4 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:090ba77e2958f6af52a5341f788b50b032dd4ca28377d2893dcf1ecbdfdfe203
+13:49:30  #4 resolve docker.io/library/python:3.12-slim@sha256:090ba77e2958f6af52a5341f788b50b032dd4ca28377d2893dcf1ecbdfdfe203 0.0s done
+13:49:30  #4 ...
+13:49:30  
+13:49:30  #5 [internal] load build context
+13:49:30  #5 transferring context: 1.64MB 0.1s done
+13:49:30  #5 DONE 0.1s
+13:49:30  
+13:49:30  #4 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:090ba77e2958f6af52a5341f788b50b032dd4ca28377d2893dcf1ecbdfdfe203
+13:49:30  #4 sha256:07342fe545e640a2c4960e97ffe33a301cd8e61e0c4d4307d7ac66b6b8a9eb2d 250B / 250B 0.1s done
+13:49:30  #4 sha256:e113665b194b20ba7e9093ef6a1a38edbaebbfb983c00e379a45a142a95a86ef 0B / 12.11MB 0.2s
+13:49:30  #4 sha256:5b4d6ff92fc4e14e911b7753c954fac965d48c40fe1075758d284148ccace970 1.05MB / 29.78MB 0.2s
+13:49:30  #4 sha256:4a9dde5cdde190bfa0a3ab17863a083e66ea9636b157638c315357dfa476ba76 0B / 1.29MB 0.2s
+13:49:30  #4 sha256:e113665b194b20ba7e9093ef6a1a38edbaebbfb983c00e379a45a142a95a86ef 12.11MB / 12.11MB 0.3s done
+13:49:30  #4 sha256:5b4d6ff92fc4e14e911b7753c954fac965d48c40fe1075758d284148ccace970 11.53MB / 29.78MB 0.3s
+13:49:30  #4 sha256:4a9dde5cdde190bfa0a3ab17863a083e66ea9636b157638c315357dfa476ba76 1.29MB / 1.29MB 0.2s done
+13:49:30  #4 sha256:5b4d6ff92fc4e14e911b7753c954fac965d48c40fe1075758d284148ccace970 28.31MB / 29.78MB 0.5s
+13:49:31  #4 sha256:5b4d6ff92fc4e14e911b7753c954fac965d48c40fe1075758d284148ccace970 29.78MB / 29.78MB 0.5s done
+13:49:31  #4 extracting sha256:5b4d6ff92fc4e14e911b7753c954fac965d48c40fe1075758d284148ccace970
+13:49:32  #4 extracting sha256:5b4d6ff92fc4e14e911b7753c954fac965d48c40fe1075758d284148ccace970 1.0s done
+13:49:32  #4 DONE 1.6s
+13:49:32  
+13:49:32  #4 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:090ba77e2958f6af52a5341f788b50b032dd4ca28377d2893dcf1ecbdfdfe203
+13:49:32  #4 extracting sha256:4a9dde5cdde190bfa0a3ab17863a083e66ea9636b157638c315357dfa476ba76 0.1s done
+13:49:32  #4 extracting sha256:e113665b194b20ba7e9093ef6a1a38edbaebbfb983c00e379a45a142a95a86ef
+13:49:32  #4 extracting sha256:e113665b194b20ba7e9093ef6a1a38edbaebbfb983c00e379a45a142a95a86ef 0.5s done
+13:49:32  #4 DONE 2.2s
+13:49:32  
+13:49:32  #4 [builder 1/6] FROM docker.io/library/python:3.12-slim@sha256:090ba77e2958f6af52a5341f788b50b032dd4ca28377d2893dcf1ecbdfdfe203
+13:49:32  #4 extracting sha256:07342fe545e640a2c4960e97ffe33a301cd8e61e0c4d4307d7ac66b6b8a9eb2d done
+13:49:32  #4 DONE 2.2s
+13:49:32  
+13:49:32  #6 [builder 2/6] RUN apt-get update && apt-get install -y --no-install-recommends gcc libffi-dev && rm -rf /var/lib/apt/lists/*
+13:49:32  #6 0.344 Hit:1 http://deb.debian.org/debian trixie InRelease
+13:49:33  #6 0.351 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+13:49:33  #6 0.375 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+13:49:33  #6 0.399 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9671 kB]
+13:49:33  #6 0.608 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [5412 B]
+13:49:33  #6 0.624 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [180 kB]
+13:49:34  #6 1.979 Fetched 9947 kB in 2s (5880 kB/s)
+13:49:35  #6 1.979 Reading package lists...
+13:49:36  #6 3.029 Reading package lists...
+13:49:36  #6 4.073 Building dependency tree...
+13:49:37  #6 4.299 Reading state information...
+13:49:37  #6 4.599 The following additional packages will be installed:
+13:49:37  #6 4.599   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+13:49:37  #6 4.599   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-14 gcc-14-x86-64-linux-gnu
+13:49:37  #6 4.600   gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils libcc1-0 libctf-nobfd0
+13:49:37  #6 4.600   libctf0 libgcc-14-dev libgomp1 libgprofng0 libhwasan0 libisl23 libitm1
+13:49:37  #6 4.602   libjansson4 liblsan0 libmpc3 libmpfr6 libquadmath0 libsframe1 libtsan2
+13:49:37  #6 4.603   libubsan1
+13:49:37  #6 4.606 Suggested packages:
+13:49:37  #6 4.606   binutils-doc gprofng-gui binutils-gold cpp-doc gcc-14-locales cpp-14-doc
+13:49:37  #6 4.607   gcc-multilib make manpages-dev autoconf automake libtool flex bison gdb
+13:49:37  #6 4.607   gcc-doc gcc-14-multilib gcc-14-doc gdb-x86-64-linux-gnu
+13:49:37  #6 4.607 Recommended packages:
+13:49:37  #6 4.607   libc6-dev | libc-dev libc6-dev libc-dev
+13:49:37  #6 4.780 The following NEW packages will be installed:
+13:49:37  #6 4.781   binutils binutils-common binutils-x86-64-linux-gnu cpp cpp-14
+13:49:37  #6 4.781   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc gcc-14
+13:49:37  #6 4.782   gcc-14-x86-64-linux-gnu gcc-x86-64-linux-gnu libasan8 libatomic1 libbinutils
+13:49:37  #6 4.782   libcc1-0 libctf-nobfd0 libctf0 libffi-dev libgcc-14-dev libgomp1 libgprofng0
+13:49:37  #6 4.782   libhwasan0 libisl23 libitm1 libjansson4 liblsan0 libmpc3 libmpfr6
+13:49:37  #6 4.785   libquadmath0 libsframe1 libtsan2 libubsan1
+13:49:37  #6 4.853 0 upgraded, 32 newly installed, 0 to remove and 0 not upgraded.
+13:49:37  #6 4.853 Need to get 52.0 MB of archives.
+13:49:37  #6 4.853 After this operation, 192 MB of additional disk space will be used.
+13:49:37  #6 4.853 Get:1 http://deb.debian.org/debian trixie/main amd64 libsframe1 amd64 2.44-3 [78.4 kB]
+13:49:37  #6 4.882 Get:2 http://deb.debian.org/debian trixie/main amd64 binutils-common amd64 2.44-3 [2509 kB]
+13:49:37  #6 4.993 Get:3 http://deb.debian.org/debian trixie/main amd64 libbinutils amd64 2.44-3 [534 kB]
+13:49:37  #6 4.997 Get:4 http://deb.debian.org/debian trixie/main amd64 libgprofng0 amd64 2.44-3 [808 kB]
+13:49:37  #6 5.014 Get:5 http://deb.debian.org/debian trixie/main amd64 libctf-nobfd0 amd64 2.44-3 [156 kB]
+13:49:37  #6 5.017 Get:6 http://deb.debian.org/debian trixie/main amd64 libctf0 amd64 2.44-3 [88.6 kB]
+13:49:37  #6 5.020 Get:7 http://deb.debian.org/debian trixie/main amd64 libjansson4 amd64 2.14-2+b3 [39.8 kB]
+13:49:37  #6 5.020 Get:8 http://deb.debian.org/debian trixie/main amd64 binutils-x86-64-linux-gnu amd64 2.44-3 [1014 kB]
+13:49:37  #6 5.029 Get:9 http://deb.debian.org/debian trixie/main amd64 binutils amd64 2.44-3 [265 kB]
+13:49:37  #6 5.033 Get:10 http://deb.debian.org/debian trixie/main amd64 libisl23 amd64 0.27-1 [659 kB]
+13:49:37  #6 5.041 Get:11 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+13:49:37  #6 5.047 Get:12 http://deb.debian.org/debian trixie/main amd64 libmpc3 amd64 1.3.1-1+b3 [52.2 kB]
+13:49:37  #6 5.048 Get:13 http://deb.debian.org/debian trixie/main amd64 cpp-14-x86-64-linux-gnu amd64 14.2.0-19 [11.0 MB]
+13:49:37  #6 5.150 Get:14 http://deb.debian.org/debian trixie/main amd64 cpp-14 amd64 14.2.0-19 [1280 B]
+13:49:37  #6 5.151 Get:15 http://deb.debian.org/debian trixie/main amd64 cpp-x86-64-linux-gnu amd64 4:14.2.0-1 [4840 B]
+13:49:37  #6 5.152 Get:16 http://deb.debian.org/debian trixie/main amd64 cpp amd64 4:14.2.0-1 [1568 B]
+13:49:37  #6 5.153 Get:17 http://deb.debian.org/debian trixie/main amd64 libcc1-0 amd64 14.2.0-19 [42.8 kB]
+13:49:37  #6 5.154 Get:18 http://deb.debian.org/debian trixie/main amd64 libgomp1 amd64 14.2.0-19 [137 kB]
+13:49:37  #6 5.156 Get:19 http://deb.debian.org/debian trixie/main amd64 libitm1 amd64 14.2.0-19 [26.0 kB]
+13:49:37  #6 5.157 Get:20 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+13:49:37  #6 5.159 Get:21 http://deb.debian.org/debian trixie/main amd64 libasan8 amd64 14.2.0-19 [2725 kB]
+13:49:37  #6 5.185 Get:22 http://deb.debian.org/debian trixie/main amd64 liblsan0 amd64 14.2.0-19 [1204 kB]
+13:49:37  #6 5.197 Get:23 http://deb.debian.org/debian trixie/main amd64 libtsan2 amd64 14.2.0-19 [2460 kB]
+13:49:37  #6 5.221 Get:24 http://deb.debian.org/debian trixie/main amd64 libubsan1 amd64 14.2.0-19 [1074 kB]
+13:49:37  #6 5.232 Get:25 http://deb.debian.org/debian trixie/main amd64 libhwasan0 amd64 14.2.0-19 [1488 kB]
+13:49:37  #6 5.245 Get:26 http://deb.debian.org/debian trixie/main amd64 libquadmath0 amd64 14.2.0-19 [145 kB]
+13:49:37  #6 5.247 Get:27 http://deb.debian.org/debian trixie/main amd64 libgcc-14-dev amd64 14.2.0-19 [2672 kB]
+13:49:37  #6 5.271 Get:28 http://deb.debian.org/debian trixie/main amd64 gcc-14-x86-64-linux-gnu amd64 14.2.0-19 [21.4 MB]
+13:49:37  #6 5.467 Get:29 http://deb.debian.org/debian trixie/main amd64 gcc-14 amd64 14.2.0-19 [540 kB]
+13:49:38  #6 5.473 Get:30 http://deb.debian.org/debian trixie/main amd64 gcc-x86-64-linux-gnu amd64 4:14.2.0-1 [1436 B]
+13:49:38  #6 5.474 Get:31 http://deb.debian.org/debian trixie/main amd64 gcc amd64 4:14.2.0-1 [5136 B]
+13:49:38  #6 5.474 Get:32 http://deb.debian.org/debian trixie/main amd64 libffi-dev amd64 3.4.8-2 [61.1 kB]
+13:49:38  #6 5.664 debconf: unable to initialize frontend: Dialog
+13:49:38  #6 5.665 debconf: (TERM is not set, so the dialog frontend is not usable.)
+13:49:38  #6 5.665 debconf: falling back to frontend: Readline
+13:49:38  #6 5.665 debconf: unable to initialize frontend: Readline
+13:49:38  #6 5.665 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 32.)
+13:49:38  #6 5.665 debconf: falling back to frontend: Teletype
+13:49:38  #6 5.671 debconf: unable to initialize frontend: Teletype
+13:49:38  #6 5.671 debconf: (This frontend requires a controlling tty.)
+13:49:38  #6 5.672 debconf: falling back to frontend: Noninteractive
+13:49:40  #6 7.768 Fetched 52.0 MB in 1s (77.6 MB/s)
+13:49:40  #6 7.788 Selecting previously unselected package libsframe1:amd64.
+13:49:40  #6 7.788 (Reading database ... 
+13:49:40  (Reading database ... 5%
+13:49:40  (Reading database ... 10%
+13:49:40  (Reading database ... 15%
+13:49:40  (Reading database ... 20%
+13:49:40  (Reading database ... 25%
+13:49:40  (Reading database ... 30%
+13:49:40  (Reading database ... 35%
+13:49:40  (Reading database ... 40%
+13:49:40  (Reading database ... 45%
+13:49:40  (Reading database ... 50%
+13:49:40  (Reading database ... 55%
+13:49:40  (Reading database ... 60%
+13:49:40  (Reading database ... 65%
+13:49:40  (Reading database ... 70%
+13:49:40  (Reading database ... 75%
+13:49:40  (Reading database ... 80%
+13:49:40  (Reading database ... 85%
+13:49:40  (Reading database ... 90%
+13:49:40  (Reading database ... 95%
+13:49:40  (Reading database ... 100%
+13:49:40  (Reading database ... 5645 files and directories currently installed.)
+13:49:40  #6 7.810 Preparing to unpack .../00-libsframe1_2.44-3_amd64.deb ...
+13:49:40  #6 7.820 Unpacking libsframe1:amd64 (2.44-3) ...
+13:49:40  #6 7.932 Selecting previously unselected package binutils-common:amd64.
+13:49:40  #6 7.934 Preparing to unpack .../01-binutils-common_2.44-3_amd64.deb ...
+13:49:40  #6 7.935 Unpacking binutils-common:amd64 (2.44-3) ...
+13:49:40  #6 8.163 Selecting previously unselected package libbinutils:amd64.
+13:49:40  #6 8.164 Preparing to unpack .../02-libbinutils_2.44-3_amd64.deb ...
+13:49:40  #6 8.166 Unpacking libbinutils:amd64 (2.44-3) ...
+13:49:40  #6 8.241 Selecting previously unselected package libgprofng0:amd64.
+13:49:40  #6 8.244 Preparing to unpack .../03-libgprofng0_2.44-3_amd64.deb ...
+13:49:40  #6 8.245 Unpacking libgprofng0:amd64 (2.44-3) ...
+13:49:41  #6 8.337 Selecting previously unselected package libctf-nobfd0:amd64.
+13:49:41  #6 8.337 Preparing to unpack .../04-libctf-nobfd0_2.44-3_amd64.deb ...
+13:49:41  #6 8.338 Unpacking libctf-nobfd0:amd64 (2.44-3) ...
+13:49:41  #6 8.371 Selecting previously unselected package libctf0:amd64.
+13:49:41  #6 8.373 Preparing to unpack .../05-libctf0_2.44-3_amd64.deb ...
+13:49:41  #6 8.375 Unpacking libctf0:amd64 (2.44-3) ...
+13:49:41  #6 8.402 Selecting previously unselected package libjansson4:amd64.
+13:49:41  #6 8.405 Preparing to unpack .../06-libjansson4_2.14-2+b3_amd64.deb ...
+13:49:41  #6 8.408 Unpacking libjansson4:amd64 (2.14-2+b3) ...
+13:49:41  #6 8.434 Selecting previously unselected package binutils-x86-64-linux-gnu.
+13:49:41  #6 8.434 Preparing to unpack .../07-binutils-x86-64-linux-gnu_2.44-3_amd64.deb ...
+13:49:41  #6 8.436 Unpacking binutils-x86-64-linux-gnu (2.44-3) ...
+13:49:41  #6 8.575 Selecting previously unselected package binutils.
+13:49:41  #6 8.578 Preparing to unpack .../08-binutils_2.44-3_amd64.deb ...
+13:49:41  #6 8.582 Unpacking binutils (2.44-3) ...
+13:49:41  #6 8.625 Selecting previously unselected package libisl23:amd64.
+13:49:41  #6 8.628 Preparing to unpack .../09-libisl23_0.27-1_amd64.deb ...
+13:49:41  #6 8.630 Unpacking libisl23:amd64 (0.27-1) ...
+13:49:41  #6 8.710 Selecting previously unselected package libmpfr6:amd64.
+13:49:41  #6 8.710 Preparing to unpack .../10-libmpfr6_4.2.2-1_amd64.deb ...
+13:49:41  #6 8.712 Unpacking libmpfr6:amd64 (4.2.2-1) ...
+13:49:41  #6 8.763 Selecting previously unselected package libmpc3:amd64.
+13:49:41  #6 8.766 Preparing to unpack .../11-libmpc3_1.3.1-1+b3_amd64.deb ...
+13:49:41  #6 8.767 Unpacking libmpc3:amd64 (1.3.1-1+b3) ...
+13:49:41  #6 8.791 Selecting previously unselected package cpp-14-x86-64-linux-gnu.
+13:49:41  #6 8.795 Preparing to unpack .../12-cpp-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+13:49:41  #6 8.796 Unpacking cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+13:49:41  #6 ...
+13:49:41  
+13:49:41  #7 [stage-1 2/8] RUN apt-get update && apt-get upgrade -y     && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*
+13:49:41  #7 0.373 Hit:1 http://deb.debian.org/debian trixie InRelease
+13:49:41  #7 0.373 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+13:49:41  #7 0.399 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+13:49:41  #7 0.415 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9671 kB]
+13:49:41  #7 0.628 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [5412 B]
+13:49:41  #7 0.629 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [180 kB]
+13:49:41  #7 1.991 Fetched 9947 kB in 2s (5883 kB/s)
+13:49:41  #7 1.991 Reading package lists...
+13:49:41  #7 3.061 Reading package lists...
+13:49:41  #7 4.088 Building dependency tree...
+13:49:41  #7 4.308 Reading state information...
+13:49:41  #7 4.383 Calculating upgrade...
+13:49:41  #7 4.746 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+13:49:41  #7 4.759 Reading package lists...
+13:49:41  #7 5.782 Building dependency tree...
+13:49:41  #7 6.008 Reading state information...
+13:49:41  #7 6.302 The following additional packages will be installed:
+13:49:41  #7 6.303   libbrotli1 libcom-err2 libcurl4t64 libgnutls30t64 libgssapi-krb5-2 libidn2-0
+13:49:41  #7 6.303   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2 libnghttp2-14
+13:49:41  #7 6.304   libnghttp3-9 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db
+13:49:41  #7 6.305   libssh2-1t64 libtasn1-6 libunistring5
+13:49:41  #7 6.307 Suggested packages:
+13:49:41  #7 6.307   gnutls-bin krb5-doc krb5-user
+13:49:41  #7 6.307 Recommended packages:
+13:49:41  #7 6.307   bash-completion krb5-locales libldap-common publicsuffix libsasl2-modules
+13:49:41  #7 6.499 The following NEW packages will be installed:
+13:49:41  #7 6.500   curl libbrotli1 libcom-err2 libcurl4t64 libgnutls30t64 libgssapi-krb5-2
+13:49:41  #7 6.500   libidn2-0 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2
+13:49:41  #7 6.501   libnghttp2-14 libnghttp3-9 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2
+13:49:41  #7 6.502   libsasl2-modules-db libssh2-1t64 libtasn1-6 libunistring5
+13:49:41  #7 6.553 0 upgraded, 22 newly installed, 0 to remove and 0 not upgraded.
+13:49:41  #7 6.553 Need to get 4886 kB of archives.
+13:49:41  #7 6.553 After this operation, 14.7 MB of additional disk space will be used.
+13:49:41  #7 6.553 Get:1 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+b7 [307 kB]
+13:49:41  #7 6.592 Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u1 [33.1 kB]
+13:49:41  #7 6.593 Get:3 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b11 [25.0 kB]
+13:49:41  #7 6.594 Get:4 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u1 [81.2 kB]
+13:49:41  #7 6.596 Get:5 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+13:49:41  #7 6.596 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u1 [326 kB]
+13:49:41  #7 6.610 Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u1 [138 kB]
+13:49:41  #7 6.613 Get:8 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+13:49:41  #7 6.621 Get:9 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+13:49:41  #7 6.623 Get:10 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+13:49:41  #7 6.624 Get:11 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+13:49:41  #7 6.627 Get:12 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+13:49:41  #7 6.630 Get:13 http://deb.debian.org/debian-security trixie-security/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u1 [76.2 kB]
+13:49:41  #7 6.632 Get:14 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+13:49:41  #7 6.634 Get:15 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+13:49:41  #7 6.634 Get:16 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+13:49:41  #7 6.638 Get:17 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2 [49.9 kB]
+13:49:41  #7 6.640 Get:18 http://deb.debian.org/debian-security trixie-security/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+13:49:41  #7 6.658 Get:19 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+13:49:41  #7 6.659 Get:20 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1 [245 kB]
+13:49:41  #7 6.663 Get:21 http://deb.debian.org/debian trixie/main amd64 libcurl4t64 amd64 8.14.1-2+deb13u3 [391 kB]
+13:49:41  #7 6.666 Get:22 http://deb.debian.org/debian trixie/main amd64 curl amd64 8.14.1-2+deb13u3 [270 kB]
+13:49:41  #7 6.864 debconf: unable to initialize frontend: Dialog
+13:49:41  #7 6.864 debconf: (TERM is not set, so the dialog frontend is not usable.)
+13:49:41  #7 6.865 debconf: falling back to frontend: Readline
+13:49:41  #7 6.865 debconf: unable to initialize frontend: Readline
+13:49:41  #7 6.865 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 22.)
+13:49:41  #7 6.865 debconf: falling back to frontend: Teletype
+13:49:41  #7 6.871 debconf: unable to initialize frontend: Teletype
+13:49:41  #7 6.872 debconf: (This frontend requires a controlling tty.)
+13:49:41  #7 6.872 debconf: falling back to frontend: Noninteractive
+13:49:41  #7 7.944 Fetched 4886 kB in 0s (32.3 MB/s)
+13:49:41  #7 7.964 Selecting previously unselected package libbrotli1:amd64.
+13:49:41  #7 7.964 (Reading database ... 
+13:49:41  (Reading database ... 5%
+13:49:41  (Reading database ... 10%
+13:49:41  (Reading database ... 15%
+13:49:41  (Reading database ... 20%
+13:49:41  (Reading database ... 25%
+13:49:41  (Reading database ... 30%
+13:49:41  (Reading database ... 35%
+13:49:41  (Reading database ... 40%
+13:49:41  (Reading database ... 45%
+13:49:41  (Reading database ... 50%
+13:49:41  (Reading database ... 55%
+13:49:41  (Reading database ... 60%
+13:49:41  (Reading database ... 65%
+13:49:41  (Reading database ... 70%
+13:49:41  (Reading database ... 75%
+13:49:41  (Reading database ... 80%
+13:49:41  (Reading database ... 85%
+13:49:41  (Reading database ... 90%
+13:49:41  (Reading database ... 95%
+13:49:41  (Reading database ... 100%
+13:49:41  (Reading database ... 5645 files and directories currently installed.)
+13:49:41  #7 7.987 Preparing to unpack .../00-libbrotli1_1.1.0-2+b7_amd64.deb ...
+13:49:41  #7 7.989 Unpacking libbrotli1:amd64 (1.1.0-2+b7) ...
+13:49:41  #7 8.041 Selecting previously unselected package libkrb5support0:amd64.
+13:49:41  #7 8.044 Preparing to unpack .../01-libkrb5support0_1.21.3-5+deb13u1_amd64.deb ...
+13:49:41  #7 8.045 Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 8.069 Selecting previously unselected package libcom-err2:amd64.
+13:49:41  #7 8.071 Preparing to unpack .../02-libcom-err2_1.47.2-3+b11_amd64.deb ...
+13:49:41  #7 8.073 Unpacking libcom-err2:amd64 (1.47.2-3+b11) ...
+13:49:41  #7 8.095 Selecting previously unselected package libk5crypto3:amd64.
+13:49:41  #7 8.097 Preparing to unpack .../03-libk5crypto3_1.21.3-5+deb13u1_amd64.deb ...
+13:49:41  #7 8.098 Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 8.127 Selecting previously unselected package libkeyutils1:amd64.
+13:49:41  #7 8.128 Preparing to unpack .../04-libkeyutils1_1.6.3-6_amd64.deb ...
+13:49:41  #7 8.129 Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+13:49:41  #7 8.152 Selecting previously unselected package libkrb5-3:amd64.
+13:49:41  #7 8.153 Preparing to unpack .../05-libkrb5-3_1.21.3-5+deb13u1_amd64.deb ...
+13:49:41  #7 8.155 Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 8.204 Selecting previously unselected package libgssapi-krb5-2:amd64.
+13:49:41  #7 8.208 Preparing to unpack .../06-libgssapi-krb5-2_1.21.3-5+deb13u1_amd64.deb ...
+13:49:41  #7 8.210 Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 8.241 Selecting previously unselected package libunistring5:amd64.
+13:49:41  #7 8.245 Preparing to unpack .../07-libunistring5_1.3-2_amd64.deb ...
+13:49:41  #7 8.247 Unpacking libunistring5:amd64 (1.3-2) ...
+13:49:41  #7 8.325 Selecting previously unselected package libidn2-0:amd64.
+13:49:41  #7 8.326 Preparing to unpack .../08-libidn2-0_2.3.8-2_amd64.deb ...
+13:49:41  #7 8.329 Unpacking libidn2-0:amd64 (2.3.8-2) ...
+13:49:41  #7 8.359 Selecting previously unselected package libsasl2-modules-db:amd64.
+13:49:41  #7 8.361 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+13:49:41  #7 8.364 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+13:49:41  #7 8.385 Selecting previously unselected package libsasl2-2:amd64.
+13:49:41  #7 8.388 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+13:49:41  #7 8.390 Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+13:49:41  #7 8.418 Selecting previously unselected package libldap2:amd64.
+13:49:41  #7 8.418 Preparing to unpack .../11-libldap2_2.6.10+dfsg-1_amd64.deb ...
+13:49:41  #7 8.419 Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+13:49:41  #7 8.458 Selecting previously unselected package libnghttp2-14:amd64.
+13:49:41  #7 8.461 Preparing to unpack .../12-libnghttp2-14_1.64.0-1.1+deb13u1_amd64.deb ...
+13:49:41  #7 8.463 Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u1) ...
+13:49:41  #7 8.492 Selecting previously unselected package libnghttp3-9:amd64.
+13:49:41  #7 8.494 Preparing to unpack .../13-libnghttp3-9_1.8.0-1_amd64.deb ...
+13:49:41  #7 8.496 Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+13:49:41  #7 8.522 Selecting previously unselected package libpsl5t64:amd64.
+13:49:41  #7 8.525 Preparing to unpack .../14-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+13:49:41  #7 8.525 Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+13:49:41  #7 8.550 Selecting previously unselected package libp11-kit0:amd64.
+13:49:41  #7 8.552 Preparing to unpack .../15-libp11-kit0_0.25.5-3_amd64.deb ...
+13:49:41  #7 8.554 Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+13:49:41  #7 8.608 Selecting previously unselected package libtasn1-6:amd64.
+13:49:41  #7 8.610 Preparing to unpack .../16-libtasn1-6_4.20.0-2_amd64.deb ...
+13:49:41  #7 8.612 Unpacking libtasn1-6:amd64 (4.20.0-2) ...
+13:49:41  #7 8.643 Selecting previously unselected package libgnutls30t64:amd64.
+13:49:41  #7 8.643 Preparing to unpack .../17-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+13:49:41  #7 8.644 Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+13:49:41  #7 8.751 Selecting previously unselected package librtmp1:amd64.
+13:49:41  #7 8.754 Preparing to unpack .../18-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+13:49:41  #7 8.756 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+13:49:41  #7 8.780 Selecting previously unselected package libssh2-1t64:amd64.
+13:49:41  #7 8.782 Preparing to unpack .../19-libssh2-1t64_1.11.1-1_amd64.deb ...
+13:49:41  #7 8.785 Unpacking libssh2-1t64:amd64 (1.11.1-1) ...
+13:49:41  #7 8.826 Selecting previously unselected package libcurl4t64:amd64.
+13:49:41  #7 8.830 Preparing to unpack .../20-libcurl4t64_8.14.1-2+deb13u3_amd64.deb ...
+13:49:41  #7 8.834 Unpacking libcurl4t64:amd64 (8.14.1-2+deb13u3) ...
+13:49:41  #7 9.031 Selecting previously unselected package curl.
+13:49:41  #7 9.033 Preparing to unpack .../21-curl_8.14.1-2+deb13u3_amd64.deb ...
+13:49:41  #7 9.036 Unpacking curl (8.14.1-2+deb13u3) ...
+13:49:41  #7 9.080 Setting up libkeyutils1:amd64 (1.6.3-6) ...
+13:49:41  #7 9.084 Setting up libbrotli1:amd64 (1.1.0-2+b7) ...
+13:49:41  #7 9.087 Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u1) ...
+13:49:41  #7 9.090 Setting up libcom-err2:amd64 (1.47.2-3+b11) ...
+13:49:41  #7 9.093 Setting up libkrb5support0:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 9.096 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+13:49:41  #7 9.099 Setting up libp11-kit0:amd64 (0.25.5-3) ...
+13:49:41  #7 9.101 Setting up libunistring5:amd64 (1.3-2) ...
+13:49:41  #7 9.104 Setting up libk5crypto3:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 9.108 Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+13:49:41  #7 9.110 Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+13:49:41  #7 9.113 Setting up libtasn1-6:amd64 (4.20.0-2) ...
+13:49:41  #7 9.116 Setting up libkrb5-3:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 9.118 Setting up libssh2-1t64:amd64 (1.11.1-1) ...
+13:49:41  #7 9.120 Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+13:49:41  #7 9.122 Setting up libidn2-0:amd64 (2.3.8-2) ...
+13:49:41  #7 9.127 Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u1) ...
+13:49:41  #7 9.131 Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+13:49:41  #7 9.133 Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+13:49:41  #7 9.166 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+13:49:41  #7 9.169 Setting up libcurl4t64:amd64 (8.14.1-2+deb13u3) ...
+13:49:41  #7 9.172 Setting up curl (8.14.1-2+deb13u3) ...
+13:49:41  #7 9.176 Processing triggers for libc-bin (2.41-12+deb13u3) ...
+13:49:42  #7 DONE 9.7s
+13:49:42  
+13:49:42  #6 [builder 2/6] RUN apt-get update && apt-get install -y --no-install-recommends gcc libffi-dev && rm -rf /var/lib/apt/lists/*
+13:49:42  #6 9.669 Selecting previously unselected package cpp-14.
+13:49:42  #6 9.673 Preparing to unpack .../13-cpp-14_14.2.0-19_amd64.deb ...
+13:49:42  #6 9.674 Unpacking cpp-14 (14.2.0-19) ...
+13:49:42  #6 9.747 Selecting previously unselected package cpp-x86-64-linux-gnu.
+13:49:42  #6 9.751 Preparing to unpack .../14-cpp-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+13:49:42  #6 9.753 Unpacking cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+13:49:42  #6 9.795 Selecting previously unselected package cpp.
+13:49:42  #6 9.795 Preparing to unpack .../15-cpp_4%3a14.2.0-1_amd64.deb ...
+13:49:42  #6 9.804 Unpacking cpp (4:14.2.0-1) ...
+13:49:42  #6 9.827 Selecting previously unselected package libcc1-0:amd64.
+13:49:42  #6 9.827 Preparing to unpack .../16-libcc1-0_14.2.0-19_amd64.deb ...
+13:49:42  #6 9.828 Unpacking libcc1-0:amd64 (14.2.0-19) ...
+13:49:42  #6 9.853 Selecting previously unselected package libgomp1:amd64.
+13:49:42  #6 9.854 Preparing to unpack .../17-libgomp1_14.2.0-19_amd64.deb ...
+13:49:42  #6 9.858 Unpacking libgomp1:amd64 (14.2.0-19) ...
+13:49:42  #6 9.892 Selecting previously unselected package libitm1:amd64.
+13:49:42  #6 9.893 Preparing to unpack .../18-libitm1_14.2.0-19_amd64.deb ...
+13:49:42  #6 9.894 Unpacking libitm1:amd64 (14.2.0-19) ...
+13:49:42  #6 9.925 Selecting previously unselected package libatomic1:amd64.
+13:49:42  #6 9.927 Preparing to unpack .../19-libatomic1_14.2.0-19_amd64.deb ...
+13:49:42  #6 9.928 Unpacking libatomic1:amd64 (14.2.0-19) ...
+13:49:42  #6 9.949 Selecting previously unselected package libasan8:amd64.
+13:49:42  #6 9.951 Preparing to unpack .../20-libasan8_14.2.0-19_amd64.deb ...
+13:49:42  #6 9.952 Unpacking libasan8:amd64 (14.2.0-19) ...
+13:49:42  #6 10.23 Selecting previously unselected package liblsan0:amd64.
+13:49:42  #6 10.23 Preparing to unpack .../21-liblsan0_14.2.0-19_amd64.deb ...
+13:49:42  #6 10.24 Unpacking liblsan0:amd64 (14.2.0-19) ...
+13:49:43  #6 10.37 Selecting previously unselected package libtsan2:amd64.
+13:49:43  #6 10.37 Preparing to unpack .../22-libtsan2_14.2.0-19_amd64.deb ...
+13:49:43  #6 10.38 Unpacking libtsan2:amd64 (14.2.0-19) ...
+13:49:43  #6 10.62 Selecting previously unselected package libubsan1:amd64.
+13:49:43  #6 10.62 Preparing to unpack .../23-libubsan1_14.2.0-19_amd64.deb ...
+13:49:43  #6 10.62 Unpacking libubsan1:amd64 (14.2.0-19) ...
+13:49:43  #6 10.74 Selecting previously unselected package libhwasan0:amd64.
+13:49:43  #6 10.74 Preparing to unpack .../24-libhwasan0_14.2.0-19_amd64.deb ...
+13:49:43  #6 10.74 Unpacking libhwasan0:amd64 (14.2.0-19) ...
+13:49:43  #6 10.90 Selecting previously unselected package libquadmath0:amd64.
+13:49:43  #6 10.90 Preparing to unpack .../25-libquadmath0_14.2.0-19_amd64.deb ...
+13:49:43  #6 10.90 Unpacking libquadmath0:amd64 (14.2.0-19) ...
+13:49:43  #6 10.93 Selecting previously unselected package libgcc-14-dev:amd64.
+13:49:43  #6 10.93 Preparing to unpack .../26-libgcc-14-dev_14.2.0-19_amd64.deb ...
+13:49:43  #6 10.93 Unpacking libgcc-14-dev:amd64 (14.2.0-19) ...
+13:49:43  #6 11.19 Selecting previously unselected package gcc-14-x86-64-linux-gnu.
+13:49:43  #6 11.19 Preparing to unpack .../27-gcc-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+13:49:43  #6 11.19 Unpacking gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+13:49:45  #6 12.66 Selecting previously unselected package gcc-14.
+13:49:45  #6 12.66 Preparing to unpack .../28-gcc-14_14.2.0-19_amd64.deb ...
+13:49:45  #6 12.67 Unpacking gcc-14 (14.2.0-19) ...
+13:49:45  #6 12.70 Selecting previously unselected package gcc-x86-64-linux-gnu.
+13:49:45  #6 12.70 Preparing to unpack .../29-gcc-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+13:49:45  #6 12.70 Unpacking gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+13:49:45  #6 12.72 Selecting previously unselected package gcc.
+13:49:45  #6 12.72 Preparing to unpack .../30-gcc_4%3a14.2.0-1_amd64.deb ...
+13:49:45  #6 12.73 Unpacking gcc (4:14.2.0-1) ...
+13:49:45  #6 12.75 Selecting previously unselected package libffi-dev:amd64.
+13:49:45  #6 12.75 Preparing to unpack .../31-libffi-dev_3.4.8-2_amd64.deb ...
+13:49:45  #6 12.75 Unpacking libffi-dev:amd64 (3.4.8-2) ...
+13:49:45  #6 12.78 Setting up binutils-common:amd64 (2.44-3) ...
+13:49:45  #6 12.79 Setting up libctf-nobfd0:amd64 (2.44-3) ...
+13:49:45  #6 12.79 Setting up libgomp1:amd64 (14.2.0-19) ...
+13:49:45  #6 12.80 Setting up libffi-dev:amd64 (3.4.8-2) ...
+13:49:45  #6 12.80 Setting up libsframe1:amd64 (2.44-3) ...
+13:49:45  #6 12.81 Setting up libjansson4:amd64 (2.14-2+b3) ...
+13:49:45  #6 12.81 Setting up libmpfr6:amd64 (4.2.2-1) ...
+13:49:45  #6 12.81 Setting up libquadmath0:amd64 (14.2.0-19) ...
+13:49:45  #6 12.82 Setting up libmpc3:amd64 (1.3.1-1+b3) ...
+13:49:45  #6 12.82 Setting up libatomic1:amd64 (14.2.0-19) ...
+13:49:45  #6 12.82 Setting up libubsan1:amd64 (14.2.0-19) ...
+13:49:45  #6 12.82 Setting up libhwasan0:amd64 (14.2.0-19) ...
+13:49:45  #6 12.83 Setting up libasan8:amd64 (14.2.0-19) ...
+13:49:45  #6 12.83 Setting up libtsan2:amd64 (14.2.0-19) ...
+13:49:45  #6 12.83 Setting up libbinutils:amd64 (2.44-3) ...
+13:49:45  #6 12.84 Setting up libisl23:amd64 (0.27-1) ...
+13:49:45  #6 12.84 Setting up libcc1-0:amd64 (14.2.0-19) ...
+13:49:45  #6 12.86 Setting up liblsan0:amd64 (14.2.0-19) ...
+13:49:45  #6 12.86 Setting up libitm1:amd64 (14.2.0-19) ...
+13:49:45  #6 12.86 Setting up libctf0:amd64 (2.44-3) ...
+13:49:45  #6 12.86 Setting up libgprofng0:amd64 (2.44-3) ...
+13:49:45  #6 12.87 Setting up cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+13:49:45  #6 12.87 Setting up cpp-14 (14.2.0-19) ...
+13:49:45  #6 12.88 Setting up libgcc-14-dev:amd64 (14.2.0-19) ...
+13:49:45  #6 12.88 Setting up binutils-x86-64-linux-gnu (2.44-3) ...
+13:49:45  #6 12.88 Setting up cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+13:49:45  #6 12.88 Setting up binutils (2.44-3) ...
+13:49:45  #6 12.89 Setting up cpp (4:14.2.0-1) ...
+13:49:45  #6 12.92 Setting up gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+13:49:45  #6 12.92 Setting up gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+13:49:45  #6 12.92 Setting up gcc-14 (14.2.0-19) ...
+13:49:45  #6 12.93 Setting up gcc (4:14.2.0-1) ...
+13:49:45  #6 12.94 Processing triggers for libc-bin (2.41-12+deb13u3) ...
+13:49:46  #6 DONE 13.4s
+13:49:46  
+13:49:46  #8 [builder 3/6] WORKDIR /build
+13:49:46  #8 DONE 0.0s
+13:49:46  
+13:49:46  #9 [builder 4/6] RUN pip install --upgrade pip --no-cache-dir
+13:49:48  #9 ...
+13:49:48  
+13:49:48  #10 [stage-1 3/8] RUN pip install --no-cache-dir --upgrade pip
+13:49:48  #10 3.254 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (25.0.1)
+13:49:48  #10 3.381 Collecting pip
+13:49:48  #10 3.470   Downloading pip-26.1.1-py3-none-any.whl.metadata (4.6 kB)
+13:49:48  #10 3.489 Downloading pip-26.1.1-py3-none-any.whl (1.8 MB)
+13:49:48  #10 3.718    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 9.2 MB/s eta 0:00:00
+13:49:48  #10 3.741 Installing collected packages: pip
+13:49:48  #10 3.741   Attempting uninstall: pip
+13:49:48  #10 3.746     Found existing installation: pip 25.0.1
+13:49:48  #10 3.866     Uninstalling pip-25.0.1:
+13:49:48  #10 4.107       Successfully uninstalled pip-25.0.1
+13:49:48  #10 5.849 Successfully installed pip-26.1.1
+13:49:48  #10 5.850 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+13:49:48  #10 DONE 6.2s
+13:49:48  
+13:49:48  #11 [stage-1 4/8] RUN groupadd -r app && useradd -r -g app app
+13:49:48  #11 DONE 0.3s
+13:49:48  
+13:49:48  #9 [builder 4/6] RUN pip install --upgrade pip --no-cache-dir
+13:49:48  #9 ...
+13:49:48  
+13:49:48  #12 [stage-1 5/8] WORKDIR /app
+13:49:48  #12 DONE 0.1s
+13:49:48  
+13:49:48  #9 [builder 4/6] RUN pip install --upgrade pip --no-cache-dir
+13:49:48  #9 3.018 Requirement already satisfied: pip in /usr/local/lib/python3.12/site-packages (25.0.1)
+13:49:49  #9 3.125 Collecting pip
+13:49:49  #9 3.187   Downloading pip-26.1.1-py3-none-any.whl.metadata (4.6 kB)
+13:49:49  #9 3.206 Downloading pip-26.1.1-py3-none-any.whl (1.8 MB)
+13:49:49  #9 3.323    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 21.8 MB/s eta 0:00:00
+13:49:49  #9 3.349 Installing collected packages: pip
+13:49:49  #9 3.349   Attempting uninstall: pip
+13:49:49  #9 3.352     Found existing installation: pip 25.0.1
+13:49:49  #9 3.395     Uninstalling pip-25.0.1:
+13:49:49  #9 3.535       Successfully uninstalled pip-25.0.1
+13:49:50  #9 4.559 Successfully installed pip-26.1.1
+13:49:50  #9 4.559 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+13:49:50  #9 DONE 4.8s
+13:49:51  
+13:49:51  #13 [builder 5/6] COPY requirements.txt ./
+13:49:51  #13 DONE 0.0s
+13:49:51  
+13:49:51  #14 [builder 6/6] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+13:49:51  #14 0.739 Collecting fastapi==0.115.6 (from -r requirements.txt (line 1))
+13:49:51  #14 0.794   Downloading fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+13:49:51  #14 0.834 Collecting uvicorn==0.34.0 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:51  #14 0.845   Downloading uvicorn-0.34.0-py3-none-any.whl.metadata (6.5 kB)
+13:49:51  #14 0.872 Collecting httpx==0.28.1 (from -r requirements.txt (line 3))
+13:49:51  #14 0.883   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+13:49:51  #14 1.046 Collecting pydantic==2.10.3 (from -r requirements.txt (line 4))
+13:49:51  #14 1.063   Downloading pydantic-2.10.3-py3-none-any.whl.metadata (172 kB)
+13:49:51  #14 1.141 Collecting openai==1.59.6 (from -r requirements.txt (line 5))
+13:49:51  #14 1.156   Downloading openai-1.59.6-py3-none-any.whl.metadata (27 kB)
+13:49:52  #14 1.182 Collecting beautifulsoup4==4.12.3 (from -r requirements.txt (line 6))
+13:49:52  #14 1.193   Downloading beautifulsoup4-4.12.3-py3-none-any.whl.metadata (3.8 kB)
+13:49:52  #14 1.239 Collecting playwright==1.49.1 (from -r requirements.txt (line 7))
+13:49:52  #14 1.253   Downloading playwright-1.49.1-py3-none-manylinux1_x86_64.whl.metadata (3.5 kB)
+13:49:52  #14 1.285 Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+13:49:52  #14 1.296   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+13:49:52  #14 1.322 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.6->-r requirements.txt (line 1))
+13:49:52  #14 1.334   Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+13:49:52  #14 1.353 Collecting annotated-types>=0.6.0 (from pydantic==2.10.3->-r requirements.txt (line 4))
+13:49:52  #14 1.365   Downloading annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
+13:49:52  #14 2.173 Collecting pydantic-core==2.27.1 (from pydantic==2.10.3->-r requirements.txt (line 4))
+13:49:52  #14 2.190   Downloading pydantic_core-2.27.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+13:49:52  #14 2.218 Collecting click>=7.0 (from uvicorn==0.34.0->uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:52  #14 2.229   Downloading click-8.4.1-py3-none-any.whl.metadata (2.6 kB)
+13:49:52  #14 2.248 Collecting h11>=0.8 (from uvicorn==0.34.0->uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:52  #14 2.260   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+13:49:52  #14 2.288 Collecting anyio (from httpx==0.28.1->-r requirements.txt (line 3))
+13:49:53  #14 2.301   Downloading anyio-4.13.0-py3-none-any.whl.metadata (4.5 kB)
+13:49:53  #14 2.329 Collecting certifi (from httpx==0.28.1->-r requirements.txt (line 3))
+13:49:53  #14 2.340   Downloading certifi-2026.5.20-py3-none-any.whl.metadata (2.5 kB)
+13:49:53  #14 2.365 Collecting httpcore==1.* (from httpx==0.28.1->-r requirements.txt (line 3))
+13:49:53  #14 2.376   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+13:49:53  #14 2.401 Collecting idna (from httpx==0.28.1->-r requirements.txt (line 3))
+13:49:53  #14 2.412   Downloading idna-3.17-py3-none-any.whl.metadata (6.4 kB)
+13:49:53  #14 2.434 Collecting distro<2,>=1.7.0 (from openai==1.59.6->-r requirements.txt (line 5))
+13:49:53  #14 2.445   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+13:49:53  #14 2.546 Collecting jiter<1,>=0.4.0 (from openai==1.59.6->-r requirements.txt (line 5))
+13:49:53  #14 2.559   Downloading jiter-0.15.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.2 kB)
+13:49:53  #14 2.580 Collecting sniffio (from openai==1.59.6->-r requirements.txt (line 5))
+13:49:53  #14 2.592   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+13:49:53  #14 2.632 Collecting tqdm>4 (from openai==1.59.6->-r requirements.txt (line 5))
+13:49:53  #14 2.643   Downloading tqdm-4.67.3-py3-none-any.whl.metadata (57 kB)
+13:49:53  #14 2.677 Collecting soupsieve>1.2 (from beautifulsoup4==4.12.3->-r requirements.txt (line 6))
+13:49:53  #14 2.688   Downloading soupsieve-2.8.4-py3-none-any.whl.metadata (4.6 kB)
+13:49:53  #14 2.848 Collecting greenlet==3.1.1 (from playwright==1.49.1->-r requirements.txt (line 7))
+13:49:53  #14 2.860   Downloading greenlet-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+13:49:53  #14 2.883 Collecting pyee==12.0.0 (from playwright==1.49.1->-r requirements.txt (line 7))
+13:49:53  #14 2.896   Downloading pyee-12.0.0-py3-none-any.whl.metadata (2.8 kB)
+13:49:53  #14 2.944 Collecting httptools>=0.6.3 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:53  #14 2.956   Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+13:49:53  #14 2.982 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:53  #14 2.994   Downloading python_dotenv-1.2.2-py3-none-any.whl.metadata (27 kB)
+13:49:53  #14 3.046 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:53  #14 3.060   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+13:49:54  #14 3.114 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:54  #14 3.126   Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+13:49:54  #14 3.218 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:54  #14 3.229   Downloading watchfiles-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+13:49:54  #14 3.327 Collecting websockets>=10.4 (from uvicorn[standard]==0.34.0->-r requirements.txt (line 2))
+13:49:54  #14 3.338   Downloading websockets-16.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+13:49:54  #14 3.370 Downloading fastapi-0.115.6-py3-none-any.whl (94 kB)
+13:49:54  #14 3.382 Downloading pydantic-2.10.3-py3-none-any.whl (456 kB)
+13:49:54  #14 3.411 Downloading uvicorn-0.34.0-py3-none-any.whl (62 kB)
+13:49:54  #14 3.422 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+13:49:54  #14 3.435 Downloading openai-1.59.6-py3-none-any.whl (454 kB)
+13:49:54  #14 3.456 Downloading beautifulsoup4-4.12.3-py3-none-any.whl (147 kB)
+13:49:54  #14 3.470 Downloading playwright-1.49.1-py3-none-manylinux1_x86_64.whl (44.2 MB)
+13:49:54  #14 3.641    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.2/44.2 MB 262.9 MB/s  0:00:00
+13:49:54  #14 3.653 Downloading greenlet-3.1.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (613 kB)
+13:49:54  #14 3.657    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.1/613.1 kB 182.7 MB/s  0:00:00
+13:49:54  #14 3.669 Downloading pydantic_core-2.27.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.2 MB)
+13:49:54  #14 3.676    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 584.1 MB/s  0:00:00
+13:49:54  #14 3.687 Downloading pyee-12.0.0-py3-none-any.whl (14 kB)
+13:49:54  #14 3.698 Downloading anyio-4.13.0-py3-none-any.whl (114 kB)
+13:49:54  #14 3.709 Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+13:49:54  #14 3.720 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+13:49:54  #14 3.732 Downloading jiter-0.15.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (346 kB)
+13:49:54  #14 3.744 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+13:49:54  #14 3.755 Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+13:49:54  #14 3.766 Downloading annotated_types-0.7.0-py3-none-any.whl (13 kB)
+13:49:54  #14 3.778 Downloading click-8.4.1-py3-none-any.whl (116 kB)
+13:49:54  #14 3.790 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+13:49:54  #14 3.803 Downloading httptools-0.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (523 kB)
+13:49:54  #14 3.814 Downloading idna-3.17-py3-none-any.whl (65 kB)
+13:49:54  #14 3.826 Downloading python_dotenv-1.2.2-py3-none-any.whl (22 kB)
+13:49:54  #14 3.838 Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+13:49:54  #14 3.841    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 733.6 MB/s  0:00:00
+13:49:54  #14 3.854 Downloading soupsieve-2.8.4-py3-none-any.whl (37 kB)
+13:49:54  #14 3.865 Downloading tqdm-4.67.3-py3-none-any.whl (78 kB)
+13:49:54  #14 3.877 Downloading uvloop-0.22.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.4 MB)
+13:49:54  #14 3.887    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 594.4 MB/s  0:00:00
+13:49:54  #14 3.899 Downloading watchfiles-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (456 kB)
+13:49:54  #14 3.911 Downloading websockets-16.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (184 kB)
+13:49:54  #14 3.922 Downloading certifi-2026.5.20-py3-none-any.whl (134 kB)
+13:49:54  #14 3.934 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+13:49:55  #14 4.227 Installing collected packages: websockets, uvloop, typing-extensions, tqdm, soupsieve, sniffio, pyyaml, python-dotenv, jiter, idna, httptools, h11, greenlet, distro, click, certifi, annotated-types, uvicorn, pyee, pydantic-core, httpcore, beautifulsoup4, anyio, watchfiles, starlette, pydantic, playwright, httpx, openai, fastapi
+13:49:58  #14 7.341 
+13:49:58  #14 7.344 Successfully installed annotated-types-0.7.0 anyio-4.13.0 beautifulsoup4-4.12.3 certifi-2026.5.20 click-8.4.1 distro-1.9.0 fastapi-0.115.6 greenlet-3.1.1 h11-0.16.0 httpcore-1.0.9 httptools-0.8.0 httpx-0.28.1 idna-3.17 jiter-0.15.0 openai-1.59.6 playwright-1.49.1 pydantic-2.10.3 pydantic-core-2.27.1 pyee-12.0.0 python-dotenv-1.2.2 pyyaml-6.0.3 sniffio-1.3.1 soupsieve-2.8.4 starlette-0.41.3 tqdm-4.67.3 typing-extensions-4.15.0 uvicorn-0.34.0 uvloop-0.22.1 watchfiles-1.2.0 websockets-16.0
+13:49:58  #14 7.345 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+13:49:58  #14 DONE 8.0s
+13:49:59  
+13:49:59  #15 [stage-1 6/8] COPY --from=builder /install /usr/local
+13:50:00  #15 DONE 1.0s
+13:50:01  
+13:50:01  #16 [stage-1 7/8] COPY . .
+13:50:01  #16 DONE 0.1s
+13:50:01  
+13:50:01  #17 [stage-1 8/8] RUN playwright install chromium --with-deps
+13:50:01  #17 0.513 BEWARE: your OS is not officially supported by Playwright; installing dependencies for ubuntu20.04-x64 as a fallback.
+13:50:01  #17 0.514 Installing dependencies...
+13:50:01  #17 0.591 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+13:50:01  #17 0.621 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+13:50:01  #17 0.630 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+13:50:01  #17 0.647 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9671 kB]
+13:50:01  #17 0.772 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [5412 B]
+13:50:01  #17 0.774 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [180 kB]
+13:50:02  #17 1.716 Fetched 10.1 MB in 1s (8663 kB/s)
+13:50:03  #17 1.716 Reading package lists...
+13:50:03  #17 2.385 Reading package lists...
+13:50:03  #17 3.024 Building dependency tree...
+13:50:04  #17 3.152 Reading state information...
+13:50:04  #17 3.168 Package ttf-ubuntu-font-family is not available, but is referred to by another package.
+13:50:04  #17 3.168 This may mean that the package is missing, has been obsoleted, or
+13:50:04  #17 3.168 is only available from another source
+13:50:04  #17 3.168 
+13:50:04  #17 3.168 Package ttf-unifont is not available, but is referred to by another package.
+13:50:04  #17 3.168 This may mean that the package is missing, has been obsoleted, or
+13:50:04  #17 3.168 is only available from another source
+13:50:04  #17 3.168 However the following packages replace it:
+13:50:04  #17 3.168   fonts-unifont
+13:50:04  #17 3.168 
+13:50:04  #17 3.170 E: Package 'ttf-unifont' has no installation candidate
+13:50:04  #17 3.170 E: Package 'ttf-ubuntu-font-family' has no installation candidate
+13:50:04  #17 3.172 Failed to install browsers
+13:50:04  #17 3.172 Error: Installation process exited with code: 100
+13:50:04  #17 ERROR: process "/bin/sh -c playwright install chromium --with-deps" did not complete successfully: exit code: 1
+13:50:04  ------
+13:50:04   > [stage-1 8/8] RUN playwright install chromium --with-deps:
+13:50:04  3.168 Package ttf-unifont is not available, but is referred to by another package.
+13:50:04  3.168 This may mean that the package is missing, has been obsoleted, or
+13:50:04  3.168 is only available from another source
+13:50:04  3.168 However the following packages replace it:
+13:50:04  3.168   fonts-unifont
+13:50:04  3.168 
+13:50:04  3.170 E: Package 'ttf-unifont' has no installation candidate
+13:50:04  3.170 E: Package 'ttf-ubuntu-font-family' has no installation candidate
+13:50:04  3.172 Failed to install browsers
+13:50:04  3.172 Error: Installation process exited with code: 100
+13:50:04  ------
+13:50:04  Dockerfile:19
+13:50:04  --------------------
+13:50:04    17 |     COPY --from=builder /install /usr/local
+13:50:04    18 |     COPY . .
+13:50:04    19 | >>> RUN playwright install chromium --with-deps
+13:50:04    20 |     ENV PYTHONUNBUFFERED=1
+13:50:04    21 |     ENV ROOT_PATH="/sub-oreilly-access-site-crawler"
+13:50:04  --------------------
+13:50:04  ERROR: failed to build: failed to solve: process "/bin/sh -c playwright install chromium --with-deps" did not complete successfully: exit code: 1

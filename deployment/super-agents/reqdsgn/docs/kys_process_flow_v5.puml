@@ -1,0 +1,323 @@
+@startuml KYS_Process_Flow_v5
+
+skinparam backgroundColor #FEFEFE
+skinparam roundcorner 8
+skinparam activityBackgroundColor #FFFFFF
+skinparam activityBorderColor #999999
+
+title **KYS (Know Your Supplier) - End-to-End Process Flow v5**\n**KYS AI Assistant - Chat-Driven Orchestration**\n**Human-on-Exception Model | Agentic AI Architecture**
+
+start
+
+:KYS AI Assistant\nreceives request via chat;
+note right
+  Example: "Open a KYS for
+  Global Tech Solutions SRL,
+  Romania BU, EUR 120,000"
+end note
+
+partition "**AGENT 1 - Work Allocation & Request Intake**\n[Agentic AI] 13 min" #E8F5E9 {
+  :Create case in Sourcing Hub\n(e.g., KYS-2026-0214);OAI
+  :Triage for risk level;
+  :Set case type, DD level, SLA;
+  note right
+    Read: Sourcing Hub, CREW
+    Write: SharePoint, Excel
+    Agentic AI: Autonomous routing
+    + workload balancing
+  end note
+  :Assign to analyst;
+}
+
+partition "**AGENT 2 - Preliminary Checks & Triage**\n[Agentic AI + ML] 27 min" #E3F2FD {
+  :Company Identification Check\n**[Agentic AI + ML]**;
+  note right
+    Agent autonomously resolves
+    entities + interprets
+    inconsistent docs
+    Read: Sourcing Hub
+    Write: Infogreffe
+  end note
+
+  :Mandatory Checks\n(BU/SU, Amount, TPIGN)\n**[Deterministic + ML]**;
+  note right
+    Rules engine + ML classification
+    Read: Sourcing Hub
+    Write: Infogreffe
+  end note
+
+  if (Company Active?) then (yes)
+    :Check for Previous KYS\n**[Agentic AI]**;
+    note right
+      Agent validates relevance by
+      country risk + expiry
+      Read/Write: Sourcing Hub
+    end note
+
+    :Duplication check;
+    if (Duplicate?) then (yes)
+      #FFCDD2:STOP KYS\n(Duplicate found);
+      stop
+    else (no)
+      :Decision SDD vs EDD\n**[Agentic AI]**;
+      note right
+        Agent decision models:
+        AOP < 200K -> SDD
+        AOP >= 200K -> EDD
+        High/TPIGN -> EDD
+        PEP found -> EDD
+        Read: Sourcing Hub
+        Write: Classification +
+        Audit Trail
+      end note
+    endif
+  else (Inactive / Liquidated)
+    #FFCDD2:STOP KYS\n(Company not active);
+    stop
+  endif
+
+  if (Data mismatch?) then (yes)
+    :Flag for Outreach;
+  endif
+}
+
+partition "**AGENT 3 - Data & Document Collection**\n[Agentic AI + Deterministic] 27 min" #FFF3E0 {
+  :Proof of Existence Collection\n**[Deterministic]**;
+  note right
+    Read: Infogreffe, D&B
+    Deterministic retrieval
+    from known sources
+  end note
+
+  if (Supplier country?) then (French)
+    :Download from Infogreffe;
+    :Access Ellipro / Provigis;
+  else (Non-French)
+    :FR vs Non-FR Routing\n**[Agentic AI]**;
+    note right
+      Agent chooses workflow path
+      Read: Sourcing Hub, INPI, D&B
+      Write: D&B
+    end note
+    :Execute country-specific\ncollection steps;
+  endif
+
+  :Regulation Proof / Listing /\nEthical Framework\n**[Agentic AI]**;
+  note right
+    Agent reads, summarizes
+    regulatory content; flags
+    risk signals autonomously
+    Read: Regulatory Sites,
+    Stock Exchange
+    Write: Structured Findings
+    into Risk File
+  end note
+
+  :Query Power BI\n(financial data);
+
+  if (DD Level?) then (EDD)
+    :Collect UBO data\n(INPI / D&B);
+  endif
+
+  if (All info collected?) then (yes)
+  else (no)
+    :Flag for Outreach\n(missing data);
+  endif
+}
+
+partition "**AGENT 4 - Outreach & Evidence Gathering**\n[Agentic AI + RPA] 25 min" #FCE4EC {
+  note
+    **Outreach can be triggered
+    from ANY agent (2-7)**
+    Read: Sourcing Hub, Outlook
+    Write: CREW Status, Supplier Email
+  end note
+
+  :Generate outreach request\n**[Agentic AI]** drafts communication;
+  :Send via CREW / Email\n**[RPA]** triggers workflow;
+  :Schedule follow-ups\n**[RPA]** manages reminders;
+  :Monitor for response;
+
+  if (Response?) then (Complete)
+    :Agent interprets supplier\nresponse/documents;
+    :Resume processing;
+  else if (Response?) then (Incomplete)
+    :Request remaining info;
+  else (No response)
+    :Follow-up sequence\n(every 7 days, max 4);
+
+    if (All follow-ups sent?) then (yes)
+      if (Active contract?) then (no)
+        #FFCDD2:Cancel KYS\nNotify requester;
+        stop
+      else (yes)
+        :Send final follow-up;
+      endif
+    endif
+  endif
+}
+
+partition "**AGENT 5 - Data & Document Analysis**\n[Agentic AI + ML] 80 min" #F3E5F5 {
+  :Company Data & Document Analysis\n**[Agentic AI]**;
+  note right
+    Agent autonomously parses
+    PDFs, incorporation docs,
+    registry evidence
+    Read: Power BI
+    **Shows confidence scores**
+  end note
+
+  :Legal Representative ID\n**[Agentic AI + ML]**;
+  note right
+    Agent performs relationship
+    mapping and recursion
+    Read: Ellipro, Registries
+    Write: Ownership Tree
+    into Case File
+  end note
+
+  :Turnover & Dependency Checks\n**[Agentic AI]**;
+  note right
+    Agent highlights abnormal
+    dependency risk patterns
+    Read: Provigis
+    Write: Risk Metrics
+  end note
+
+  if (DD Level?) then (EDD)
+    :UBO Identification\n**[Agentic AI + ML]**;
+    note right
+      Agent extracts owners from
+      docs, validates against
+      registries using ML
+      Read: D&B
+      Write: UBO Results
+      into Risk File
+    end note
+
+    if (Ownership complete?) then (no)
+      #FFF9C4:Flag unresolved ownership\nfor human review;
+    endif
+  endif
+}
+
+partition "**AGENT 6 - Screening, Mitigation & Exception Handling**\n[Agentic AI + ML] 83 min" #FFEBEE {
+  :CSR Exclusion Check;
+
+  if (CSR excluded?) then (yes)
+    :Ask requester for decision;
+    if (Continue?) then (no)
+      #FFCDD2:STOP KYS\n(CSR exclusion);
+      stop
+    endif
+  endif
+
+  :Screening (Sanctions, CSR, PEP, NN)\n**[Agentic AI + ML]**;
+  note right
+    Agent matches sanctions/PEP,
+    reads & summarizes adverse
+    media articles autonomously
+    Read: Dow Jones, CSR Lists
+    Write: Screening Summary
+  end note
+
+  if (Sanctions hit?) then (yes)
+    #E1BEE7:Escalate to Compliance\n**[Human-on-Exception]**;
+    note right
+      Sofia (Compliance Reviewer)
+      reviews and approves/rejects
+    end note
+  endif
+
+  if (EDD required?) then (yes)
+    :PEP Screening\n(Dow Jones - LRs, UBOs);
+  endif
+
+  if (NN required?) then (yes)
+    :NN & E&S Materiality Decisions\n**[Agentic AI]**;
+    note right
+      Agent applies thresholds,
+      provides reasoning narrative
+      for compliance review
+      Read: Screening Outputs,
+      SG Materiality Rules
+      Write: Escalation Workflow
+    end note
+    :Requester materiality decision;
+  endif
+
+  :E&S Screening\n(Dow Jones - Entity);
+}
+
+partition "**AGENT 7 - Risk Calculation, Reporting & Closure**\n[Agentic AI + RPA] 27 min" #E8EAF6 {
+  :Risk Calculation & SRSM Completion\n**[Agentic AI]**;
+  note right
+    Agent fills SRSM + uploads
+    Ensures scoring consistency
+    + anomaly detection
+    Read: Sourcing Hub
+    Write: SRSM Excel,
+    SH Risk Rating
+  end note
+
+  :Calculate risk score;
+  note right
+    Risk Ratings:
+    Green / Amber / Red / Critical
+    Shows key factors
+  end note
+
+  #E1BEE7:Compliance Review\n**[Human-on-Exception]**;
+  note right
+    Sofia (Compliance Reviewer)
+    signs off on risk report
+    Validates materiality decisions
+  end note
+
+  :Supplier Profile Update +\nNotifications\n**[RPA]**;
+  note right
+    Deterministic automation
+    Read: Sourcing Hub, Outlook
+    Write: System updates
+  end note
+
+  :Upload KYS proofs & SRSM\nto Sourcing Hub;
+
+  if (Source is CREW?) then (yes)
+    :Update risk rating in CREW;
+    :Set status Completed in CREW;
+  endif
+
+  :Mark report valid for 2 years;
+  :Send completion notification;
+}
+
+#A5D6A7:KYS Assessment Complete\nAudit bundle exported;
+
+stop
+
+legend right
+  |= Color |= Agent |= Duration |
+  | <#E8F5E9> | Agent 1: Work Allocation | 13 min |
+  | <#E3F2FD> | Agent 2: Preliminary Checks | 27 min |
+  | <#FFF3E0> | Agent 3: Data Collection | 27 min |
+  | <#FCE4EC> | Agent 4: Outreach | 25 min |
+  | <#F3E5F5> | Agent 5: Document Analysis | 80 min |
+  | <#FFEBEE> | Agent 6: Screening | 83 min |
+  | <#E8EAF6> | Agent 7: Risk Calculation | 27 min |
+  | <#FFCDD2> | Process Stop | |
+  | <#E1BEE7> | Human-on-Exception | |
+  | <#FFF9C4> | Human Review Flag | |
+
+  |= AI Enabler |= Technology |
+  | Agentic AI | Autonomous reasoning, planning, tool use (LangGraph) |
+  | ML | Machine learning models, classification, entity resolution |
+  | RPA | Deterministic automation, workflow triggers |
+  | Deterministic | Rule-based retrieval, known patterns |
+
+  **Current: 255 min | Target: <100 min**
+  **Automation Rate Target: 65-72%**
+  **Systems of Record: SH, CREW, Excel**
+endlegend
+
+@enduml

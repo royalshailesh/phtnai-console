@@ -1,0 +1,24 @@
+kind = "api"
+previewPath = "/api"
+title = "PHTN.AI BFF"
+version = "1.0.0"
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 8080
+name = "PHTN.AI BFF"
+paths = ["/api"]
+
+[services.development]
+run = "python3 -m uvicorn main:app --host 0.0.0.0 --port 8080 --app-dir artifacts/api-server"
+
+[services.production]
+
+[services.production.run]
+args = ["python3", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080", "--app-dir", "artifacts/api-server"]
+
+[services.production.run.env]
+PORT = "8080"
+
+[services.production.health.startup]
+path = "/api/healthz"

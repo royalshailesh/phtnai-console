@@ -1,0 +1,320 @@
+@startuml KYS_Process_Flow_v3
+
+skinparam backgroundColor #FEFEFE
+skinparam roundcorner 8
+skinparam activityBackgroundColor #FFFFFF
+skinparam activityBorderColor #999999
+
+title **KYS (Know Your Supplier) - End-to-End Process Flow v3**\n**KYS AI Assistant - Chat-Driven Orchestration**\n**Human-on-Exception Model | Agent-Based Architecture**
+
+start
+
+:KYS AI Assistant\nreceives request via chat;
+note right
+  Example: "Open a KYS for
+  Global Tech Solutions SRL,
+  Romania BU, EUR 120,000"
+end note
+
+partition "**AGENT 1 - Work Allocation & Request Intake**\n[AI] 13 min" #E8F5E9 {
+  :Create case in Sourcing Hub\n(e.g., KYS-2026-0214);OAI
+  :Triage for risk level;
+  :Set case type, DD level, SLA;
+  note right
+    Read: Sourcing Hub, CREW
+    Write: SharePoint, Excel
+    AI: Routing + workload balancing
+  end note
+  :Assign to analyst;
+}
+
+partition "**AGENT 2 - Preliminary Checks & Triage**\n[AI/ML + GenAI, RPA + AI] 27 min" #E3F2FD {
+  :Company Identification Check\n**[AI/ML + GenAI]**;
+  note right
+    Entity resolution +
+    interpret inconsistent docs
+    Read: Sourcing Hub
+    Write: Infogreffe
+  end note
+
+  :Mandatory Checks\n(BU/SU, Amount, TPIGN)\n**[RPA + AI]**;
+  note right
+    Rules engine + deterministic
+    Read: Sourcing Hub
+    Write: Infogreffe
+  end note
+
+  if (Company Active?) then (yes)
+    :Check for Previous KYS\n**[AI]**;
+    note right
+      Validates relevance by
+      country risk + expiry
+      Read/Write: Sourcing Hub
+    end note
+
+    :Duplication check;
+    if (Duplicate?) then (yes)
+      #FFCDD2:STOP KYS\n(Duplicate found);
+      stop
+    else (no)
+      :Decision SDD vs EDD\n**[AI]**;
+      note right
+        AI decision models:
+        AOP < 200K -> SDD
+        AOP >= 200K -> EDD
+        High/TPIGN -> EDD
+        PEP found -> EDD
+        Read: Sourcing Hub
+        Write: Classification +
+        Audit Trail
+      end note
+    endif
+  else (Inactive / Liquidated)
+    #FFCDD2:STOP KYS\n(Company not active);
+    stop
+  endif
+
+  if (Data mismatch?) then (yes)
+    :Flag for Outreach;
+  endif
+}
+
+partition "**AGENT 3 - Data & Document Collection**\n[Deterministic, GenAI + AI] 27 min" #FFF3E0 {
+  :Proof of Existence Collection\n**[Deterministic]**;
+  note right
+    Read: Infogreffe, D&B
+    Deterministic retrieval
+    from known sources
+  end note
+
+  if (Supplier country?) then (French)
+    :Download from Infogreffe;
+    :Access Ellipro / Provigis;
+  else (Non-French)
+    :FR vs Non-FR Routing\n**[AI]**;
+    note right
+      AI chooses workflow path
+      Read: Sourcing Hub, INPI, D&B
+      Write: D&B
+    end note
+    :Execute country-specific\ncollection steps;
+  endif
+
+  :Regulation Proof / Listing /\nEthical Framework\n**[GenAI + AI]**;
+  note right
+    Read/summarize regulatory
+    content; AI flags risk signals
+    Read: Regulatory Sites,
+    Stock Exchange
+    Write: Structured Findings
+    into Risk File
+  end note
+
+  :Query Power BI\n(financial data);
+
+  if (DD Level?) then (EDD)
+    :Collect UBO data\n(INPI / D&B);
+  endif
+
+  if (All info collected?) then (yes)
+  else (no)
+    :Flag for Outreach\n(missing data);
+  endif
+}
+
+partition "**AGENT 4 - Outreach & Evidence Gathering**\n[GenAI + RPA] 25 min" #FCE4EC {
+  note
+    **Outreach can be triggered
+    from ANY agent (2-7)**
+    Read: Sourcing Hub, Outlook
+    Write: CREW Status, Supplier Email
+  end note
+
+  :Generate outreach request\n**[GenAI]** creates communication;
+  :Send via CREW / Email\n**[RPA]** triggers workflow;
+  :Schedule follow-ups\n**[RPA]** manages reminders;
+  :Monitor for response;
+
+  if (Response?) then (Complete)
+    :GenAI interprets supplier\nresponse/documents;
+    :Resume processing;
+  else if (Response?) then (Incomplete)
+    :Request remaining info;
+  else (No response)
+    :Follow-up sequence\n(every 7 days, max 4);
+
+    if (All follow-ups sent?) then (yes)
+      if (Active contract?) then (no)
+        #FFCDD2:Cancel KYS\nNotify requester;
+        stop
+      else (yes)
+        :Send final follow-up;
+      endif
+    endif
+  endif
+}
+
+partition "**AGENT 5 - Data & Document Analysis**\n[GenAI, AI] 80 min" #F3E5F5 {
+  :Company Data & Document Analysis\n**[GenAI]**;
+  note right
+    Understanding PDFs,
+    incorporation docs,
+    registry evidence
+    Read: Power BI
+    **Shows confidence scores**
+  end note
+
+  :Legal Representative ID\n**[AI]**;
+  note right
+    Relationship mapping
+    and recursion
+    Read: Ellipro, Registries
+    Write: Ownership Tree
+    into Case File
+  end note
+
+  :Turnover & Dependency Checks\n**[AI]**;
+  note right
+    Highlights abnormal
+    dependency risk patterns
+    Read: Provigis
+    Write: Risk Metrics
+  end note
+
+  if (DD Level?) then (EDD)
+    :UBO Identification\n**[AI + GenAI]**;
+    note right
+      Extracts owners from docs,
+      validates against registries
+      Read: D&B
+      Write: UBO Results
+      into Risk File
+    end note
+
+    if (Ownership complete?) then (no)
+      #FFF9C4:Flag unresolved ownership\nfor human review;
+    endif
+  endif
+}
+
+partition "**AGENT 6 - Screening, Mitigation & Exception Handling**\n[AI + GenAI] 83 min" #FFEBEE {
+  :CSR Exclusion Check;
+
+  if (CSR excluded?) then (yes)
+    :Ask requester for decision;
+    if (Continue?) then (no)
+      #FFCDD2:STOP KYS\n(CSR exclusion);
+      stop
+    endif
+  endif
+
+  :Screening (Sanctions, CSR, PEP, NN)\n**[AI + GenAI]**;
+  note right
+    Matches sanctions/PEP
+    GenAI reads & summarizes
+    adverse media articles
+    Read: Dow Jones, CSR Lists
+    Write: Screening Summary
+  end note
+
+  if (Sanctions hit?) then (yes)
+    #E1BEE7:Escalate to Compliance\n**[Human-on-Exception]**;
+    note right
+      Sofia (Compliance Reviewer)
+      reviews and approves/rejects
+    end note
+  endif
+
+  if (EDD required?) then (yes)
+    :PEP Screening\n(Dow Jones - LRs, UBOs);
+  endif
+
+  if (NN required?) then (yes)
+    :NN & E&S Materiality Decisions\n**[AI + GenAI]**;
+    note right
+      Applies thresholds, provides
+      reasoning narrative for
+      compliance review
+      Read: Screening Outputs,
+      SG Materiality Rules
+      Write: Escalation Workflow
+    end note
+    :Requester materiality decision;
+  endif
+
+  :E&S Screening\n(Dow Jones - Entity);
+}
+
+partition "**AGENT 7 - Risk Calculation, Reporting & Closure**\n[AI, RPA] 27 min" #E8EAF6 {
+  :Risk Calculation & SRSM Completion\n**[AI]**;
+  note right
+    Fills SRSM + uploads
+    Ensures scoring consistency
+    + anomaly detection
+    Read: Sourcing Hub
+    Write: SRSM Excel,
+    SH Risk Rating
+  end note
+
+  :Calculate risk score;
+  note right
+    Risk Ratings:
+    Green / Amber / Red / Critical
+    Shows key factors
+  end note
+
+  #E1BEE7:Compliance Review\n**[Human-on-Exception]**;
+  note right
+    Sofia (Compliance Reviewer)
+    signs off on risk report
+    Validates materiality decisions
+  end note
+
+  :Supplier Profile Update +\nNotifications\n**[RPA]**;
+  note right
+    Deterministic automation
+    Read: Sourcing Hub, Outlook
+    Write: System updates
+  end note
+
+  :Upload KYS proofs & SRSM\nto Sourcing Hub;
+
+  if (Source is CREW?) then (yes)
+    :Update risk rating in CREW;
+    :Set status Completed in CREW;
+  endif
+
+  :Mark report valid for 2 years;
+  :Send completion notification;
+}
+
+#A5D6A7:KYS Assessment Complete\nAudit bundle exported;
+
+stop
+
+legend right
+  |= Color |= Agent |= Duration |
+  | <#E8F5E9> | Agent 1: Work Allocation | 13 min |
+  | <#E3F2FD> | Agent 2: Preliminary Checks | 27 min |
+  | <#FFF3E0> | Agent 3: Data Collection | 27 min |
+  | <#FCE4EC> | Agent 4: Outreach | 25 min |
+  | <#F3E5F5> | Agent 5: Document Analysis | 80 min |
+  | <#FFEBEE> | Agent 6: Screening | 83 min |
+  | <#E8EAF6> | Agent 7: Risk Calculation | 27 min |
+  | <#FFCDD2> | Process Stop | |
+  | <#E1BEE7> | Human-on-Exception | |
+  | <#FFF9C4> | Human Review Flag | |
+
+  |= AI Enabler |= Technology |
+  | AI | ML models, classification |
+  | GenAI | LLM (document parsing) |
+  | RPA | Deterministic automation |
+  | AI/ML + GenAI | Combined ML + LLM |
+  | RPA + AI | Rules engine + ML |
+
+  **Current: 255 min | Target: <100 min**
+  **Automation Rate Target: 65-72%**
+  **Systems of Record: SH, CREW, Excel**
+endlegend
+
+@enduml

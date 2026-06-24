@@ -1,0 +1,22 @@
+{
+  "agent_type": "SUPER_AGENT",
+  "name": "PHTN.AI Super-Agent",
+  "version": "0.1.0",
+  "description": "Orchestrates per-product PHTN-SCHEMA workflows; JSON-RPCs each sub-agent in turn and streams structured events back to the BFF.",
+  "products": [
+    "accessibility",
+    "reqdsgn",
+    "prregression"
+  ],
+  "network": {
+    "endpoint": "http://0.0.0.0:7100"
+  },
+  "schema_loader": {
+    "root": "phtnai/schemas",
+    "filename": "PHTN-SCHEMA.json"
+  },
+  "sub_agent_loader": {
+    "root": "../",
+    "manifest_path": "phtnai/PHTN-AGENT.json"
+  }
+}

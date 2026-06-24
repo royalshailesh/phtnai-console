@@ -1,0 +1,125 @@
+
+Enable Azure Monitor for containers to view historical logs in Log Analytics.
+Search...
+Select a Pod
+31 item(s). Streaming logs
+02/06/2026, 14:01:26
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:26 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:31
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:31 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:31
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.3.23 - - [02/Jun/2026:08:31:31 +0000] "GET /oreilly-frontend/login HTTP/1.1" 200 1361 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" "10.224.0.216"
+02/06/2026, 14:01:32
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.3.23 - - [02/Jun/2026:08:31:32 +0000] "GET /oreilly-frontend/assets/index-BHf2tQK1.css HTTP/1.1" 200 141650 "https://az-dev.phtn.ai/oreilly-frontend/login" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" "10.224.0.216"
+02/06/2026, 14:01:32
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.3.23 - - [02/Jun/2026:08:31:32 +0000] "GET /oreilly-frontend/assets/index-BpfDRKjW.js HTTP/1.1" 200 641834 "https://az-dev.phtn.ai/oreilly-frontend/login" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" "10.224.0.216"
+02/06/2026, 14:01:33
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:33 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:33
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.3.23 - - [02/Jun/2026:08:31:33 +0000] "GET /oreilly-frontend/oreilly_logo.svg HTTP/1.1" 200 3352 "https://az-dev.phtn.ai/oreilly-frontend/login" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" "10.224.0.216"
+02/06/2026, 14:01:34
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.3.23 - - [02/Jun/2026:08:31:34 +0000] "GET /oreilly-frontend/oreilly_logo.svg HTTP/1.1" 200 3352 "https://az-dev.phtn.ai/oreilly-frontend/login" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" "10.224.0.216"
+02/06/2026, 14:01:36
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:36 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:41
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:41 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:43
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:43 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:46
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:46 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:51
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:51 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:53
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:53 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:01:56
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:31:56 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:01
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:01 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:03
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:03 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:06
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:06 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:11
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:11 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:13
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:13 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:16
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:16 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:21
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:21 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:23
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:23 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:26
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:26 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:31
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:31 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:33
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:33 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:33
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+2026/06/02 08:32:33 [error] 26#26: *358 upstream timed out (110: Operation timed out) while connecting to upstream, client: 10.224.3.23, server: _, request: "GET /oreilly-frontend/api/auth/me HTTP/1.1", upstream: "http://10.2.240.80:8080/api/auth/me", host: "az-dev.phtn.ai", referrer: "https://az-dev.phtn.ai/oreilly-frontend/login"
+02/06/2026, 14:02:33
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.3.23 - - [02/Jun/2026:08:32:33 +0000] "GET /oreilly-frontend/api/auth/me HTTP/1.1" 504 569 "https://az-dev.phtn.ai/oreilly-frontend/login" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" "10.224.0.216"
+02/06/2026, 14:02:36
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+10.224.2.239 - - [02/Jun/2026:08:32:36 +0000] "GET /oreilly-frontend/health HTTP/1.1" 200 2 "-" "kube-probe/1.33" "-"
+02/06/2026, 14:02:37
+oreilly-frontend-5f6975d47b-6wqd7
+cd31f4db73d09276cfc3b98763f1f75acf297257b05781e4ef03ad9c052db6c5
+2026/06/02 08:32:37 [error] 25#25: *357 upstream timed out (110: Operation timed out) while connecting to upstream, client: 10.224.3.23, server: _, request: "POST /oreilly-frontend/api/auth/login HTTP/1.1", upstream: "http://10.2.240.80:8080/api/auth/login", host: "az-dev.phtn.ai", referrer: "https://az-dev.phtn.ai/oreilly-frontend/login"

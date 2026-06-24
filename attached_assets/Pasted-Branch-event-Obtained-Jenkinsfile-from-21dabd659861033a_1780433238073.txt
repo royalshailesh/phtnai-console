@@ -1,0 +1,110 @@
+Branch event
+Obtained Jenkinsfile from 21dabd659861033a3bcabe1ec4403d6a142ab4aa
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Still waiting to schedule task
+‘Jenkins’ doesn’t have label ‘ephemeral’
+Running on azure-ephemeral-agent7ebb10 in /home/jenkins/workspace/reilly-accessibility-super-agent
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+01:59:39  Timeout set to expire in 1 hr 0 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] echo
+01:59:39  🔄 Checking out code from branch: oreilly-accessibility-super-agent
+[Pipeline] checkout
+01:59:39  The recommended git tool is: NONE
+01:59:40  using credential muthu-bitbucket-scopes
+01:59:40  Cloning the remote Git repository
+01:59:40  Using shallow clone with depth 1
+01:59:41  Cloning repository https://muthukumarsadhasivam@bitbucket.org/photonint/phtnai-agents.git
+01:59:41   > git init /home/jenkins/workspace/reilly-accessibility-super-agent # timeout=10
+01:59:41  Fetching upstream changes from https://muthukumarsadhasivam@bitbucket.org/photonint/phtnai-agents.git
+01:59:41   > git --version # timeout=10
+01:59:41   > git --version # 'git version 2.43.0'
+01:59:41  using GIT_ASKPASS to set credentials muthu-bitbucket-scopes
+01:59:41   > git fetch --tags --force --progress --depth=1 -- https://muthukumarsadhasivam@bitbucket.org/photonint/phtnai-agents.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+Pausing (shutting down)
+Resuming build at Wed Jun 03 02:00:22 IST 2026 after Jenkins restart
+Waiting for reconnection of azure-ephemeral-agent7ebb10 before proceeding with build
+02:00:32  Timeout set to expire in 59 min
+Ready to run at Wed Jun 03 02:00:32 IST 2026
+[Pipeline] error
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Environment Info)
+Stage "Environment Info" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Validate & Governance)
+Stage "Validate & Governance" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build Docker Image)
+Stage "Build Docker Image" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push to ACR)
+Stage "Push to ACR" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Update GitOps Helm Values)
+Stage "Update GitOps Helm Values" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+02:00:36  + git rev-parse --short HEAD
+02:00:36  fatal: Needed a single revision
+[Pipeline] }
+[Pipeline] // script
+Error when executing always post condition:
+Also:   org.jenkinsci.plugins.workflow.actions.ErrorAction$ErrorId: 47f241d9-24e9-44e9-96f3-82802efb36ea
+hudson.AbortException: script returned exit code 128
+	at PluginClassLoader for workflow-durable-task-step//org.jenkinsci.plugins.workflow.steps.durable_task.DurableTaskStep$Execution.handleExit(DurableTaskStep.java:689)
+	at PluginClassLoader for workflow-durable-task-step//org.jenkinsci.plugins.workflow.steps.durable_task.DurableTaskStep$Execution.check(DurableTaskStep.java:625)
+	at PluginClassLoader for workflow-durable-task-step//org.jenkinsci.plugins.workflow.steps.durable_task.DurableTaskStep$Execution.run(DurableTaskStep.java:566)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: Checkout failed: The Pipeline step `checkout` cannot be resumed after a controller restart. In Scripted syntax, you may wrap its containing `node` block within `retry(conditions: [nonresumable()], count: 2) {...}`, or, in Declarative syntax, use the `retries` option to an `agent` directive to allow the stage to be retried.
+[Bitbucket] Notifying commit build result
+[Bitbucket] Build result notified
+Finished: FAILURE

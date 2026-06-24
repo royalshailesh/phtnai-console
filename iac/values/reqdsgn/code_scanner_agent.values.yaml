@@ -1,0 +1,19 @@
+# Auto-generated from agents/reqdsgn/sub-agents/code_scanner_agent/phtnai/PHTN-AGENT.json — do not edit by hand.
+agent:
+  id: 'reqdsgn-code_scanner-001'
+  product: 'reqdsgn'
+  port: 7202
+
+env:
+  PHTNAI_PRODUCT: 'reqdsgn'
+  AGENT_ID: 'reqdsgn-code_scanner-001'
+  BFF_URL: "http://phtnai-bff.phtnai.svc.cluster.local"
+
+service:
+  port: 80
+  targetPort: 7202
+
+probes:
+  liveness:  { path: /healthz }
+  readiness: { path: /healthz }
+  startup:   { path: /healthz }

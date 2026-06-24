@@ -1,0 +1,205 @@
+
+Sanjaikanth Jayakandan
+
+last month
+Hi @Shailesh Kumar Singh  the above mentioned services were deployed on aks dev environment below you can find the deployment details : 
+
+
+
+Application
+
+url
+
+Pipeline Status
+
+Env Variables
+
+Deployment Status
+
+oreilly-frontend
+
+https://az-dev.phtn.ai/oreilly-frontend
+
+failed
+
+configured
+
+failed
+
+oreilly-backend
+
+https://az-dev.phtn.ai/oreilly-backend
+
+passed
+
+configured
+
+failed
+
+oreilly-accessibility-super-agent
+
+https://az-dev.phtn.ai/super-oreilly-access
+
+failed
+
+configured
+
+failed
+
+oreilly-prregression-super-agent
+
+https://az-dev.phtn.ai/super-oreilly-prregression
+
+failed
+
+configured
+
+failed
+
+oreilly-reqdsgn-super-agent
+
+https://az-dev.phtn.ai/super-oreilly-reqdsgn
+
+failed
+
+configured
+
+failed
+
+oreilly-accessibility-a11y-reporter - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-access-a11y-report
+
+failed
+
+configured
+
+failed
+
+oreilly-accessibility-site-auditor - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-access-site-auditor
+
+failed
+
+configured
+
+failed
+
+oreilly-accessibility-site-crawler - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-access-site-crawler
+
+failed
+
+configured
+
+failed
+
+oreilly-prregression-code-graph-builder - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-prreg-code-graph-builder
+
+failed
+
+configured
+
+failed
+
+oreilly-prregression-feature-graph-builder - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-prreg-feature-graph-builder
+
+failed
+
+configured
+
+failed
+
+oreilly-prregression-pr-diff-analyzer - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-prreg-pr-diff-analyzer
+
+failed
+
+configured
+
+failed
+
+oreilly-prregression-regression-selector - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-prregression-regression-selector
+
+failed
+
+configured
+
+failed
+
+oreilly-prregression-test-bank-builder - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-prreg-test-bank-builder
+
+failed
+
+configured
+
+failed
+
+oreilly-reqdsgn-automation-generator - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-reqdsgn-auto-generator
+
+failed
+
+configured
+
+failed
+
+oreilly-reqdsgn-code-scanner - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-reqdsgn-code-scanner
+
+failed
+
+configured
+
+failed
+
+oreilly-reqdsgn-design-generator - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-reqdsgn-design-generator
+
+failed
+
+configured
+
+failed
+
+oreilly-reqdsgn-gap-analyzer - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-reqdsgn-gap-analyzer
+
+failed
+
+configured
+
+failed
+
+oreilly-reqdsgn-requirements-generator - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-reqdsgn-reqmnts-generator 
+
+failed
+
+configured
+
+failed
+
+oreilly-reqdsgn-testcase-generator - Sub Agent
+
+https://az-dev.phtn.ai/sub-oreilly-reqdsgn-testcase-generator
+
+failed
+
+configured

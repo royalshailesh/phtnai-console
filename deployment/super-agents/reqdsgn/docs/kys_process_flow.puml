@@ -1,0 +1,191 @@
+@startuml KYS_Process_Flow
+
+skinparam backgroundColor #FEFEFE
+skinparam roundcorner 8
+skinparam activityBackgroundColor #FFFFFF
+skinparam activityBorderColor #999999
+
+title **KYS (Know Your Supplier) - End-to-End Process Flow**\n**Multi-Agent Hierarchical Orchestration**
+
+start
+
+partition "**STREAM 1 - Work Allocation Agent**" #E8F5E9 {
+  :Receive KYS Request\n(from CREW or Sourcing Hub);
+  :Extract & consolidate\nnew requests;
+  :Waterfall analysis\n& periodic reviews;
+  :Upload request stock\nto SharePoint;
+  :Assign request\nto analyst;
+}
+
+partition "**STREAM 2 - Preliminary Checks Agent**" #E3F2FD {
+  :Check company\nidentification data;
+  :Compare SH/CREW data\nwith Registry;
+
+  if (Info matching?) then (yes)
+    :Check company status;
+    if (Status?) then (Active)
+      :Duplication check;
+      if (Duplicate?) then (yes)
+        #FFCDD2:STOP KYS\n(Duplicate found);
+        stop
+      else (no)
+        :Determine DD level;
+        note right
+          AOP < 200K -> SDD
+          AOP >= 200K -> EDD
+          High/TPIGN -> EDD
+          PEP found -> EDD
+        end note
+      endif
+    else (Inactive / Liquidated)
+      #FFCDD2:STOP KYS\n(Company not active);
+      stop
+    endif
+  else (no)
+    :Flag for Outreach\n(data mismatch);
+  endif
+}
+
+partition "**STREAM 3 - Data Collection Agent**" #FFF3E0 {
+  if (Supplier country?) then (French)
+    :Download from Infogreffe;
+    :Access Ellipro / Provigis;
+  else (Non-French)
+    :Identify source\n(CRIO Matrix);
+    if (Paid source?) then (yes)
+      :Request via DDU Team\n(SharePoint);
+    else (no)
+      :Download from\nfree source;
+    endif
+  endif
+
+  :Query Power BI\n(financial data);
+
+  if (Financial activity?) then (yes)
+    :Check Regulator;
+  endif
+
+  :Check Stock Exchange;
+
+  if (DD Level?) then (EDD)
+    :Collect UBO data\n(INPI / D&B);
+  endif
+
+  if (All info collected?) then (yes)
+  else (no)
+    :Flag for Outreach\n(missing data);
+  endif
+}
+
+partition "**STREAM 4 - Outreach Agent**" #FCE4EC {
+  :Send outreach request\n(CREW / Email);
+  :Monitor for response;
+
+  if (Response?) then (Complete)
+    :Resume processing;
+  else if (Response?) then (Incomplete)
+    :Request remaining info;
+  else (No response)
+    :Follow-up sequence\n(every 7 days, max 4);
+
+    if (All follow-ups sent?) then (yes)
+      if (Active contract?) then (no)
+        #FFCDD2:Cancel KYS\nNotify requester;
+        stop
+      else (yes)
+        :Send final follow-up;
+      endif
+    endif
+  endif
+}
+
+partition "**STREAM 5 - Document Analysis Agent**" #F3E5F5 {
+  :Detailed data point\nanalysis;
+  :Identify Activity Risk\n(NAF Codes);
+  :Calculate Dependency Rate\n(Spend / Turnover);
+  :Analyze Legal Form\n(check SOP);
+  :Identify Legal\nRepresentatives (LRs);
+  note right
+    If LR is an entity,
+    repeat until individuals found
+  end note
+
+  if (DD Level?) then (EDD)
+    if (Parent >50% ownership?) then (yes)
+      if (Parent listed?) then (no)
+        :Analyze UBO\n(INPI / D&B);
+      endif
+    endif
+  endif
+}
+
+partition "**STREAM 6 - Screening & Mitigation Agent**" #FFEBEE {
+  :CSR Exclusion Check;
+
+  if (CSR excluded?) then (yes)
+    :Ask requester\nfor decision;
+    if (Continue?) then (no)
+      #FFCDD2:STOP KYS\n(CSR exclusion);
+      stop
+    endif
+  endif
+
+  :Sanctions Screening\n(SRM - Entity, LRs, UBOs);
+
+  if (Sanctions hit?) then (yes)
+    #E1BEE7:Escalate to Compliance\n**[Human Review]**;
+  endif
+
+  if (EDD required?) then (yes)
+    :PEP Screening\n(Dow Jones - LRs, UBOs);
+  endif
+
+  if (NN required?) then (yes)
+    :Negative News Screening\n(Dow Jones - Entity, LRs, UBOs);
+    :Requester materiality\ndecision;
+  endif
+
+  :E&S Screening\n(Dow Jones - Entity);
+}
+
+partition "**STREAM 7 - Risk Calculation Agent**" #E8EAF6 {
+  :Download SRSM template;
+  :Input all data points;
+  :Calculate risk score;
+  note right
+    Risk Levels:
+    Low / Medium / High / Critical
+  end note
+
+  :Update Sourcing Hub\nsupplier profile;
+  :Upload KYS proofs\n& SRSM to Sourcing Hub;
+
+  if (Source is CREW?) then (yes)
+    :Update risk rating\nin CREW;
+    :Set status to\nCompleted in CREW;
+  endif
+
+  :Send completion\nnotification;
+}
+
+#A5D6A7:KYS Assessment\nComplete;
+
+stop
+
+legend right
+  |= Color |= Meaning |
+  | <#E8F5E9> | Stream 1: Work Allocation |
+  | <#E3F2FD> | Stream 2: Preliminary Checks |
+  | <#FFF3E0> | Stream 3: Data Collection |
+  | <#FCE4EC> | Stream 4: Outreach |
+  | <#F3E5F5> | Stream 5: Document Analysis |
+  | <#FFEBEE> | Stream 6: Screening |
+  | <#E8EAF6> | Stream 7: Risk Calculation |
+  | <#FFCDD2> | Process Stop |
+  | <#E1BEE7> | Human Review |
+
+  **Target: 255 min -> <100 min**
+  **Automation Rate: 65%**
+endlegend
+
+@enduml

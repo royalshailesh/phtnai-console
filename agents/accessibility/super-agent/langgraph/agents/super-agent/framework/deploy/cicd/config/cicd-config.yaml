@@ -1,0 +1,241 @@
+# =============================================================================
+# PHTN.AI Super-Agent Framework - CI/CD Configuration
+# =============================================================================
+# This file contains configurable settings for CI/CD pipelines.
+# Enterprise customers can modify these settings based on their infrastructure.
+#
+# Primary CI/CD: GitHub Actions
+#   - CI: .github/workflows/ci.yaml
+#   - CD: .github/workflows/cd.yaml
+#
+# Alternative: Jenkins
+#   - Jenkinsfile (in this directory's parent)
+#
+# Configuration is done via GitHub repository variables and secrets.
+# This file serves as reference documentation for available options.
+#
+# See: docs/CICD_SETUP.md for complete setup guide
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Container Registry Configuration
+# -----------------------------------------------------------------------------
+# Supported providers: dockerhub, ecr, gcr, acr, harbor, ghcr
+#
+# GitHub Variables to set:
+#   CONTAINER_REGISTRY_PROVIDER: dockerhub (default)
+#   CONTAINER_REGISTRY: docker.io (default)
+#   CONTAINER_NAMESPACE: phtnai (default)
+#
+# Required Secrets by provider:
+#   dockerhub: DOCKERHUB_USERNAME, DOCKERHUB_TOKEN
+#   ecr: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
+#   gcr: GCP_SERVICE_ACCOUNT_KEY
+#   acr: AZURE_CLIENT_ID, AZURE_CLIENT_SECRET, AZURE_TENANT_ID
+#   harbor: HARBOR_USERNAME, HARBOR_PASSWORD
+#   ghcr: GITHUB_TOKEN (automatic)
+# -----------------------------------------------------------------------------
+container_registry:
+  # Default provider (customers can switch via GitHub variables)
+  provider: "dockerhub"
+  
+  # Provider-specific configurations (reference)
+  providers:
+    dockerhub:
+      registry: "docker.io"
+      namespace: "phtnai"
+      # GitHub Secrets:
+      #   DOCKERHUB_USERNAME: <username>
+      #   DOCKERHUB_TOKEN: <personal-access-token>
+    
+    ecr:
+      registry: ""  # e.g., "123456789.dkr.ecr.us-east-1.amazonaws.com"
+      namespace: "phtnai"
+      region: "us-east-1"
+      # GitHub Secrets:
+      #   AWS_ACCESS_KEY_ID: <key>
+      #   AWS_SECRET_ACCESS_KEY: <secret>
+    
+    gcr:
+      registry: "gcr.io"
+      namespace: ""  # e.g., "my-gcp-project"
+      # GitHub Secrets:
+      #   GCP_SERVICE_ACCOUNT_KEY: <service-account-json>
+    
+    acr:
+      registry: ""  # e.g., "myregistry.azurecr.io"
+      namespace: "phtnai"
+      # GitHub Secrets:
+      #   AZURE_CLIENT_ID: <client-id>
+      #   AZURE_CLIENT_SECRET: <client-secret>
+      #   AZURE_TENANT_ID: <tenant-id>
+    
+    harbor:
+      registry: ""  # e.g., "harbor.mycompany.com"
+      namespace: "phtnai"
+      # GitHub Secrets:
+      #   HARBOR_USERNAME: <username>
+      #   HARBOR_PASSWORD: <password>
+    
+    ghcr:
+      registry: "ghcr.io"
+      namespace: ""  # Auto-detected from GitHub repository owner
+      # GitHub Secrets:
+      #   GITHUB_TOKEN (automatically available)
+
+# -----------------------------------------------------------------------------
+# Helm Chart Registry Configuration
+# -----------------------------------------------------------------------------
+# Supported providers: oci, chartmuseum, nexus, artifactory, ghcr
+#
+# GitHub Variables to set:
+#   HELM_REGISTRY_PROVIDER: oci (default)
+#   HELM_REGISTRY: oci://docker.io (default)
+#   HELM_NAMESPACE: phtnai (default)
+#
+# OCI registries can use the same credentials as container registry
+# -----------------------------------------------------------------------------
+helm_registry:
+  # Default provider (uses OCI with same registry as containers)
+  provider: "oci"
+  
+  providers:
+    oci:
+      # Uses same credentials as container registry
+      use_container_registry: true
+      registry: ""  # e.g., "oci://docker.io"
+      namespace: "phtnai/helm-charts"
+    
+    chartmuseum:
+      url: ""  # e.g., "https://charts.mycompany.com"
+      # GitHub Secrets:
+      #   CHARTMUSEUM_USERNAME: <username>
+      #   CHARTMUSEUM_PASSWORD: <password>
+    
+    ghcr:
+      registry: "ghcr.io"
+      namespace: ""  # Auto-detected from repo
+      # GitHub Secrets:
+      #   GITHUB_TOKEN (automatically available)
+
+# -----------------------------------------------------------------------------
+# Image Configuration
+# -----------------------------------------------------------------------------
+image:
+  name: "super-agent"
+  dockerfile: "Dockerfile"
+  context: "."
+  platforms:
+    - "linux/amd64"
+    - "linux/arm64"
+
+# -----------------------------------------------------------------------------
+# Helm Chart Configuration
+# -----------------------------------------------------------------------------
+helm_chart:
+  name: "super-agent"
+  path: "helm-charts/super-agent"
+  values_files:
+    dev: "values/values-dev.yaml"
+    qa: "values/values-qa.yaml"
+    staging: "values/values-staging.yaml"
+    prod: "values/values-prod.yaml"
+
+# -----------------------------------------------------------------------------
+# Environment Configuration
+# -----------------------------------------------------------------------------
+# Deployment workflow: Manual trigger for all environments
+# Environment protection configured in GitHub Settings
+#
+# GitHub Environments to create:
+#   - dev: No protection rules
+#   - qa: No protection rules
+#   - staging: Required reviewers
+#   - prod: Required reviewers + deployment branch: main
+#
+# GitHub Secrets per environment:
+#   KUBECONFIG_DEV, KUBECONFIG_QA, KUBECONFIG_STAGING, KUBECONFIG_PROD
+# -----------------------------------------------------------------------------
+environments:
+  dev:
+    auto_deploy: false
+    values_file: "values/values-dev.yaml"
+    namespace: "phtn-dev"
+    approval_required: false
+    url: "https://dev.super-agent.phtn.ai"
+  
+  qa:
+    auto_deploy: false
+    values_file: "values/values-qa.yaml"
+    namespace: "phtn-qa"
+    approval_required: false
+    url: "https://qa.super-agent.phtn.ai"
+  
+  staging:
+    auto_deploy: false
+    values_file: "values/values-staging.yaml"
+    namespace: "phtn-staging"
+    approval_required: true
+    url: "https://staging.super-agent.phtn.ai"
+  
+  prod:
+    auto_deploy: false
+    values_file: "values/values-prod.yaml"
+    namespace: "phtn-prod"
+    approval_required: true
+    url: "https://super-agent.phtn.ai"
+
+# -----------------------------------------------------------------------------
+# Testing Configuration
+# -----------------------------------------------------------------------------
+testing:
+  unit:
+    enabled: true
+    coverage_threshold: 70
+  
+  integration:
+    enabled: true
+    timeout: 300  # seconds
+    health_check_path: "/health/ready"
+    config_endpoint: "/api/orchestration/config"
+  
+  security:
+    enabled: true
+    tools:
+      - name: "trivy"
+        severity: "CRITICAL,HIGH"
+      - name: "bandit"
+        confidence: "HIGH"
+      - name: "safety"
+        enabled: true
+
+# -----------------------------------------------------------------------------
+# Version Strategy
+# -----------------------------------------------------------------------------
+versioning:
+  strategy: "semantic"
+  tags:
+    sha: true
+    branch: true
+    latest: true
+    semver: true
+
+# -----------------------------------------------------------------------------
+# Pipeline Behavior
+# -----------------------------------------------------------------------------
+pipeline:
+  ci:
+    trigger_branches:
+      - main
+      - develop
+      - "feature/**"
+      - "release/**"
+    ignore_paths:
+      - "**.md"
+      - "docs/**"
+  
+  cd:
+    manual_only: true
+    dry_run_available: true
+    skip_tests_available: true
+

@@ -1,0 +1,205 @@
+
+Enable Azure Monitor for containers to view historical logs in Log Analytics.
+Search...
+Select a Pod
+60 item(s). Streaming logs
+03/06/2026, 18:11:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:59108 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:11:40
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:59122 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:11:42
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:59126 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:11:45
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:33028 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:11:50
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:33034 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:11:52
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:33036 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:11:55
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:41946 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:00
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:41954 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:02
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:41962 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:05
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:43768 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:32
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:38064 - "POST /api/auth/login HTTP/1.1" 200 OK
+03/06/2026, 18:12:32
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:33976 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:32
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:38080 - "GET /api/products/accessibility HTTP/1.1" 200 OK
+03/06/2026, 18:12:34
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50626 - "POST /api/runs HTTP/1.1" 201 Created
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50628 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50634 - "GET /api/runs/run_1780490554892_842cc6b6 HTTP/1.1" 200 OK
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:35
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:55622 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:36
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50638 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:12:37
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50650 - "GET /api/runs/run_1780490554892_842cc6b6 HTTP/1.1" 200 OK
+03/06/2026, 18:12:37
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50666 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:12:38
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50670 - "GET /api/runs/run_1780490554892_842cc6b6 HTTP/1.1" 200 OK
+03/06/2026, 18:12:39
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50678 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:12:39
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:39
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.131:48696 - "POST /oreilly-backend/api/internal/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 404 Not Found
+03/06/2026, 18:12:40
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50684 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:12:40
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50698 - "GET /api/runs/run_1780490554892_842cc6b6 HTTP/1.1" 200 OK
+03/06/2026, 18:12:40
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:55632 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:41
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50706 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:12:42
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50716 - "GET /api/runs/run_1780490554892_842cc6b6 HTTP/1.1" 200 OK
+03/06/2026, 18:12:42
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:55636 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:42
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:50724 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:12:45
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:40354 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:50
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:40362 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:52
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:40378 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:12:55
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:33040 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:13:00
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:33050 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:13:01
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:45482 - "GET /api/runs/run_1780490554892_842cc6b6 HTTP/1.1" 200 OK
+03/06/2026, 18:13:01
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:45498 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:13:02
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:33066 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:13:02
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:45508 - "GET /api/runs/run_1780490554892_842cc6b6/events HTTP/1.1" 200 OK
+03/06/2026, 18:13:03
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.3.135:56332 - "GET /api/runs/run_1780490554892_842cc6b6 HTTP/1.1" 200 OK
+03/06/2026, 18:13:05
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:48422 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:13:10
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:48426 - "GET /oreilly-backend/health HTTP/1.1" 200 OK
+03/06/2026, 18:13:12
+oreilly-backend-75d89d8877-zfwln
+47d2a48fe5cddbd34f524f9c86a2bb225da88d8da881337aa68a163e784cf79b
+INFO: 10.224.0.216:48432 - "GET /oreilly-backend/health HTTP/1.1" 200 OK

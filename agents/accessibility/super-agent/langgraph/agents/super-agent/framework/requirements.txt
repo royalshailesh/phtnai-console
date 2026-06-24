@@ -1,0 +1,48 @@
+# =============================================================================
+# PHTN.AI Super-Agent Framework - Python Dependencies
+# =============================================================================
+
+# Core Framework
+fastapi>=0.111.0,<0.112.0
+uvicorn[standard]>=0.30.0,<0.31.0
+pydantic>=2.11.3
+
+# LangGraph (Multi-Agent Orchestration)
+langgraph>=0.1.0
+
+# HTTP Client (for A2A communication)
+httpx>=0.28.1
+
+# SSE (Real-time Dashboard)
+sse-starlette>=1.6.5
+
+# OpenAI Integration
+openai>=1.45.0
+
+# Template Engine (for system prompts)
+jinja2>=3.1.0
+pyyaml>=6.0
+
+# OpenTelemetry (Observability)
+opentelemetry-api>=1.22.0
+opentelemetry-sdk>=1.22.0
+opentelemetry-exporter-otlp>=1.22.0
+opentelemetry-instrumentation-fastapi>=0.43b0
+opentelemetry-instrumentation-httpx>=0.43b0
+
+# JMESPath (Schema input/output mapping)
+jmespath>=1.0.0
+
+# JSON Schema Validation (Priority 1 Feature)
+jsonschema>=4.20.0
+
+# System Metrics (process CPU/memory)
+psutil>=5.9.0
+
+# Elasticsearch (optional - for logging/search)
+elasticsearch>=8.0.0
+
+# Database (optional - for state persistence)
+redis>=5.0.0
+
+azure-storage-file-share==12.19.0

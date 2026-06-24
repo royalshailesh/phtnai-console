@@ -1,0 +1,143 @@
+============================= test session starts ==============================
+collecting ... collected 95 items
+
+tests/feature/concurrency/test_env_configuration.py::TestEnvConfiguration::test_max_concurrent_requests_default PASSED [  1%]
+tests/feature/concurrency/test_env_configuration.py::TestEnvConfiguration::test_httpx_max_connections_default PASSED [  2%]
+tests/feature/concurrency/test_env_configuration.py::TestEnvConfiguration::test_io_thread_pool_size_default PASSED [  3%]
+tests/feature/concurrency/test_env_configuration.py::TestEnvConfiguration::test_shutdown_timeout_default PASSED [  4%]
+tests/feature/concurrency/test_semaphore_gating.py::TestSemaphoreGating::test_semaphore_limits_max_concurrent PASSED [  5%]
+tests/feature/concurrency/test_semaphore_gating.py::TestSemaphoreGating::test_semaphore_allows_sequential PASSED [  6%]
+tests/feature/concurrency/test_semaphore_gating.py::TestSemaphoreGating::test_semaphore_releases_after_exception PASSED [  7%]
+tests/feature/concurrency/test_shutdown_rejection.py::TestShutdownRejection::test_shutting_down_flag_prevents_new_requests PASSED [  8%]
+tests/feature/health/test_health_checker.py::TestHealthCheckerInit::test_init_defaults PASSED [  9%]
+tests/feature/health/test_health_checker.py::TestHealthCheckerInit::test_set_components_stores_references PASSED [ 10%]
+tests/feature/health/test_health_checker.py::TestHealthCheckerInit::test_uptime_is_positive PASSED [ 11%]
+tests/feature/health/test_health_checker.py::TestHealthCheckerInit::test_mark_startup_complete PASSED [ 12%]
+tests/feature/health/test_health_endpoints.py::TestHealthEndpoints::test_health_returns_200 PASSED [ 13%]
+tests/feature/health/test_health_endpoints.py::TestHealthEndpoints::test_livez_returns_200 PASSED [ 14%]
+tests/feature/health/test_health_endpoints.py::TestHealthEndpoints::test_readyz_returns_503_before_startup PASSED [ 15%]
+tests/feature/health/test_health_endpoints.py::TestHealthEndpoints::test_readyz_returns_200_after_startup PASSED [ 16%]
+tests/feature/health/test_health_endpoints.py::TestHealthEndpoints::test_startupz_returns_503_before_startup PASSED [ 17%]
+tests/feature/health/test_health_endpoints.py::TestHealthEndpoints::test_startupz_returns_200_after_startup PASSED [ 18%]
+tests/feature/health/test_health_endpoints.py::TestHealthEndpoints::test_ready_legacy_returns_200_after_startup PASSED [ 20%]
+tests/feature/health/test_liveness.py::TestLiveness::test_liveness_always_true PASSED [ 21%]
+tests/feature/health/test_liveness.py::TestStartup::test_startup_false_initially PASSED [ 22%]
+tests/feature/health/test_liveness.py::TestStartup::test_startup_true_after_mark PASSED [ 23%]
+tests/feature/health/test_readiness.py::TestCheckReadiness::test_not_ready_before_startup PASSED [ 24%]
+tests/feature/health/test_readiness.py::TestCheckReadiness::test_ready_without_llm_router PASSED [ 25%]
+tests/feature/health/test_readiness.py::TestCheckReadiness::test_ready_when_llm_healthy PASSED [ 26%]
+tests/feature/health/test_readiness.py::TestCheckReadiness::test_not_ready_when_llm_unhealthy PASSED [ 27%]
+tests/feature/health/test_readiness.py::TestCheckReadiness::test_not_ready_when_llm_down PASSED [ 28%]
+tests/feature/health/test_readiness.py::TestCheckReadiness::test_not_ready_when_llm_raises PASSED [ 29%]
+tests/feature/health/test_readiness.py::TestIsReadySync::test_is_ready_sync_false_before_startup PASSED [ 30%]
+tests/feature/health/test_readiness.py::TestIsReadySync::test_is_ready_sync_true_after_startup PASSED [ 31%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStart::test_start_creates_semaphore PASSED [ 32%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStart::test_start_creates_httpx_client PASSED [ 33%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStart::test_start_creates_thread_pool PASSED [ 34%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStop::test_stop_closes_httpx_client PASSED [ 35%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStop::test_stop_shuts_down_thread_pool PASSED [ 36%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStop::test_stop_sets_shutting_down_flag PASSED [ 37%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStop::test_double_stop_is_safe PASSED [ 38%]
+tests/feature/lifecycle/test_app_resources.py::TestAppResourcesStop::test_is_shutting_down_false_initially PASSED [ 40%]
+tests/feature/lifecycle/test_graceful_shutdown.py::TestCleanupAgentResources::test_cleanup_closes_llm_router PASSED [ 41%]
+tests/feature/lifecycle/test_graceful_shutdown.py::TestCleanupAgentResources::test_cleanup_closes_mcp_manager PASSED [ 42%]
+tests/feature/lifecycle/test_graceful_shutdown.py::TestCleanupAgentResources::test_cleanup_closes_agent PASSED [ 43%]
+tests/feature/lifecycle/test_graceful_shutdown.py::TestCleanupAgentResources::test_cleanup_handles_missing_attrs PASSED [ 44%]
+tests/feature/lifecycle/test_graceful_shutdown.py::TestCleanupAgentResources::test_cleanup_handles_timeout PASSED [ 45%]
+tests/feature/lifecycle/test_graceful_shutdown.py::TestCancelStragglerTasks::test_cancel_straggler_tasks_no_loop PASSED [ 46%]
+tests/feature/lifecycle/test_lifespan.py::TestLifespan::test_lifespan_starts_resources PASSED [ 47%]
+tests/feature/lifecycle/test_lifespan.py::TestLifespan::test_lifespan_wires_health_components PASSED [ 48%]
+tests/feature/lifecycle/test_lifespan.py::TestLifespan::test_lifespan_marks_startup_complete PASSED [ 49%]
+tests/feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_initial_state_is_closed PASSED [ 50%]
+tests/feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_record_failure_increments_count PASSED [ 51%]
+tests/feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_opens_at_threshold PASSED [ 52%]
+tests/feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_half_open_after_cooldown PASSED [ 53%]
+tests/feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_record_success_resets PASSED [ 54%]
+tests/feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_stays_closed_below_threshold PASSED [ 55%]
+tests/feature/llm/test_global_usage.py::TestGlobalUsage::test_initial_usage_is_zero PASSED [ 56%]
+tests/feature/llm/test_global_usage.py::TestGlobalUsage::test_reset_global_usage_clears PASSED [ 57%]
+tests/feature/llm/test_global_usage.py::TestGlobalUsage::test_get_global_usage_returns_structure PASSED [ 58%]
+tests/feature/llm/test_router_init.py::TestLLMRouterInit::test_init_sets_primary_model PASSED [ 60%]
+tests/feature/llm/test_router_init.py::TestLLMRouterInit::test_init_empty_fallback PASSED [ 61%]
+tests/feature/llm/test_router_init.py::TestLLMRouterInit::test_init_with_fallbacks PASSED [ 62%]
+tests/feature/llm/test_router_init.py::TestLLMRouterInit::test_detect_openai_provider PASSED [ 63%]
+tests/feature/llm/test_router_init.py::TestLLMRouterInit::test_detect_anthropic_provider PASSED [ 64%]
+tests/feature/llm/test_router_init.py::TestLLMRouterInit::test_detect_google_provider PASSED [ 65%]
+tests/feature/llm/test_router_init.py::TestLLMRouterInit::test_explicit_provider_overrides_detection PASSED [ 66%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_rpc PASSED [ 67%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_health PASSED [ 68%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_agent_info PASSED [ 69%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_readyz PASSED [ 70%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_livez PASSED [ 71%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_startupz PASSED [ 72%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_agent_execute PASSED [ 73%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_docs PASSED [ 74%]
+tests/feature/middleware/test_auth_middleware.py::TestAuthMiddlewareExemptPaths::test_exempt_paths_include_well_known_agent_card PASSED [ 75%]
+tests/feature/middleware/test_error_middleware.py::TestErrorHandlerMiddleware::test_error_middleware_catches_exception PASSED [ 76%]
+tests/feature/middleware/test_tracing_middleware.py::TestTracingMiddleware::test_parses_incoming_phtn_header PASSED [ 77%]
+tests/feature/middleware/test_tracing_middleware.py::TestTracingMiddleware::test_increments_hop_count PASSED [ 78%]
+tests/feature/middleware/test_tracing_middleware.py::TestTracingMiddleware::test_generates_header_without_incoming PASSED [ 80%]
+tests/feature/middleware/test_tracing_middleware.py::TestTracingMiddleware::test_response_has_ascii_safe_header PASSED [ 81%]
+tests/feature/observability/test_cost_calculation.py::TestNormalizePricing::test_normalize_pricing_valid_dict PASSED [ 82%]
+tests/feature/observability/test_cost_calculation.py::TestNormalizePricing::test_normalize_pricing_non_dict PASSED [ 83%]
+tests/feature/observability/test_cost_calculation.py::TestNormalizePricing::test_normalize_pricing_skips_invalid_entries PASSED [ 84%]
+tests/feature/observability/test_cost_calculation.py::TestCalculateTokenCostUsd::test_calculate_token_cost_known_model PASSED [ 85%]
+tests/feature/observability/test_cost_calculation.py::TestCalculateTokenCostUsd::test_calculate_token_cost_default_model PASSED [ 86%]
+tests/feature/observability/test_cost_calculation.py::TestCalculateTokenCostUsd::test_calculate_token_cost_zero_tokens PASSED [ 87%]
+tests/feature/observability/test_cost_calculation.py::TestCalculateTokenCostUsd::test_calculate_token_cost_empty_model PASSED [ 88%]
+tests/feature/observability/test_cost_calculation.py::TestCalculateTokenCostUsd::test_calculate_token_cost_custom_pricing PASSED [ 89%]
+tests/feature/observability/test_otel_logging.py::TestConfigureOtelLogging::test_configure_otel_logging_sets_level PASSED [ 90%]
+tests/feature/observability/test_otel_logging.py::TestGetLogger::test_get_logger_returns_logger PASSED [ 91%]
+tests/feature/observability/test_otel_logging.py::TestSkipBannerFilter::test_blocks_banner_lines PASSED [ 92%]
+tests/feature/observability/test_otel_logging.py::TestSkipBannerFilter::test_allows_normal_lines PASSED [ 93%]
+tests/feature/observability/test_otel_logging.py::TestFormatLogTimestamp::test_format_log_timestamp_returns_utc_iso PASSED [ 94%]
+tests/feature/observability/test_phtn_agent_id.py::TestPHtnAgentIdParts::test_to_header_produces_18_parts PASSED [ 95%]
+tests/feature/observability/test_phtn_agent_id.py::TestPHtnAgentIdParts::test_from_header_round_trip PASSED [ 96%]
+tests/feature/observability/test_phtn_agent_id.py::TestPHtnAgentIdParts::test_from_header_with_all_fields PASSED [ 97%]
+tests/feature/observability/test_phtn_agent_id.py::TestPHtnAgentIdParts::test_from_header_with_short_string PASSED [ 98%]
+tests/feature/observability/test_phtn_agent_id.py::TestPHtnAgentIdParts::test_from_config_uses_config_fields PASSED [100%]
+
+=============================== warnings summary ===============================
+core/config_loader.py:87
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/core/config_loader.py:87: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ContentSchema(BaseModel):
+
+core/config_loader.py:418
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/core/config_loader.py:418: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class PlatformGovernanceConfig(BaseModel):
+
+core/config_loader.py:461
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/core/config_loader.py:461: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class ObservabilityConfig(BaseModel):
+
+core/config_loader.py:623
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/core/config_loader.py:623: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class RegulatoryConfig(BaseModel):
+
+core/config_loader.py:668
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/core/config_loader.py:668: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    class AgentConfiguration(BaseModel):
+
+feature/health/test_health_endpoints.py::TestHealthEndpoints::test_health_returns_200
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/api/health.py:231: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    timestamp=datetime.utcnow().isoformat() + "Z",
+
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_record_failure_increments_count
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_opens_at_threshold
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_opens_at_threshold
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_opens_at_threshold
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_stays_closed_below_threshold
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_stays_closed_below_threshold
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/llm/router.py:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.last_failure = datetime.utcnow()
+
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_half_open_after_cooldown
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/tests/feature/llm/test_circuit_breaker.py:38: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    cb.last_failure = datetime.utcnow() - timedelta(seconds=120)
+
+feature/llm/test_circuit_breaker.py::TestCircuitBreaker::test_half_open_after_cooldown
+  /Users/senthilkumar.shanmugam/Downloads/PHTN/platform/phtnai-platform/phtnai-framework/phtnai-subagent-framework/agents/sub_agent/framework/llm/router.py:66: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime.utcnow() - self.last_failure > timedelta(seconds=cooldown_seconds):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 95 passed, 14 warnings in 0.15s ========================
